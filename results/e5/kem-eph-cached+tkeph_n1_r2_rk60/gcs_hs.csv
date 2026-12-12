@@ -1,0 +1,11 @@
+uav,kind,mode,suite,t_ns,stage,proc_ns,result,err
+0,full,kem-eph-cached+tkeph,K512-F512-ASCON,87712328530045,req,84180,ok,0
+0,full,kem-eph-cached+tkeph,K512-F512-ASCON,87712368625277,m3,14446,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,87772348485829,req,56088,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,87772372031332,m3,4937,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,87832345473035,req,76198,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,87832372720707,m3,4941,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,87892349782127,req,73835,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,87892375718680,m3,6347,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,87952349542563,req,88995,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,87952373996246,m3,7579,ok,0

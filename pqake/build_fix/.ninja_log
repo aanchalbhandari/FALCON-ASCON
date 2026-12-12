@@ -1,0 +1,11 @@
+# ninja log v5
+2	21	1796825345416469865	CMakeFiles/ascon.dir/home/yatin/Desktop/CODE2NN/third_party/ascon-c/crypto_aead_hash/asconaeadxof128/opt64/permutations.c.o	9a63ac23526caea5
+2	26	1796825345425470055	CMakeFiles/ascon.dir/home/yatin/Desktop/CODE2NN/third_party/ascon-c/crypto_aead_hash/asconaeadxof128/opt64/printstate.c.o	51e1c95ae19efef4
+2	251	1796825345646474730	CMakeFiles/ascon.dir/home/yatin/Desktop/CODE2NN/third_party/ascon-c/crypto_aead_hash/asconaeadxof128/opt64/hash.c.o	112a955e577d33cb
+3	289	1796825345687475598	CMakeFiles/pqake.dir/src/suites.c.o	9366bd59d521f8af
+1	395	1796825345794477861	CMakeFiles/ascon.dir/home/yatin/Desktop/CODE2NN/third_party/ascon-c/crypto_aead_hash/asconaeadxof128/opt64/aead.c.o	705ef5341b448dc5
+395	422	1796825345821143687	libascon.a	3e04776aae9ebf2c
+21	463	1796825345862479300	CMakeFiles/pqake_pqlink.dir/tools/pqlink.c.o	21f59a24b0517a4f
+2	612	1796825346010482431	CMakeFiles/pqake.dir/src/pqake.c.o	13492c7ee104afaa
+612	633	1796825346032138749	libpqake.a	8425aab08a89121f
+633	660	1796825346059437828	pqake_pqlink	3cad7245e44bc38f

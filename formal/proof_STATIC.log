@@ -1,0 +1,3198 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory PQAKE_UAV_GCS] Theory loaded
+[Theory PQAKE_UAV_GCS] Theory translated
+[Theory PQAKE_UAV_GCS] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory PQAKE_UAV_GCS
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: adec/2, aenc/2, fst/1, h/1, pair/2, pk/1, sdec/2, senc/2,
+           sign/2, snd/1, true/0, verify/3
+equations:
+    adec(aenc(x.1, pk(x.2)), x.2) = x.1,
+    fst(<x.1, x.2>) = x.1,
+    sdec(senc(x.1, x.2), x.2) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+restriction Equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction OnlyOnce:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  */
+
+rule (modulo E) TA_Setup:
+   [ Fr( ~ska ) ]
+  --[ OnlyOnce( 'TA' ) ]->
+   [ !TAKey( ~ska ), !TAPk( pk(~ska) ), Out( pk(~ska) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Register_UAV:
+   [ !TAKey( ska ), Fr( ~dk ), Fr( ~sk ) ]
+  --[ OnlyOnce( <'reg', $U> ) ]->
+   [
+   !Ltk( $U, ~dk, ~sk ),
+   !Cert( $U, <'U', $U, pk(~dk), pk(~sk)>,
+          sign(<'U', $U, pk(~dk), pk(~sk)>, ska)
+   ),
+   Out( <<'U', $U, pk(~dk), pk(~sk)>, sign(<'U', $U, pk(~dk), pk(~sk)>, ska)
+        >
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Register_GCS:
+   [ !TAKey( ska ), Fr( ~dk ), Fr( ~sk ) ]
+  --[ OnlyOnce( <'reg', $G> ) ]->
+   [
+   !Ltk( $G, ~dk, ~sk ),
+   !Cert( $G, <'G', $G, pk(~dk), pk(~sk)>,
+          sign(<'G', $G, pk(~dk), pk(~sk)>, ska)
+   ),
+   Out( <<'G', $G, pk(~dk), pk(~sk)>, sign(<'G', $G, pk(~dk), pk(~sk)>, ska)
+        >
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Ltk:
+   [ !Ltk( $A, dk, sk ) ] --[ LtkReveal( $A ) ]-> [ Out( <dk, sk> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) UAV_1:
+   [
+   !Ltk( $U, ~dkU, ~skU ), !Cert( $U, <'U', $U, pk(~dkU), pk(~skU)>, sigU ),
+   !Cert( $G, <'G', $G, ekG, vkG>, sigG ), Fr( ~ss1 ), Fr( ~nU )
+   ]
+  --[ StartU( $U, $G ) ]->
+   [
+   Out( <
+         <'M1', $U, aenc(~ss1, ekG), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, sigU>, 
+         sign(<
+               <'M1', $U, aenc(~ss1, ekG), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, sigU>, $G
+              >,
+              ~skU)
+        >
+   ),
+   UAV_1( $U, $G, ~ss1, ~nU,
+          h(<
+             <'M1', $U, aenc(~ss1, ekG), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, sigU>, 
+             sign(<
+                   <'M1', $U, aenc(~ss1, ekG), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, sigU>, $G
+                  >,
+                  ~skU)
+            >),
+          ~dkU
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) GCS_1:
+   [
+   In( <<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1> ),
+   !Ltk( $G, ~dkG, ~skG ), !Cert( $G, <'G', $G, pk(~dkG), pk(~skG)>, sigG ),
+   !TAPk( pkTA ), Fr( ~ss2 ), Fr( ~nG )
+   ]
+  --[
+  Eq( verify(sigU, <'U', U, ekU, vkU>, pkTA), true ),
+  Eq( verify(sig1, <<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, $G>,
+             vkU),
+      true
+  ),
+  Running_G( $G, U,
+             h(<'SK', adec(ct1, ~dkG), ~ss2, nU, ~nG, U, $G, 
+                h(<h(<<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1>), 
+                   <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+                   sign(<
+                         <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+                         U, h(<<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1>)>,
+                        ~skG)
+                  >)
+               >)
+  )
+  ]->
+   [
+   Out( <
+         <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+         sign(<
+               <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+               U, h(<<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1>)>,
+              ~skG)
+        >
+   ),
+   GCS_1( $G, U,
+          h(<'SK', adec(ct1, ~dkG), ~ss2, nU, ~nG, U, $G, 
+             h(<h(<<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1>), 
+                <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+                sign(<
+                      <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+                      U, h(<<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1>)>,
+                     ~skG)
+               >)
+            >),
+          h(<h(<<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1>), 
+             <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+             sign(<
+                   <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+                   U, h(<<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1>)>,
+                  ~skG)
+            >)
+   )
+   ]
+
+  /*
+  rule (modulo AC) GCS_1:
+     [
+     In( <<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1> ),
+     !Ltk( $G, ~dkG, ~skG ), !Cert( $G, <'G', $G, pk(~dkG), pk(~skG)>, sigG ),
+     !TAPk( pkTA ), Fr( ~ss2 ), Fr( ~nG )
+     ]
+    --[
+    Eq( z.1, true ), Eq( z.2, true ),
+    Running_G( $G, U,
+               h(<'SK', z, ~ss2, nU, ~nG, U, $G, 
+                  h(<h(<<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1>), 
+                     <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+                     sign(<
+                           <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+                           U, h(<<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1>)>,
+                          ~skG)
+                    >)
+                 >)
+    )
+    ]->
+     [
+     Out( <
+           <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+           sign(<
+                 <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+                 U, h(<<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1>)>,
+                ~skG)
+          >
+     ),
+     GCS_1( $G, U,
+            h(<'SK', z, ~ss2, nU, ~nG, U, $G, 
+               h(<h(<<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1>), 
+                  <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+                  sign(<
+                        <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+                        U, h(<<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1>)>,
+                       ~skG)
+                 >)
+              >),
+            h(<h(<<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1>), 
+               <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+               sign(<
+                     <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, sigG>, 
+                     U, h(<<'M1', U, ct1, nU, <'U', U, ekU, vkU>, sigU>, sig1>)>,
+                    ~skG)
+              >)
+     )
+     ]
+    variants (modulo AC)
+    1. $G    = $G.37
+       ~dkG  = ~dkG.38
+       U     = U.42
+       ct1   = ct1.43
+       ekU   = ekU.44
+       nU    = nU.45
+       pkTA  = pkTA.46
+       sig1  = sig1.47
+       sigU  = sigU.49
+       vkU   = vkU.50
+       z     = adec(ct1.43, ~dkG.38)
+       z.1   = verify(sigU.49, <'U', U.42, ekU.44, vkU.50>, pkTA.46)
+       z.2   = verify(sig1.47,
+                      <<'M1', U.42, ct1.43, nU.45, <'U', U.42, ekU.44, vkU.50>, sigU.49>, $G.37
+                      >,
+                      vkU.50)
+    
+    2. $G    = $G.43
+       ~dkG  = ~dkG.44
+       U     = U.48
+       ct1   = aenc(z.62, pk(~dkG.44))
+       ekU   = ekU.50
+       nU    = nU.51
+       pkTA  = pkTA.52
+       sig1  = sig1.53
+       sigU  = sigU.55
+       vkU   = vkU.56
+       z     = z.62
+       z.1   = verify(sigU.55, <'U', U.48, ekU.50, vkU.56>, pkTA.52)
+       z.2   = verify(sig1.53,
+                      <
+                       <'M1', U.48, aenc(z.62, pk(~dkG.44)), nU.51, 
+                        <'U', U.48, ekU.50, vkU.56>, sigU.55>, 
+                       $G.43>,
+                      vkU.56)
+    
+    3. $G    = $G.116
+       ~dkG  = ~dkG.117
+       U     = U.121
+       ct1   = ct1.122
+       ekU   = ekU.123
+       nU    = nU.124
+       pkTA  = pk(x.230)
+       sig1  = sig1.126
+       sigU  = sign(<'U', U.121, ekU.123, vkU.129>, x.230)
+       vkU   = vkU.129
+       z     = adec(ct1.122, ~dkG.117)
+       z.1   = true
+       z.2   = verify(sig1.126,
+                      <
+                       <'M1', U.121, ct1.122, nU.124, <'U', U.121, ekU.123, vkU.129>, 
+                        sign(<'U', U.121, ekU.123, vkU.129>, x.230)>, 
+                       $G.116>,
+                      vkU.129)
+    
+    4. $G    = $G.120
+       ~dkG  = ~dkG.121
+       U     = U.125
+       ct1   = aenc(z.139, pk(~dkG.121))
+       ekU   = ekU.127
+       nU    = nU.128
+       pkTA  = pk(x.238)
+       sig1  = sig1.130
+       sigU  = sign(<'U', U.125, ekU.127, vkU.133>, x.238)
+       vkU   = vkU.133
+       z     = z.139
+       z.1   = true
+       z.2   = verify(sig1.130,
+                      <
+                       <'M1', U.125, aenc(z.139, pk(~dkG.121)), nU.128, 
+                        <'U', U.125, ekU.127, vkU.133>, 
+                        sign(<'U', U.125, ekU.127, vkU.133>, x.238)>, 
+                       $G.120>,
+                      vkU.133)
+    
+    5. $G    = $G.122
+       ~dkG  = ~dkG.123
+       U     = U.127
+       ct1   = ct1.128
+       ekU   = ekU.129
+       nU    = nU.130
+       pkTA  = pkTA.131
+       sig1  = sign(<
+                     <'M1', U.127, ct1.128, nU.130, <'U', U.127, ekU.129, pk(x.242)>, sigU.134
+                     >, 
+                     $G.122>,
+                    x.242)
+       sigU  = sigU.134
+       vkU   = pk(x.242)
+       z     = adec(ct1.128, ~dkG.123)
+       z.1   = verify(sigU.134, <'U', U.127, ekU.129, pk(x.242)>, pkTA.131)
+       z.2   = true
+    
+    6. $G    = $G.122
+       ~dkG  = ~dkG.123
+       U     = U.127
+       ct1   = ct1.128
+       ekU   = ekU.129
+       nU    = nU.130
+       pkTA  = pk(x.241)
+       sig1  = sign(<
+                     <'M1', U.127, ct1.128, nU.130, <'U', U.127, ekU.129, pk(x.242)>, 
+                      sign(<'U', U.127, ekU.129, pk(x.242)>, x.241)>, 
+                     $G.122>,
+                    x.242)
+       sigU  = sign(<'U', U.127, ekU.129, pk(x.242)>, x.241)
+       vkU   = pk(x.242)
+       z     = adec(ct1.128, ~dkG.123)
+       z.1   = true
+       z.2   = true
+    
+    7. $G    = $G.122
+       ~dkG  = ~dkG.123
+       U     = U.127
+       ct1   = aenc(z.141, pk(~dkG.123))
+       ekU   = ekU.129
+       nU    = nU.130
+       pkTA  = pkTA.131
+       sig1  = sign(<
+                     <'M1', U.127, aenc(z.141, pk(~dkG.123)), nU.130, 
+                      <'U', U.127, ekU.129, pk(x.242)>, sigU.134>, 
+                     $G.122>,
+                    x.242)
+       sigU  = sigU.134
+       vkU   = pk(x.242)
+       z     = z.141
+       z.1   = verify(sigU.134, <'U', U.127, ekU.129, pk(x.242)>, pkTA.131)
+       z.2   = true
+    
+    8. $G    = $G.122
+       ~dkG  = ~dkG.123
+       U     = U.127
+       ct1   = aenc(z.141, pk(~dkG.123))
+       ekU   = ekU.129
+       nU    = nU.130
+       pkTA  = pk(x.241)
+       sig1  = sign(<
+                     <'M1', U.127, aenc(z.141, pk(~dkG.123)), nU.130, 
+                      <'U', U.127, ekU.129, pk(x.242)>, 
+                      sign(<'U', U.127, ekU.129, pk(x.242)>, x.241)>, 
+                     $G.122>,
+                    x.242)
+       sigU  = sign(<'U', U.127, ekU.129, pk(x.242)>, x.241)
+       vkU   = pk(x.242)
+       z     = z.141
+       z.1   = true
+       z.2   = true
+  */
+
+rule (modulo E) UAV_2:
+   [
+   In( <<'M2', $G, ct2, nG, <'G', $G, ekG, vkG>, sigG>, sig2> ),
+   UAV_1( $U, $G, ~ss1, ~nU, h1, ~dk2 ), !TAPk( pkTA )
+   ]
+  --[
+  Eq( verify(sigG, <'G', $G, ekG, vkG>, pkTA), true ),
+  Eq( verify(sig2,
+             <<'M2', $G, ct2, nG, <'G', $G, ekG, vkG>, sigG>, $U, h1>, vkG),
+      true
+  ),
+  Running_U( $U, $G,
+             h(<'SK', ~ss1, adec(ct2, ~dk2), ~nU, nG, $U, $G, 
+                h(<h1, <'M2', $G, ct2, nG, <'G', $G, ekG, vkG>, sigG>, sig2>)>)
+  ),
+  Commit_U( $U, $G,
+            h(<'SK', ~ss1, adec(ct2, ~dk2), ~nU, nG, $U, $G, 
+               h(<h1, <'M2', $G, ct2, nG, <'G', $G, ekG, vkG>, sigG>, sig2>)>)
+  ),
+  SecretU( $U, $G,
+           h(<'SK', ~ss1, adec(ct2, ~dk2), ~nU, nG, $U, $G, 
+              h(<h1, <'M2', $G, ct2, nG, <'G', $G, ekG, vkG>, sigG>, sig2>)>)
+  )
+  ]->
+   [
+   Out( <'M3', $U, 
+         senc(<
+               h(<'M3', h(<h1, <'M2', $G, ct2, nG, <'G', $G, ekG, vkG>, sigG>, sig2>)
+                 >), 
+               'ts3'>,
+              h(<'SK', ~ss1, adec(ct2, ~dk2), ~nU, nG, $U, $G, 
+                 h(<h1, <'M2', $G, ct2, nG, <'G', $G, ekG, vkG>, sigG>, sig2>)>))
+        >
+   )
+   ]
+
+  /*
+  rule (modulo AC) UAV_2:
+     [
+     In( <<'M2', $G, ct2, nG, <'G', $G, ekG, vkG>, sigG>, sig2> ),
+     UAV_1( $U, $G, ~ss1, ~nU, h1, ~dk2 ), !TAPk( pkTA )
+     ]
+    --[
+    Eq( z.1, true ), Eq( z.2, true ),
+    Running_U( $U, $G,
+               h(<'SK', ~ss1, z, ~nU, nG, $U, $G, 
+                  h(<h1, <'M2', $G, ct2, nG, <'G', $G, ekG, vkG>, sigG>, sig2>)>)
+    ),
+    Commit_U( $U, $G,
+              h(<'SK', ~ss1, z, ~nU, nG, $U, $G, 
+                 h(<h1, <'M2', $G, ct2, nG, <'G', $G, ekG, vkG>, sigG>, sig2>)>)
+    ),
+    SecretU( $U, $G,
+             h(<'SK', ~ss1, z, ~nU, nG, $U, $G, 
+                h(<h1, <'M2', $G, ct2, nG, <'G', $G, ekG, vkG>, sigG>, sig2>)>)
+    )
+    ]->
+     [
+     Out( <'M3', $U, 
+           senc(<
+                 h(<'M3', h(<h1, <'M2', $G, ct2, nG, <'G', $G, ekG, vkG>, sigG>, sig2>)
+                   >), 
+                 'ts3'>,
+                h(<'SK', ~ss1, z, ~nU, nG, $U, $G, 
+                   h(<h1, <'M2', $G, ct2, nG, <'G', $G, ekG, vkG>, sigG>, sig2>)>))
+          >
+     )
+     ]
+    variants (modulo AC)
+    1. $G    = $G.35
+       $U    = $U.36
+       ~dk2  = ~dk2.37
+       ct2   = ct2.40
+       ekG   = ekG.41
+       h1    = h1.42
+       nG    = nG.43
+       pkTA  = pkTA.44
+       sig2  = sig2.45
+       sigG  = sigG.46
+       vkG   = vkG.47
+       z     = adec(ct2.40, ~dk2.37)
+       z.1   = verify(sigG.46, <'G', $G.35, ekG.41, vkG.47>, pkTA.44)
+       z.2   = verify(sig2.45,
+                      <<'M2', $G.35, ct2.40, nG.43, <'G', $G.35, ekG.41, vkG.47>, sigG.46>, 
+                       $U.36, h1.42>,
+                      vkG.47)
+    
+    2. $G    = $G.41
+       $U    = $U.42
+       ~dk2  = ~dk2.43
+       ct2   = aenc(z.59, pk(~dk2.43))
+       ekG   = ekG.47
+       h1    = h1.48
+       nG    = nG.49
+       pkTA  = pkTA.50
+       sig2  = sig2.51
+       sigG  = sigG.52
+       vkG   = vkG.53
+       z     = z.59
+       z.1   = verify(sigG.52, <'G', $G.41, ekG.47, vkG.53>, pkTA.50)
+       z.2   = verify(sig2.51,
+                      <
+                       <'M2', $G.41, aenc(z.59, pk(~dk2.43)), nG.49, 
+                        <'G', $G.41, ekG.47, vkG.53>, sigG.52>, 
+                       $U.42, h1.48>,
+                      vkG.53)
+    
+    3. $G    = $G.116
+       $U    = $U.117
+       ~dk2  = ~dk2.118
+       ct2   = ct2.121
+       ekG   = ekG.122
+       h1    = h1.123
+       nG    = nG.124
+       pkTA  = pk(x.230)
+       sig2  = sig2.126
+       sigG  = sign(<'G', $G.116, ekG.122, vkG.128>, x.230)
+       vkG   = vkG.128
+       z     = adec(ct2.121, ~dk2.118)
+       z.1   = true
+       z.2   = verify(sig2.126,
+                      <
+                       <'M2', $G.116, ct2.121, nG.124, <'G', $G.116, ekG.122, vkG.128>, 
+                        sign(<'G', $G.116, ekG.122, vkG.128>, x.230)>, 
+                       $U.117, h1.123>,
+                      vkG.128)
+    
+    4. $G    = $G.116
+       $U    = $U.117
+       ~dk2  = ~dk2.118
+       ct2   = aenc(z.134, pk(~dk2.118))
+       ekG   = ekG.122
+       h1    = h1.123
+       nG    = nG.124
+       pkTA  = pk(x.230)
+       sig2  = sig2.126
+       sigG  = sign(<'G', $G.116, ekG.122, vkG.128>, x.230)
+       vkG   = vkG.128
+       z     = z.134
+       z.1   = true
+       z.2   = verify(sig2.126,
+                      <
+                       <'M2', $G.116, aenc(z.134, pk(~dk2.118)), nG.124, 
+                        <'G', $G.116, ekG.122, vkG.128>, 
+                        sign(<'G', $G.116, ekG.122, vkG.128>, x.230)>, 
+                       $U.117, h1.123>,
+                      vkG.128)
+    
+    5. $G    = $G.117
+       $U    = $U.118
+       ~dk2  = ~dk2.119
+       ct2   = ct2.122
+       ekG   = ekG.123
+       h1    = h1.124
+       nG    = nG.125
+       pkTA  = pkTA.126
+       sig2  = sign(<
+                     <'M2', $G.117, ct2.122, nG.125, <'G', $G.117, ekG.123, pk(x.232)>, 
+                      sigG.128>, 
+                     $U.118, h1.124>,
+                    x.232)
+       sigG  = sigG.128
+       vkG   = pk(x.232)
+       z     = adec(ct2.122, ~dk2.119)
+       z.1   = verify(sigG.128, <'G', $G.117, ekG.123, pk(x.232)>, pkTA.126)
+       z.2   = true
+    
+    6. $G    = $G.117
+       $U    = $U.118
+       ~dk2  = ~dk2.119
+       ct2   = ct2.122
+       ekG   = ekG.123
+       h1    = h1.124
+       nG    = nG.125
+       pkTA  = pk(x.231)
+       sig2  = sign(<
+                     <'M2', $G.117, ct2.122, nG.125, <'G', $G.117, ekG.123, pk(x.232)>, 
+                      sign(<'G', $G.117, ekG.123, pk(x.232)>, x.231)>, 
+                     $U.118, h1.124>,
+                    x.232)
+       sigG  = sign(<'G', $G.117, ekG.123, pk(x.232)>, x.231)
+       vkG   = pk(x.232)
+       z     = adec(ct2.122, ~dk2.119)
+       z.1   = true
+       z.2   = true
+    
+    7. $G    = $G.117
+       $U    = $U.118
+       ~dk2  = ~dk2.119
+       ct2   = aenc(z.135, pk(~dk2.119))
+       ekG   = ekG.123
+       h1    = h1.124
+       nG    = nG.125
+       pkTA  = pkTA.126
+       sig2  = sign(<
+                     <'M2', $G.117, aenc(z.135, pk(~dk2.119)), nG.125, 
+                      <'G', $G.117, ekG.123, pk(x.232)>, sigG.128>, 
+                     $U.118, h1.124>,
+                    x.232)
+       sigG  = sigG.128
+       vkG   = pk(x.232)
+       z     = z.135
+       z.1   = verify(sigG.128, <'G', $G.117, ekG.123, pk(x.232)>, pkTA.126)
+       z.2   = true
+    
+    8. $G    = $G.117
+       $U    = $U.118
+       ~dk2  = ~dk2.119
+       ct2   = aenc(z.135, pk(~dk2.119))
+       ekG   = ekG.123
+       h1    = h1.124
+       nG    = nG.125
+       pkTA  = pk(x.231)
+       sig2  = sign(<
+                     <'M2', $G.117, aenc(z.135, pk(~dk2.119)), nG.125, 
+                      <'G', $G.117, ekG.123, pk(x.232)>, 
+                      sign(<'G', $G.117, ekG.123, pk(x.232)>, x.231)>, 
+                     $U.118, h1.124>,
+                    x.232)
+       sigG  = sign(<'G', $G.117, ekG.123, pk(x.232)>, x.231)
+       vkG   = pk(x.232)
+       z     = z.135
+       z.1   = true
+       z.2   = true
+  */
+
+rule (modulo E) GCS_2:
+   [ In( <'M3', U, senc(<h(<'M3', th>), ts3>, SK)> ), GCS_1( $G, U, SK, th )
+   ]
+  --[ Commit_G( $G, U, SK ), SecretG( $G, U, SK ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+lemma executable:
+  exists-trace
+  "∃ G U k #i #j.
+    ((Commit_G( G, U, k ) @ #i) ∧ (Commit_U( U, G, k ) @ #j)) ∧
+    (¬(∃ A #r. LtkReveal( A ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ G U k #i #j.
+  (Commit_G( G, U, k ) @ #i) ∧ (Commit_U( U, G, k ) @ #j)
+ ∧
+  ∀ A #r. (LtkReveal( A ) @ #r) ⇒ ⊥"
+*/
+simplify
+solve( GCS_1( $G, $U,
+              h(<'SK', ~ss1, z, ~nU, nG, $U, $G, 
+                 h(<h1, 
+                    <'M2', $G, ct2, nG, <'G', $G, ekG, pk(x)>, 
+                     sign(<'G', $G, ekG, pk(x)>, x.1)>, 
+                    sign(<
+                          <'M2', $G, ct2, nG, <'G', $G, ekG, pk(x)>, 
+                           sign(<'G', $G, ekG, pk(x)>, x.1)>, 
+                          $U, h1>,
+                         x)
+                   >)
+                >),
+              th
+       ) ▶₁ #i )
+  case GCS_1
+  solve( UAV_1( $U, $G, ~ss1, ~nU,
+                h(<
+                   <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk2), pk(x)>, 
+                    sign(<'U', $U, pk(~dk2), pk(x)>, ~ska)>, 
+                   sign(<
+                         <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk2), pk(x)>, 
+                          sign(<'U', $U, pk(~dk2), pk(x)>, ~ska)>, 
+                         $G>,
+                        x)
+                  >),
+                ~dk2
+         ) ▶₁ #j )
+    case UAV_1
+    solve( !TAPk( pk(~ska) ) ▶₂ #j )
+      case TA_Setup
+      solve( !KU( senc(<
+                        h(<'M3', 
+                           h(<
+                              h(<
+                                 <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                  sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                 sign(<
+                                       <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                        sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                       $G>,
+                                      ~skU)
+                                >), 
+                              <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                               sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                              sign(<
+                                    <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                     sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                    $U, 
+                                    h(<
+                                       <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                        sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                       sign(<
+                                             <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                              <'U', $U, pk(~dk2), pk(~skU)>, 
+                                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                             $G>,
+                                            ~skU)
+                                      >)
+                                   >,
+                                   ~skG)
+                             >)
+                          >), 
+                        ts3>,
+                       h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                          h(<
+                             h(<
+                                <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                 sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                sign(<
+                                      <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                       sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                      $G>,
+                                     ~skU)
+                               >), 
+                             <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                              sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                             sign(<
+                                   <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                    sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                   $U, 
+                                   h(<
+                                      <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                       sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                      sign(<
+                                            <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                             <'U', $U, pk(~dk2), pk(~skU)>, 
+                                             sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                            $G>,
+                                           ~skU)
+                                     >)
+                                  >,
+                                  ~skG)
+                            >)
+                         >))
+             ) @ #vk.10 )
+        case UAV_2
+        solve( !KU( ~nU ) @ #vk.33 )
+          case UAV_1
+          solve( !KU( ~nG ) @ #vk.25 )
+            case GCS_1
+            solve( !KU( sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska) ) @ #vk.30 )
+              case GCS_1
+              solve( splitEqs(3) )
+                case split_case_2
+                solve( !KU( sign(<'U', U.1, ekU, pk(x)>, ~ska) ) @ #vk.54 )
+                  case Register_UAV
+                  solve( !KU( sign(<
+                                    <'M1', $U.1, aenc(z, pk(~dkG)), nU.1, <'U', $U.1, pk(~dk), pk(~sk)>, 
+                                     sign(<'U', $U.1, pk(~dk), pk(~sk)>, ~ska)>, 
+                                    $G>,
+                                   ~sk)
+                         ) @ #vk.55 )
+                    case UAV_1
+                    solve( !KU( ~nU.1 ) @ #vk.52 )
+                      case UAV_1
+                      solve( !KU( sign(<
+                                        <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                         sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                        $U, 
+                                        h(<
+                                           <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                            <'U', $U, pk(~dk2), pk(~skU)>, 
+                                            sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                           sign(<
+                                                 <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                                  <'U', $U, pk(~dk2), pk(~skU)>, 
+                                                  sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                                 $G>,
+                                                ~skU)
+                                          >)
+                                       >,
+                                       ~skG)
+                             ) @ #vk.37 )
+                        case GCS_1
+                        solve( !KU( sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska) ) @ #vk.48 )
+                          case Register_UAV
+                          solve( !KU( sign(<
+                                            <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                             <'U', $U, pk(~dk2), pk(~skU)>, 
+                                             sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                            $G>,
+                                           ~skU)
+                                 ) @ #vk.49 )
+                            case UAV_1
+                            solve( !KU( pk(~skG) ) @ #vk.42 )
+                              case GCS_1
+                              solve( !KU( aenc(~ss1, pk(~dkG)) ) @ #vk.44 )
+                                case UAV_1
+                                solve( !KU( pk(~skU) ) @ #vk.49 )
+                                  case Register_UAV
+                                  solve( !KU( aenc(~ss2, pk(~dk2)) ) @ #vk.42 )
+                                    case GCS_1
+                                    solve( !KU( pk(~dkG) ) @ #vk.45 )
+                                      case GCS_1
+                                      solve( !KU( pk(~dk2) ) @ #vk.49 )
+                                        case Register_UAV
+                                        solve( !KU( pk(~sk) ) @ #vk.55 )
+                                          case Register_UAV
+                                          solve( !KU( aenc(~ss1.1, pk(~dkG)) ) @ #vk.53 )
+                                            case UAV_1
+                                            solve( !KU( pk(~dk) ) @ #vk.55 )
+                                              case Register_UAV
+                                              SOLVED // trace found
+                                            qed
+                                          qed
+                                        qed
+                                      qed
+                                    qed
+                                  qed
+                                qed
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma secrecy_UAV:
+  all-traces
+  "∀ U G k #i.
+    (SecretU( U, G, k ) @ #i) ⇒
+    (((¬(∃ #j. K( k ) @ #j)) ∨ (∃ #r. LtkReveal( U ) @ #r)) ∨
+     (∃ #r. LtkReveal( G ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k #i.
+  (SecretU( U, G, k ) @ #i)
+ ∧
+  (∃ #j. (K( k ) @ #j)) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( UAV_1( $U, $G, ~ss1, ~nU, h1, ~dk2 ) ▶₁ #i )
+  case UAV_1
+  solve( !TAPk( pk(x.1) ) ▶₂ #i )
+    case TA_Setup
+    solve( splitEqs(0) )
+      case split_case_1
+      solve( !KU( sign(<'G', $G, ekG, pk(x)>, ~ska) ) @ #vk.16 )
+        case GCS_1
+        solve( splitEqs(2) )
+          case split_case_1
+          solve( !KU( sign(<
+                            <'M2', $G, ct2, nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                             sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                            $U, 
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >)
+                           >,
+                           ~sk)
+                 ) @ #vk.17 )
+            case GCS_1
+            by contradiction /* non-normal terms */
+          next
+            case c_sign
+            solve( !KU( ~sk ) @ #vk.38 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        next
+          case split_case_2
+          solve( !KU( sign(<
+                            <'M2', $G, ct2, nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                             sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                            $U, 
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >)
+                           >,
+                           ~sk)
+                 ) @ #vk.17 )
+            case GCS_1
+            by contradiction /* non-normal terms */
+          next
+            case c_sign
+            solve( !KU( ~sk ) @ #vk.38 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      next
+        case Register_GCS
+        solve( !KU( sign(<
+                          <'M2', $G, ct2, nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                           sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                          $U, 
+                          h(<
+                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                             sign(<
+                                   <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                    sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                   $G>,
+                                  ~skU)
+                            >)
+                         >,
+                         ~sk)
+               ) @ #vk.17 )
+          case GCS_1
+          by contradiction /* non-normal terms */
+        next
+          case c_sign
+          solve( !KU( ~sk ) @ #vk.20 )
+            case Reveal_Ltk
+            by contradiction /* from formulas */
+          qed
+        qed
+      next
+        case c_sign
+        by solve( !KU( ~ska ) @ #vk.19 )
+      qed
+    next
+      case split_case_2
+      solve( !KU( sign(<'G', $G, ekG, pk(x)>, ~ska) ) @ #vk.16 )
+        case GCS_1
+        solve( splitEqs(2) )
+          case split_case_1
+          solve( !KU( sign(<
+                            <'M2', $G, aenc(z, pk(~dk2)), nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                             sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                            $U, 
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >)
+                           >,
+                           ~sk)
+                 ) @ #vk.17 )
+            case GCS_1
+            solve( !KU( sign(<'U', U.1, ekU, pk(x)>, ~ska) ) @ #vk.37 )
+              case Register_UAV
+              solve( !KU( sign(<
+                                <'M1', $U.1, ct1, nU.1, <'U', $U.1, pk(~dk.1), pk(~sk.1)>, 
+                                 sign(<'U', $U.1, pk(~dk.1), pk(~sk.1)>, ~ska)>, 
+                                $G>,
+                               ~sk.1)
+                     ) @ #vk.40 )
+                case UAV_1
+                by contradiction /* non-normal terms */
+              next
+                case c_sign
+                solve( !KU( ~sk.1 ) @ #vk.54 )
+                  case Reveal_Ltk
+                  solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                                 h(<
+                                    h(<
+                                       <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                        sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                       sign(<
+                                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                              <'U', $U, pk(~dk2), pk(~skU)>, 
+                                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                             $G>,
+                                            ~skU)
+                                      >), 
+                                    <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                     sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                    sign(<
+                                          <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                           sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                          $U, 
+                                          h(<
+                                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                              <'U', $U, pk(~dk2), pk(~skU)>, 
+                                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                             sign(<
+                                                   <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                                    <'U', $U, pk(~dk2), pk(~skU)>, 
+                                                    sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                                   $G>,
+                                                  ~skU)
+                                            >)
+                                         >,
+                                         ~sk)
+                                   >)
+                                >)
+                         ) @ #vk.25 )
+                    case c_h
+                    solve( !KU( ~ss1 ) @ #vk.62 )
+                      case UAV_1
+                      solve( !KU( ~ss2 ) @ #vk.64 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.66 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case UAV_1
+              solve( !KU( sign(<
+                                <'M1', $U.1, ct1, nU.1, <'U', $U.1, pk(~dkU), pk(~skU.1)>, 
+                                 sign(<'U', $U.1, pk(~dkU), pk(~skU.1)>, ~ska)>, 
+                                $G>,
+                               ~skU.1)
+                     ) @ #vk.40 )
+                case UAV_1
+                by contradiction /* non-normal terms */
+              next
+                case c_sign
+                solve( !KU( ~skU.1 ) @ #vk.54 )
+                  case Reveal_Ltk
+                  solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                                 h(<
+                                    h(<
+                                       <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                        sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                       sign(<
+                                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                              <'U', $U, pk(~dk2), pk(~skU)>, 
+                                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                             $G>,
+                                            ~skU)
+                                      >), 
+                                    <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                     sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                    sign(<
+                                          <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                           sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                          $U, 
+                                          h(<
+                                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                              <'U', $U, pk(~dk2), pk(~skU)>, 
+                                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                             sign(<
+                                                   <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                                    <'U', $U, pk(~dk2), pk(~skU)>, 
+                                                    sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                                   $G>,
+                                                  ~skU)
+                                            >)
+                                         >,
+                                         ~sk)
+                                   >)
+                                >)
+                         ) @ #vk.25 )
+                    case c_h
+                    solve( !KU( ~ss1 ) @ #vk.62 )
+                      case UAV_1
+                      solve( !KU( ~ss2 ) @ #vk.64 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.66 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case c_sign
+              by solve( !KU( ~ska ) @ #vk.53 )
+            qed
+          next
+            case c_sign
+            solve( !KU( ~sk ) @ #vk.38 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        next
+          case split_case_2
+          solve( !KU( sign(<
+                            <'M2', $G, aenc(z, pk(~dk2)), nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                             sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                            $U, 
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >)
+                           >,
+                           ~sk)
+                 ) @ #vk.17 )
+            case GCS_1
+            solve( !KU( sign(<'U', U.1, ekU, pk(x)>, ~ska) ) @ #vk.37 )
+              case Register_UAV
+              solve( !KU( sign(<
+                                <'M1', $U.1, aenc(z, pk(~dk)), nU.1, <'U', $U.1, pk(~dk.1), pk(~sk.1)>, 
+                                 sign(<'U', $U.1, pk(~dk.1), pk(~sk.1)>, ~ska)>, 
+                                $G>,
+                               ~sk.1)
+                     ) @ #vk.40 )
+                case UAV_1
+                solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                               h(<
+                                  h(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     sign(<
+                                           <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                            <'U', $U, pk(~dk2), pk(~skU)>, 
+                                            sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                           $G>,
+                                          ~skU)
+                                    >), 
+                                  <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                   sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                  sign(<
+                                        <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                         sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                        $U, 
+                                        h(<
+                                           <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                            <'U', $U, pk(~dk2), pk(~skU)>, 
+                                            sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                           sign(<
+                                                 <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                                  <'U', $U, pk(~dk2), pk(~skU)>, 
+                                                  sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                                 $G>,
+                                                ~skU)
+                                          >)
+                                       >,
+                                       ~sk)
+                                 >)
+                              >)
+                       ) @ #vk.21 )
+                  case c_h
+                  solve( !KU( ~ss1 ) @ #vk.60 )
+                    case UAV_1
+                    solve( !KU( ~ss2 ) @ #vk.62 )
+                      case GCS_1
+                      solve( !KU( ~dk ) @ #vk.64 )
+                        case Reveal_Ltk
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case c_sign
+                solve( !KU( ~sk.1 ) @ #vk.54 )
+                  case Reveal_Ltk
+                  solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                                 h(<
+                                    h(<
+                                       <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                        sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                       sign(<
+                                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                              <'U', $U, pk(~dk2), pk(~skU)>, 
+                                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                             $G>,
+                                            ~skU)
+                                      >), 
+                                    <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                     sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                    sign(<
+                                          <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                           sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                          $U, 
+                                          h(<
+                                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                              <'U', $U, pk(~dk2), pk(~skU)>, 
+                                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                             sign(<
+                                                   <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                                    <'U', $U, pk(~dk2), pk(~skU)>, 
+                                                    sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                                   $G>,
+                                                  ~skU)
+                                            >)
+                                         >,
+                                         ~sk)
+                                   >)
+                                >)
+                         ) @ #vk.25 )
+                    case c_h
+                    solve( !KU( ~ss1 ) @ #vk.62 )
+                      case UAV_1
+                      solve( !KU( ~ss2 ) @ #vk.64 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.66 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case UAV_1
+              solve( !KU( sign(<
+                                <'M1', $U.1, aenc(z, pk(~dk)), nU.1, <'U', $U.1, pk(~dkU), pk(~skU.1)>, 
+                                 sign(<'U', $U.1, pk(~dkU), pk(~skU.1)>, ~ska)>, 
+                                $G>,
+                               ~skU.1)
+                     ) @ #vk.40 )
+                case UAV_1
+                solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                               h(<
+                                  h(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     sign(<
+                                           <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                            <'U', $U, pk(~dk2), pk(~skU)>, 
+                                            sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                           $G>,
+                                          ~skU)
+                                    >), 
+                                  <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                   sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                  sign(<
+                                        <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                         sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                        $U, 
+                                        h(<
+                                           <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                            <'U', $U, pk(~dk2), pk(~skU)>, 
+                                            sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                           sign(<
+                                                 <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                                  <'U', $U, pk(~dk2), pk(~skU)>, 
+                                                  sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                                 $G>,
+                                                ~skU)
+                                          >)
+                                       >,
+                                       ~sk)
+                                 >)
+                              >)
+                       ) @ #vk.21 )
+                  case c_h
+                  solve( !KU( ~ss1 ) @ #vk.60 )
+                    case UAV_1
+                    solve( !KU( ~ss2 ) @ #vk.62 )
+                      case GCS_1
+                      solve( !KU( ~dk ) @ #vk.64 )
+                        case Reveal_Ltk
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case c_sign
+                solve( !KU( ~skU.1 ) @ #vk.54 )
+                  case Reveal_Ltk
+                  solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                                 h(<
+                                    h(<
+                                       <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                        sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                       sign(<
+                                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                              <'U', $U, pk(~dk2), pk(~skU)>, 
+                                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                             $G>,
+                                            ~skU)
+                                      >), 
+                                    <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                     sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                    sign(<
+                                          <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                           sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                          $U, 
+                                          h(<
+                                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                              <'U', $U, pk(~dk2), pk(~skU)>, 
+                                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                             sign(<
+                                                   <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                                    <'U', $U, pk(~dk2), pk(~skU)>, 
+                                                    sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                                   $G>,
+                                                  ~skU)
+                                            >)
+                                         >,
+                                         ~sk)
+                                   >)
+                                >)
+                         ) @ #vk.25 )
+                    case c_h
+                    solve( !KU( ~ss1 ) @ #vk.62 )
+                      case UAV_1
+                      solve( !KU( ~ss2 ) @ #vk.64 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.66 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case c_sign
+              by solve( !KU( ~ska ) @ #vk.53 )
+            qed
+          next
+            case c_sign
+            solve( !KU( ~sk ) @ #vk.38 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      next
+        case Register_GCS
+        solve( !KU( sign(<
+                          <'M2', $G, aenc(z, pk(~dk2)), nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                           sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                          $U, 
+                          h(<
+                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                             sign(<
+                                   <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                    sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                   $G>,
+                                  ~skU)
+                            >)
+                         >,
+                         ~sk)
+               ) @ #vk.17 )
+          case GCS_1
+          solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                         h(<
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >), 
+                            <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                             sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                            sign(<
+                                  <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                   sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                  $U, 
+                                  h(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     sign(<
+                                           <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                            <'U', $U, pk(~dk2), pk(~skU)>, 
+                                            sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                           $G>,
+                                          ~skU)
+                                    >)
+                                 >,
+                                 ~sk)
+                           >)
+                        >)
+                 ) @ #vk.18 )
+            case c_h
+            solve( !KU( ~ss1 ) @ #vk.44 )
+              case UAV_1
+              solve( !KU( ~ss2 ) @ #vk.46 )
+                case GCS_1
+                solve( !KU( ~dk ) @ #vk.48 )
+                  case Reveal_Ltk
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          qed
+        next
+          case c_sign
+          solve( !KU( ~sk ) @ #vk.20 )
+            case Reveal_Ltk
+            by contradiction /* from formulas */
+          qed
+        qed
+      next
+        case c_sign
+        by solve( !KU( ~ska ) @ #vk.19 )
+      qed
+    qed
+  qed
+qed
+
+lemma secrecy_GCS:
+  all-traces
+  "∀ G U k #i.
+    (SecretG( G, U, k ) @ #i) ⇒
+    (((¬(∃ #j. K( k ) @ #j)) ∨ (∃ #r. LtkReveal( U ) @ #r)) ∨
+     (∃ #r. LtkReveal( G ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ G U k #i.
+  (SecretG( G, U, k ) @ #i)
+ ∧
+  (∃ #j. (K( k ) @ #j)) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( GCS_1( $G, U, k, th ) ▶₁ #i )
+  case GCS_1
+  solve( splitEqs(1) )
+    case split_case_1
+    solve( !KU( sign(<'U', U, ekU, pk(x)>, ~ska) ) @ #vk.21 )
+      case Register_UAV
+      solve( !KU( sign(<
+                        <'M1', $U, aenc(z, pk(~dkG)), nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                         sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                        $G>,
+                       ~sk)
+             ) @ #vk.22 )
+        case UAV_1
+        solve( !KU( senc(<
+                          h(<'M3', 
+                             h(<
+                                h(<
+                                   <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                    sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                   sign(<
+                                         <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                          sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                         $G>,
+                                        ~sk)
+                                  >), 
+                                <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                 sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                sign(<
+                                      <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                       sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                      $U, 
+                                      h(<
+                                         <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                          sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                         sign(<
+                                               <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                                <'U', $U, pk(~dk), pk(~sk)>, 
+                                                sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                               $G>,
+                                              ~sk)
+                                        >)
+                                     >,
+                                     ~skG)
+                               >)
+                            >), 
+                          ts3>,
+                         h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                            h(<
+                               h(<
+                                  <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                   sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                  sign(<
+                                        <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                         sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                        $G>,
+                                       ~sk)
+                                 >), 
+                               <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                               sign(<
+                                     <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                      sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                     $U, 
+                                     h(<
+                                        <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                         sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                        sign(<
+                                              <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                               <'U', $U, pk(~dk), pk(~sk)>, 
+                                               sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                              $G>,
+                                             ~sk)
+                                       >)
+                                    >,
+                                    ~skG)
+                              >)
+                           >))
+               ) @ #vk.13 )
+          case UAV_2
+          solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                         h(<
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                      sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                     $G>,
+                                    ~sk)
+                              >), 
+                            <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                             sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                            sign(<
+                                  <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                   sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                  $U, 
+                                  h(<
+                                     <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                      sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                     sign(<
+                                           <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                            sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                           $G>,
+                                          ~sk)
+                                    >)
+                                 >,
+                                 ~skG)
+                           >)
+                        >)
+                 ) @ #vk.15 )
+            case c_h
+            solve( !KU( ~ss1 ) @ #vk.48 )
+              case UAV_1
+              solve( !KU( ~ss2 ) @ #vk.50 )
+                case GCS_1
+                solve( !KU( ~dkG ) @ #vk.52 )
+                  case Reveal_Ltk
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          qed
+        next
+          case c_senc
+          solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                         h(<
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                      sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                     $G>,
+                                    ~sk)
+                              >), 
+                            <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                             sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                            sign(<
+                                  <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                   sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                  $U, 
+                                  h(<
+                                     <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                      sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                     sign(<
+                                           <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                            sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                           $G>,
+                                          ~sk)
+                                    >)
+                                 >,
+                                 ~skG)
+                           >)
+                        >)
+                 ) @ #vk.15 )
+            case c_h
+            solve( !KU( ~ss1 ) @ #vk.31 )
+              case UAV_1
+              solve( !KU( ~ss2 ) @ #vk.34 )
+                case GCS_1
+                solve( !KU( ~dkG ) @ #vk.39 )
+                  case Reveal_Ltk
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          qed
+        qed
+      next
+        case c_sign
+        solve( !KU( ~sk ) @ #vk.24 )
+          case Reveal_Ltk
+          by contradiction /* from formulas */
+        qed
+      qed
+    next
+      case UAV_1
+      solve( !KU( sign(<
+                        <'M1', $U, aenc(z, pk(~dkG)), nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                         sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                        $G>,
+                       ~skU)
+             ) @ #vk.22 )
+        case UAV_1
+        solve( !KU( senc(<
+                          h(<'M3', 
+                             h(<
+                                h(<
+                                   <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                    sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                   sign(<
+                                         <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                          sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                         $G>,
+                                        ~skU)
+                                  >), 
+                                <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                 sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                sign(<
+                                      <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                       sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                      $U, 
+                                      h(<
+                                         <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                          sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                         sign(<
+                                               <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                                <'U', $U, pk(~dkU), pk(~skU)>, 
+                                                sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                               $G>,
+                                              ~skU)
+                                        >)
+                                     >,
+                                     ~skG)
+                               >)
+                            >), 
+                          ts3>,
+                         h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                            h(<
+                               h(<
+                                  <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                   sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                  sign(<
+                                        <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                         sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                        $G>,
+                                       ~skU)
+                                 >), 
+                               <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                               sign(<
+                                     <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                      sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                     $U, 
+                                     h(<
+                                        <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                         sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                        sign(<
+                                              <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                               <'U', $U, pk(~dkU), pk(~skU)>, 
+                                               sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                              $G>,
+                                             ~skU)
+                                       >)
+                                    >,
+                                    ~skG)
+                              >)
+                           >))
+               ) @ #vk.13 )
+          case UAV_2
+          solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                         h(<
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >), 
+                            <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                             sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                            sign(<
+                                  <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                   sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                  $U, 
+                                  h(<
+                                     <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                     sign(<
+                                           <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                            <'U', $U, pk(~dkU), pk(~skU)>, 
+                                            sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                           $G>,
+                                          ~skU)
+                                    >)
+                                 >,
+                                 ~skG)
+                           >)
+                        >)
+                 ) @ #vk.15 )
+            case c_h
+            solve( !KU( ~ss1 ) @ #vk.48 )
+              case UAV_1
+              solve( !KU( ~ss2 ) @ #vk.50 )
+                case GCS_1
+                solve( !KU( ~dkG ) @ #vk.52 )
+                  case Reveal_Ltk
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          qed
+        next
+          case c_senc
+          solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                         h(<
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >), 
+                            <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                             sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                            sign(<
+                                  <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                   sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                  $U, 
+                                  h(<
+                                     <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                     sign(<
+                                           <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                            <'U', $U, pk(~dkU), pk(~skU)>, 
+                                            sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                           $G>,
+                                          ~skU)
+                                    >)
+                                 >,
+                                 ~skG)
+                           >)
+                        >)
+                 ) @ #vk.15 )
+            case c_h
+            solve( !KU( ~ss1 ) @ #vk.31 )
+              case UAV_1
+              solve( !KU( ~ss2 ) @ #vk.34 )
+                case GCS_1
+                solve( !KU( ~dkG ) @ #vk.39 )
+                  case Reveal_Ltk
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          qed
+        qed
+      next
+        case c_sign
+        solve( !KU( ~skU ) @ #vk.24 )
+          case Reveal_Ltk
+          by contradiction /* from formulas */
+        qed
+      qed
+    next
+      case c_sign
+      by solve( !KU( ~ska ) @ #vk.23 )
+    qed
+  next
+    case split_case_2
+    solve( !KU( sign(<'U', U, ekU, pk(x)>, ~ska) ) @ #vk.21 )
+      case Register_UAV
+      solve( !KU( sign(<
+                        <'M1', $U, ct1, nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                         sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                        $G>,
+                       ~sk)
+             ) @ #vk.22 )
+        case UAV_1
+        by contradiction /* non-normal terms */
+      next
+        case c_sign
+        solve( !KU( ~sk ) @ #vk.24 )
+          case Reveal_Ltk
+          by contradiction /* from formulas */
+        qed
+      qed
+    next
+      case UAV_1
+      solve( !KU( sign(<
+                        <'M1', $U, ct1, nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                         sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                        $G>,
+                       ~skU)
+             ) @ #vk.22 )
+        case UAV_1
+        by contradiction /* non-normal terms */
+      next
+        case c_sign
+        solve( !KU( ~skU ) @ #vk.24 )
+          case Reveal_Ltk
+          by contradiction /* from formulas */
+        qed
+      qed
+    next
+      case c_sign
+      by solve( !KU( ~ska ) @ #vk.23 )
+    qed
+  qed
+qed
+
+lemma injective_agreement_GCS_on_UAV:
+  all-traces
+  "∀ G U k #i.
+    (Commit_G( G, U, k ) @ #i) ⇒
+    ((((∃ #j. (Running_U( U, G, k ) @ #j) ∧ (#j < #i)) ∧
+       (¬(∃ G2 U2 #i2. (Commit_G( G2, U2, k ) @ #i2) ∧ (¬(#i2 = #i))))) ∨
+      (∃ #r. LtkReveal( U ) @ #r)) ∨
+     (∃ #r. LtkReveal( G ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ G U k #i.
+  (Commit_G( G, U, k ) @ #i)
+ ∧
+  (((∀ #j. (Running_U( U, G, k ) @ #j) ⇒ ¬(#j < #i)) ∨
+    (∃ G2 U2 #i2. (Commit_G( G2, U2, k ) @ #i2) ∧ ¬(#i2 = #i)))) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( (∀ #j. (Running_U( U, $G, k ) @ #j) ⇒ ¬(#j < #i))  ∥
+       (∃ G2 U2 #i2. (Commit_G( G2, U2, k ) @ #i2) ∧ ¬(#i2 = #i)) )
+  case case_1
+  solve( GCS_1( $G, U, k, th ) ▶₁ #i )
+    case GCS_1
+    solve( splitEqs(1) )
+      case split_case_1
+      solve( !KU( sign(<'U', U, ekU, pk(x)>, ~ska) ) @ #vk.20 )
+        case Register_UAV
+        solve( !KU( sign(<
+                          <'M1', $U, aenc(z, pk(~dkG)), nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                           sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                          $G>,
+                         ~sk)
+               ) @ #vk.21 )
+          case UAV_1
+          solve( !KU( senc(<
+                            h(<'M3', 
+                               h(<
+                                  h(<
+                                     <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                      sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                     sign(<
+                                           <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                            sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                           $G>,
+                                          ~sk)
+                                    >), 
+                                  <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                   sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                  sign(<
+                                        <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                         sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                        $U, 
+                                        h(<
+                                           <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                            sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                           sign(<
+                                                 <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                                  <'U', $U, pk(~dk), pk(~sk)>, 
+                                                  sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                                 $G>,
+                                                ~sk)
+                                          >)
+                                       >,
+                                       ~skG)
+                                 >)
+                              >), 
+                            ts3>,
+                           h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                              h(<
+                                 h(<
+                                    <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                     sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                    sign(<
+                                          <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                           sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                          $G>,
+                                         ~sk)
+                                   >), 
+                                 <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                  sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                 sign(<
+                                       <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                        sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                       $U, 
+                                       h(<
+                                          <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                           sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                          sign(<
+                                                <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                                 <'U', $U, pk(~dk), pk(~sk)>, 
+                                                 sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                                $G>,
+                                               ~sk)
+                                         >)
+                                      >,
+                                      ~skG)
+                                >)
+                             >))
+                 ) @ #vk.13 )
+            case UAV_2
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                           h(<
+                              h(<
+                                 <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                  sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                 sign(<
+                                       <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                        sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                       $G>,
+                                      ~sk)
+                                >), 
+                              <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                               sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                              sign(<
+                                    <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                     sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                    $U, 
+                                    h(<
+                                       <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                        sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                       sign(<
+                                             <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                              <'U', $U, pk(~dk), pk(~sk)>, 
+                                              sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                             $G>,
+                                            ~sk)
+                                      >)
+                                   >,
+                                   ~skG)
+                             >)
+                          >)
+                   ) @ #vk.23 )
+              case c_h
+              solve( !KU( ~ss1 ) @ #vk.31 )
+                case UAV_1
+                solve( !KU( ~ss2 ) @ #vk.34 )
+                  case GCS_1
+                  solve( !KU( ~dkG ) @ #vk.39 )
+                    case Reveal_Ltk
+                    by contradiction /* from formulas */
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case c_sign
+          solve( !KU( ~sk ) @ #vk.23 )
+            case Reveal_Ltk
+            by contradiction /* from formulas */
+          qed
+        qed
+      next
+        case UAV_1
+        solve( !KU( sign(<
+                          <'M1', $U, aenc(z, pk(~dkG)), nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                           sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                          $G>,
+                         ~skU)
+               ) @ #vk.21 )
+          case UAV_1
+          solve( !KU( senc(<
+                            h(<'M3', 
+                               h(<
+                                  h(<
+                                     <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                     sign(<
+                                           <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                            <'U', $U, pk(~dkU), pk(~skU)>, 
+                                            sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                           $G>,
+                                          ~skU)
+                                    >), 
+                                  <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                   sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                  sign(<
+                                        <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                         sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                        $U, 
+                                        h(<
+                                           <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                            <'U', $U, pk(~dkU), pk(~skU)>, 
+                                            sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                           sign(<
+                                                 <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                                  <'U', $U, pk(~dkU), pk(~skU)>, 
+                                                  sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                                 $G>,
+                                                ~skU)
+                                          >)
+                                       >,
+                                       ~skG)
+                                 >)
+                              >), 
+                            ts3>,
+                           h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                              h(<
+                                 h(<
+                                    <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                     sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                    sign(<
+                                          <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                           <'U', $U, pk(~dkU), pk(~skU)>, 
+                                           sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                          $G>,
+                                         ~skU)
+                                   >), 
+                                 <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                  sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                 sign(<
+                                       <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                        sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                       $U, 
+                                       h(<
+                                          <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                           <'U', $U, pk(~dkU), pk(~skU)>, 
+                                           sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                          sign(<
+                                                <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                                 <'U', $U, pk(~dkU), pk(~skU)>, 
+                                                 sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                                $G>,
+                                               ~skU)
+                                         >)
+                                      >,
+                                      ~skG)
+                                >)
+                             >))
+                 ) @ #vk.13 )
+            case UAV_2
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                           h(<
+                              h(<
+                                 <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                  sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                 sign(<
+                                       <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                        sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                       $G>,
+                                      ~skU)
+                                >), 
+                              <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                               sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                              sign(<
+                                    <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                     sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                    $U, 
+                                    h(<
+                                       <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                        sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                       sign(<
+                                             <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                              <'U', $U, pk(~dkU), pk(~skU)>, 
+                                              sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                             $G>,
+                                            ~skU)
+                                      >)
+                                   >,
+                                   ~skG)
+                             >)
+                          >)
+                   ) @ #vk.23 )
+              case c_h
+              solve( !KU( ~ss1 ) @ #vk.31 )
+                case UAV_1
+                solve( !KU( ~ss2 ) @ #vk.34 )
+                  case GCS_1
+                  solve( !KU( ~dkG ) @ #vk.39 )
+                    case Reveal_Ltk
+                    by contradiction /* from formulas */
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case c_sign
+          solve( !KU( ~skU ) @ #vk.23 )
+            case Reveal_Ltk
+            by contradiction /* from formulas */
+          qed
+        qed
+      next
+        case c_sign
+        by solve( !KU( ~ska ) @ #vk.22 )
+      qed
+    next
+      case split_case_2
+      solve( !KU( sign(<'U', U, ekU, pk(x)>, ~ska) ) @ #vk.20 )
+        case Register_UAV
+        solve( !KU( sign(<
+                          <'M1', $U, ct1, nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                           sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                          $G>,
+                         ~sk)
+               ) @ #vk.21 )
+          case UAV_1
+          by contradiction /* non-normal terms */
+        next
+          case c_sign
+          solve( !KU( ~sk ) @ #vk.23 )
+            case Reveal_Ltk
+            by contradiction /* from formulas */
+          qed
+        qed
+      next
+        case UAV_1
+        solve( !KU( sign(<
+                          <'M1', $U, ct1, nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                           sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                          $G>,
+                         ~skU)
+               ) @ #vk.21 )
+          case UAV_1
+          by contradiction /* non-normal terms */
+        next
+          case c_sign
+          solve( !KU( ~skU ) @ #vk.23 )
+            case Reveal_Ltk
+            by contradiction /* from formulas */
+          qed
+        qed
+      next
+        case c_sign
+        by solve( !KU( ~ska ) @ #vk.22 )
+      qed
+    qed
+  qed
+next
+  case case_2
+  solve( (#i2 < #i)  ∥ (#i < #i2) )
+    case case_1
+    solve( GCS_1( $G, U, k, th ) ▶₁ #i )
+      case GCS_1
+      solve( GCS_1( $G.1, U2,
+                    h(<'SK', z, ~ss2, nU, ~nG, U, $G, 
+                       h(<
+                          h(<
+                             <'M1', U, ct1, nU, <'U', U, ekU, pk(x)>, sign(<'U', U, ekU, pk(x)>, ~ska)
+                             >, 
+                             sign(<
+                                   <'M1', U, ct1, nU, <'U', U, ekU, pk(x)>, sign(<'U', U, ekU, pk(x)>, ~ska)
+                                   >, 
+                                   $G>,
+                                  x)
+                            >), 
+                          <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                           sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                          sign(<
+                                <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                 sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                U, 
+                                h(<
+                                   <'M1', U, ct1, nU, <'U', U, ekU, pk(x)>, sign(<'U', U, ekU, pk(x)>, ~ska)
+                                   >, 
+                                   sign(<
+                                         <'M1', U, ct1, nU, <'U', U, ekU, pk(x)>, 
+                                          sign(<'U', U, ekU, pk(x)>, ~ska)>, 
+                                         $G>,
+                                        x)
+                                  >)
+                               >,
+                               ~skG)
+                         >)
+                      >),
+                    th
+             ) ▶₁ #i2 )
+        case GCS_1
+        by contradiction /* cyclic */
+      qed
+    qed
+  next
+    case case_2
+    solve( GCS_1( $G, U, k, th ) ▶₁ #i )
+      case GCS_1
+      solve( GCS_1( $G.1, U2,
+                    h(<'SK', z, ~ss2, nU, ~nG, U, $G, 
+                       h(<
+                          h(<
+                             <'M1', U, ct1, nU, <'U', U, ekU, pk(x)>, sign(<'U', U, ekU, pk(x)>, ~ska)
+                             >, 
+                             sign(<
+                                   <'M1', U, ct1, nU, <'U', U, ekU, pk(x)>, sign(<'U', U, ekU, pk(x)>, ~ska)
+                                   >, 
+                                   $G>,
+                                  x)
+                            >), 
+                          <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                           sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                          sign(<
+                                <'M2', $G, aenc(~ss2, ekU), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                 sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                U, 
+                                h(<
+                                   <'M1', U, ct1, nU, <'U', U, ekU, pk(x)>, sign(<'U', U, ekU, pk(x)>, ~ska)
+                                   >, 
+                                   sign(<
+                                         <'M1', U, ct1, nU, <'U', U, ekU, pk(x)>, 
+                                          sign(<'U', U, ekU, pk(x)>, ~ska)>, 
+                                         $G>,
+                                        x)
+                                  >)
+                               >,
+                               ~skG)
+                         >)
+                      >),
+                    th
+             ) ▶₁ #i2 )
+        case GCS_1
+        by contradiction /* cyclic */
+      qed
+    qed
+  qed
+qed
+
+lemma agreement_UAV_on_GCS:
+  all-traces
+  "∀ U G k #i.
+    (Commit_U( U, G, k ) @ #i) ⇒
+    (((∃ #j. (Running_G( G, U, k ) @ #j) ∧ (#j < #i)) ∨
+      (∃ #r. LtkReveal( G ) @ #r)) ∨
+     (∃ #r. LtkReveal( U ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k #i.
+  (Commit_U( U, G, k ) @ #i)
+ ∧
+  (∀ #j. (Running_G( G, U, k ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( UAV_1( $U, $G, ~ss1, ~nU, h1, ~dk2 ) ▶₁ #i )
+  case UAV_1
+  solve( !TAPk( pk(x.1) ) ▶₂ #i )
+    case TA_Setup
+    solve( splitEqs(0) )
+      case split_case_1
+      solve( !KU( sign(<'G', $G, ekG, pk(x)>, ~ska) ) @ #vk.16 )
+        case GCS_1
+        solve( splitEqs(2) )
+          case split_case_1
+          solve( !KU( sign(<
+                            <'M2', $G, ct2, nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                             sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                            $U, 
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >)
+                           >,
+                           ~sk)
+                 ) @ #vk.17 )
+            case GCS_1
+            by contradiction /* non-normal terms */
+          next
+            case c_sign
+            solve( !KU( ~sk ) @ #vk.37 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        next
+          case split_case_2
+          solve( !KU( sign(<
+                            <'M2', $G, ct2, nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                             sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                            $U, 
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >)
+                           >,
+                           ~sk)
+                 ) @ #vk.17 )
+            case GCS_1
+            by contradiction /* non-normal terms */
+          next
+            case c_sign
+            solve( !KU( ~sk ) @ #vk.37 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      next
+        case Register_GCS
+        solve( !KU( sign(<
+                          <'M2', $G, ct2, nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                           sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                          $U, 
+                          h(<
+                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                             sign(<
+                                   <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                    sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                   $G>,
+                                  ~skU)
+                            >)
+                         >,
+                         ~sk)
+               ) @ #vk.17 )
+          case GCS_1
+          by contradiction /* non-normal terms */
+        next
+          case c_sign
+          solve( !KU( ~sk ) @ #vk.19 )
+            case Reveal_Ltk
+            by contradiction /* from formulas */
+          qed
+        qed
+      next
+        case c_sign
+        by solve( !KU( ~ska ) @ #vk.18 )
+      qed
+    next
+      case split_case_2
+      solve( !KU( sign(<'G', $G, ekG, pk(x)>, ~ska) ) @ #vk.16 )
+        case GCS_1
+        solve( splitEqs(2) )
+          case split_case_1
+          solve( !KU( sign(<
+                            <'M2', $G, aenc(z, pk(~dk2)), nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                             sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                            $U, 
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >)
+                           >,
+                           ~sk)
+                 ) @ #vk.17 )
+            case GCS_1
+            by contradiction /* from formulas */
+          next
+            case c_sign
+            solve( !KU( ~sk ) @ #vk.37 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        next
+          case split_case_2
+          solve( !KU( sign(<
+                            <'M2', $G, aenc(z, pk(~dk2)), nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                             sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                            $U, 
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >)
+                           >,
+                           ~sk)
+                 ) @ #vk.17 )
+            case GCS_1
+            by contradiction /* from formulas */
+          next
+            case c_sign
+            solve( !KU( ~sk ) @ #vk.37 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      next
+        case Register_GCS
+        solve( !KU( sign(<
+                          <'M2', $G, aenc(z, pk(~dk2)), nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                           sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                          $U, 
+                          h(<
+                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                             sign(<
+                                   <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                    sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                   $G>,
+                                  ~skU)
+                            >)
+                         >,
+                         ~sk)
+               ) @ #vk.17 )
+          case GCS_1
+          by contradiction /* from formulas */
+        next
+          case c_sign
+          solve( !KU( ~sk ) @ #vk.19 )
+            case Reveal_Ltk
+            by contradiction /* from formulas */
+          qed
+        qed
+      next
+        case c_sign
+        by solve( !KU( ~ska ) @ #vk.18 )
+      qed
+    qed
+  qed
+qed
+
+lemma kci_UAV:
+  all-traces
+  "∀ U G k #i.
+    (Commit_U( U, G, k ) @ #i) ⇒
+    ((∃ #j. (Running_G( G, U, k ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #r. LtkReveal( G ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k #i.
+  (Commit_U( U, G, k ) @ #i)
+ ∧
+  (∀ #j. (Running_G( G, U, k ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( UAV_1( $U, $G, ~ss1, ~nU, h1, ~dk2 ) ▶₁ #i )
+  case UAV_1
+  solve( !TAPk( pk(x.1) ) ▶₂ #i )
+    case TA_Setup
+    solve( splitEqs(0) )
+      case split_case_1
+      solve( !KU( sign(<'G', $G, ekG, pk(x)>, ~ska) ) @ #vk.16 )
+        case GCS_1
+        solve( splitEqs(2) )
+          case split_case_1
+          solve( !KU( sign(<
+                            <'M2', $G, ct2, nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                             sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                            $U, 
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >)
+                           >,
+                           ~sk)
+                 ) @ #vk.17 )
+            case GCS_1
+            by contradiction /* non-normal terms */
+          next
+            case c_sign
+            solve( !KU( ~sk ) @ #vk.37 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        next
+          case split_case_2
+          solve( !KU( sign(<
+                            <'M2', $G, ct2, nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                             sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                            $U, 
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >)
+                           >,
+                           ~sk)
+                 ) @ #vk.17 )
+            case GCS_1
+            by contradiction /* non-normal terms */
+          next
+            case c_sign
+            solve( !KU( ~sk ) @ #vk.37 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      next
+        case Register_GCS
+        solve( !KU( sign(<
+                          <'M2', $G, ct2, nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                           sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                          $U, 
+                          h(<
+                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                             sign(<
+                                   <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                    sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                   $G>,
+                                  ~skU)
+                            >)
+                         >,
+                         ~sk)
+               ) @ #vk.17 )
+          case GCS_1
+          by contradiction /* non-normal terms */
+        next
+          case c_sign
+          solve( !KU( ~sk ) @ #vk.19 )
+            case Reveal_Ltk
+            by contradiction /* from formulas */
+          qed
+        qed
+      next
+        case c_sign
+        by solve( !KU( ~ska ) @ #vk.18 )
+      qed
+    next
+      case split_case_2
+      solve( !KU( sign(<'G', $G, ekG, pk(x)>, ~ska) ) @ #vk.16 )
+        case GCS_1
+        solve( splitEqs(2) )
+          case split_case_1
+          solve( !KU( sign(<
+                            <'M2', $G, aenc(z, pk(~dk2)), nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                             sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                            $U, 
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >)
+                           >,
+                           ~sk)
+                 ) @ #vk.17 )
+            case GCS_1
+            by contradiction /* from formulas */
+          next
+            case c_sign
+            solve( !KU( ~sk ) @ #vk.37 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        next
+          case split_case_2
+          solve( !KU( sign(<
+                            <'M2', $G, aenc(z, pk(~dk2)), nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                             sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                            $U, 
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >)
+                           >,
+                           ~sk)
+                 ) @ #vk.17 )
+            case GCS_1
+            by contradiction /* from formulas */
+          next
+            case c_sign
+            solve( !KU( ~sk ) @ #vk.37 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      next
+        case Register_GCS
+        solve( !KU( sign(<
+                          <'M2', $G, aenc(z, pk(~dk2)), nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                           sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                          $U, 
+                          h(<
+                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                             sign(<
+                                   <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                    sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                   $G>,
+                                  ~skU)
+                            >)
+                         >,
+                         ~sk)
+               ) @ #vk.17 )
+          case GCS_1
+          by contradiction /* from formulas */
+        next
+          case c_sign
+          solve( !KU( ~sk ) @ #vk.19 )
+            case Reveal_Ltk
+            by contradiction /* from formulas */
+          qed
+        qed
+      next
+        case c_sign
+        by solve( !KU( ~ska ) @ #vk.18 )
+      qed
+    qed
+  qed
+qed
+
+lemma kci_GCS:
+  all-traces
+  "∀ G U k #i.
+    (Commit_G( G, U, k ) @ #i) ⇒
+    ((∃ #j. (Running_U( U, G, k ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #r. LtkReveal( U ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ G U k #i.
+  (Commit_G( G, U, k ) @ #i)
+ ∧
+  (∀ #j. (Running_U( U, G, k ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( GCS_1( $G, U, k, th ) ▶₁ #i )
+  case GCS_1
+  solve( splitEqs(1) )
+    case split_case_1
+    solve( !KU( sign(<'U', U, ekU, pk(x)>, ~ska) ) @ #vk.20 )
+      case Register_UAV
+      solve( !KU( sign(<
+                        <'M1', $U, aenc(z, pk(~dkG)), nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                         sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                        $G>,
+                       ~sk)
+             ) @ #vk.21 )
+        case UAV_1
+        solve( !KU( senc(<
+                          h(<'M3', 
+                             h(<
+                                h(<
+                                   <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                    sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                   sign(<
+                                         <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                          sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                         $G>,
+                                        ~sk)
+                                  >), 
+                                <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                 sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                sign(<
+                                      <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                       sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                      $U, 
+                                      h(<
+                                         <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                          sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                         sign(<
+                                               <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                                <'U', $U, pk(~dk), pk(~sk)>, 
+                                                sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                               $G>,
+                                              ~sk)
+                                        >)
+                                     >,
+                                     ~skG)
+                               >)
+                            >), 
+                          ts3>,
+                         h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                            h(<
+                               h(<
+                                  <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                   sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                  sign(<
+                                        <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                         sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                        $G>,
+                                       ~sk)
+                                 >), 
+                               <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                               sign(<
+                                     <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                      sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                     $U, 
+                                     h(<
+                                        <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                         sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                        sign(<
+                                              <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                               <'U', $U, pk(~dk), pk(~sk)>, 
+                                               sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                              $G>,
+                                             ~sk)
+                                       >)
+                                    >,
+                                    ~skG)
+                              >)
+                           >))
+               ) @ #vk.13 )
+          case UAV_2
+          by contradiction /* from formulas */
+        next
+          case c_senc
+          solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                         h(<
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                      sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                     $G>,
+                                    ~sk)
+                              >), 
+                            <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                             sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                            sign(<
+                                  <'M2', $G, aenc(~ss2, pk(~dk)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                   sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                  $U, 
+                                  h(<
+                                     <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                      sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                     sign(<
+                                           <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                                            sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                                           $G>,
+                                          ~sk)
+                                    >)
+                                 >,
+                                 ~skG)
+                           >)
+                        >)
+                 ) @ #vk.23 )
+            case c_h
+            solve( !KU( ~ss1 ) @ #vk.31 )
+              case UAV_1
+              solve( !KU( ~ss2 ) @ #vk.34 )
+                case GCS_1
+                solve( !KU( ~dkG ) @ #vk.39 )
+                  case Reveal_Ltk
+                  solve( !KU( ~dk ) @ #vk.40 )
+                    case Reveal_Ltk
+                    by contradiction /* from formulas */
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      next
+        case c_sign
+        solve( !KU( ~sk ) @ #vk.23 )
+          case Reveal_Ltk
+          by contradiction /* from formulas */
+        qed
+      qed
+    next
+      case UAV_1
+      solve( !KU( sign(<
+                        <'M1', $U, aenc(z, pk(~dkG)), nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                         sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                        $G>,
+                       ~skU)
+             ) @ #vk.21 )
+        case UAV_1
+        solve( !KU( senc(<
+                          h(<'M3', 
+                             h(<
+                                h(<
+                                   <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                    sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                   sign(<
+                                         <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                          sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                         $G>,
+                                        ~skU)
+                                  >), 
+                                <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                 sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                sign(<
+                                      <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                       sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                      $U, 
+                                      h(<
+                                         <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                          sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                         sign(<
+                                               <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                                <'U', $U, pk(~dkU), pk(~skU)>, 
+                                                sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                               $G>,
+                                              ~skU)
+                                        >)
+                                     >,
+                                     ~skG)
+                               >)
+                            >), 
+                          ts3>,
+                         h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                            h(<
+                               h(<
+                                  <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                   sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                  sign(<
+                                        <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                         sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                        $G>,
+                                       ~skU)
+                                 >), 
+                               <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                               sign(<
+                                     <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                      sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                     $U, 
+                                     h(<
+                                        <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                         sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                        sign(<
+                                              <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                               <'U', $U, pk(~dkU), pk(~skU)>, 
+                                               sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                              $G>,
+                                             ~skU)
+                                       >)
+                                    >,
+                                    ~skG)
+                              >)
+                           >))
+               ) @ #vk.13 )
+          case UAV_2
+          by contradiction /* from formulas */
+        next
+          case c_senc
+          solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                         h(<
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >), 
+                            <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                             sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                            sign(<
+                                  <'M2', $G, aenc(~ss2, pk(~dkU)), ~nG, <'G', $G, pk(~dkG), pk(~skG)>, 
+                                   sign(<'G', $G, pk(~dkG), pk(~skG)>, ~ska)>, 
+                                  $U, 
+                                  h(<
+                                     <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                     sign(<
+                                           <'M1', $U, aenc(~ss1, pk(~dkG)), ~nU, 
+                                            <'U', $U, pk(~dkU), pk(~skU)>, 
+                                            sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                                           $G>,
+                                          ~skU)
+                                    >)
+                                 >,
+                                 ~skG)
+                           >)
+                        >)
+                 ) @ #vk.23 )
+            case c_h
+            solve( !KU( ~ss1 ) @ #vk.31 )
+              case UAV_1
+              solve( !KU( ~ss2 ) @ #vk.34 )
+                case GCS_1
+                solve( !KU( ~dkG ) @ #vk.39 )
+                  case Reveal_Ltk
+                  solve( !KU( ~dkU ) @ #vk.40 )
+                    case Reveal_Ltk
+                    by contradiction /* from formulas */
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      next
+        case c_sign
+        solve( !KU( ~skU ) @ #vk.23 )
+          case Reveal_Ltk
+          by contradiction /* from formulas */
+        qed
+      qed
+    next
+      case c_sign
+      by solve( !KU( ~ska ) @ #vk.22 )
+    qed
+  next
+    case split_case_2
+    solve( !KU( sign(<'U', U, ekU, pk(x)>, ~ska) ) @ #vk.20 )
+      case Register_UAV
+      solve( !KU( sign(<
+                        <'M1', $U, ct1, nU, <'U', $U, pk(~dk), pk(~sk)>, 
+                         sign(<'U', $U, pk(~dk), pk(~sk)>, ~ska)>, 
+                        $G>,
+                       ~sk)
+             ) @ #vk.21 )
+        case UAV_1
+        by contradiction /* non-normal terms */
+      next
+        case c_sign
+        solve( !KU( ~sk ) @ #vk.23 )
+          case Reveal_Ltk
+          by contradiction /* from formulas */
+        qed
+      qed
+    next
+      case UAV_1
+      solve( !KU( sign(<
+                        <'M1', $U, ct1, nU, <'U', $U, pk(~dkU), pk(~skU)>, 
+                         sign(<'U', $U, pk(~dkU), pk(~skU)>, ~ska)>, 
+                        $G>,
+                       ~skU)
+             ) @ #vk.21 )
+        case UAV_1
+        by contradiction /* non-normal terms */
+      next
+        case c_sign
+        solve( !KU( ~skU ) @ #vk.23 )
+          case Reveal_Ltk
+          by contradiction /* from formulas */
+        qed
+      qed
+    next
+      case c_sign
+      by solve( !KU( ~ska ) @ #vk.22 )
+    qed
+  qed
+qed
+
+lemma perfect_forward_secrecy:
+  all-traces
+  "∀ U G k #i.
+    (SecretU( U, G, k ) @ #i) ⇒
+    (((¬(∃ #j. K( k ) @ #j)) ∨ (∃ #r. (LtkReveal( U ) @ #r) ∧ (#r < #i))) ∨
+     (∃ #r. (LtkReveal( G ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k #i.
+  (SecretU( U, G, k ) @ #i)
+ ∧
+  (∃ #j. (K( k ) @ #j)) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ¬(#r < #i))"
+*/
+simplify
+solve( UAV_1( $U, $G, ~ss1, ~nU, h1, ~dk2 ) ▶₁ #i )
+  case UAV_1
+  solve( !TAPk( pk(x.1) ) ▶₂ #i )
+    case TA_Setup
+    solve( splitEqs(0) )
+      case split_case_2
+      solve( !KU( sign(<'G', $G, ekG, pk(x)>, ~ska) ) @ #vk.16 )
+        case GCS_1
+        solve( splitEqs(2) )
+          case split_case_1
+          solve( !KU( sign(<
+                            <'M2', $G, aenc(z, pk(~dk2)), nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                             sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                            $U, 
+                            h(<
+                               <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                               sign(<
+                                     <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                      sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                     $G>,
+                                    ~skU)
+                              >)
+                           >,
+                           ~sk)
+                 ) @ #vk.17 )
+            case GCS_1
+            solve( !KU( sign(<'U', U.1, ekU, pk(x)>, ~ska) ) @ #vk.37 )
+              case Register_UAV
+              solve( !KU( sign(<
+                                <'M1', $U.1, ct1, nU.1, <'U', $U.1, pk(~dk.1), pk(~sk.1)>, 
+                                 sign(<'U', $U.1, pk(~dk.1), pk(~sk.1)>, ~ska)>, 
+                                $G>,
+                               ~sk.1)
+                     ) @ #vk.40 )
+                case c_sign
+                solve( !KU( ~sk.1 ) @ #vk.54 )
+                  case Reveal_Ltk
+                  solve( !KU( h(<'SK', ~ss1, ~ss2, ~nU, ~nG, $U, $G, 
+                                 h(<
+                                    h(<
+                                       <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, <'U', $U, pk(~dk2), pk(~skU)>, 
+                                        sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                       sign(<
+                                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                              <'U', $U, pk(~dk2), pk(~skU)>, 
+                                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                             $G>,
+                                            ~skU)
+                                      >), 
+                                    <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                     sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                    sign(<
+                                          <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                           sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                          $U, 
+                                          h(<
+                                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                              <'U', $U, pk(~dk2), pk(~skU)>, 
+                                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                             sign(<
+                                                   <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                                    <'U', $U, pk(~dk2), pk(~skU)>, 
+                                                    sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                                   $G>,
+                                                  ~skU)
+                                            >)
+                                         >,
+                                         ~sk)
+                                   >)
+                                >)
+                         ) @ #vk.25 )
+                    case c_h
+                    solve( !KU( ~ss1 ) @ #vk.62 )
+                      case UAV_1
+                      solve( !KU( ~ss2 ) @ #vk.64 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.66 )
+                          case Reveal_Ltk
+                          solve( !KU( ~dk2 ) @ #vk.67 )
+                            case Reveal_Ltk
+                            solve( !KU( h(<
+                                           h(<
+                                              <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                               <'U', $U, pk(~dk2), pk(~skU)>, 
+                                               sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                              sign(<
+                                                    <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                                     <'U', $U, pk(~dk2), pk(~skU)>, 
+                                                     sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                                    $G>,
+                                                   ~skU)
+                                             >), 
+                                           <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, <'G', $G, pk(~dk), pk(~sk)>, 
+                                            sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                           sign(<
+                                                 <'M2', $G, aenc(~ss2, pk(~dk2)), ~nG, 
+                                                  <'G', $G, pk(~dk), pk(~sk)>, 
+                                                  sign(<'G', $G, pk(~dk), pk(~sk)>, ~ska)>, 
+                                                 $U, 
+                                                 h(<
+                                                    <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                                     <'U', $U, pk(~dk2), pk(~skU)>, 
+                                                     sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                                    sign(<
+                                                          <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                                           <'U', $U, pk(~dk2), pk(~skU)>, 
+                                                           sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                                          $G>,
+                                                         ~skU)
+                                                   >)
+                                                >,
+                                                ~sk)
+                                          >)
+                                   ) @ #vk.67 )
+                              case c_h
+                              solve( !KU( h(<
+                                             <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                              <'U', $U, pk(~dk2), pk(~skU)>, 
+                                              sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                             sign(<
+                                                   <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                                    <'U', $U, pk(~dk2), pk(~skU)>, 
+                                                    sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                                   $G>,
+                                                  ~skU)
+                                            >)
+                                     ) @ #vk.69 )
+                                case c_h
+                                solve( !KU( ~nU ) @ #vk.63 )
+                                  case UAV_1
+                                  solve( !KU( ~nG ) @ #vk.44 )
+                                    case GCS_1
+                                    solve( !KU( sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska) ) @ #vk.67 )
+                                      case Register_UAV
+                                      solve( !KU( sign(<
+                                                        <'M1', $U, aenc(~ss1, pk(~dk)), ~nU, 
+                                                         <'U', $U, pk(~dk2), pk(~skU)>, 
+                                                         sign(<'U', $U, pk(~dk2), pk(~skU)>, ~ska)>, 
+                                                        $G>,
+                                                       ~skU)
+                                             ) @ #vk.68 )
+                                        case UAV_1
+                                        solve( !KU( pk(~sk) ) @ #vk.52 )
+                                          case GCS_1
+                                          solve( !KU( aenc(~ss2, pk(~dk2)) ) @ #vk.41 )
+                                            case GCS_1
+                                            solve( !KU( pk(~sk.1) ) @ #vk.63 )
+                                              case Register_UAV
+                                              solve( !KU( pk(~dk) ) @ #vk.53 )
+                                                case GCS_1
+                                                solve( !KU( aenc(~ss1, pk(~dk)) ) @ #vk.40 )
+                                                  case UAV_1
+                                                  solve( !KU( pk(~dk2) ) @ #vk.67 )
+                                                    case Register_UAV
+                                                    solve( !KU( pk(~skU) ) @ #vk.68 )
+                                                      case Register_UAV
+                                                      solve( !KU( pk(~dk.1) ) @ #vk.67 )
+                                                        case Register_UAV
+                                                        SOLVED // trace found
+                                                      qed
+                                                    qed
+                                                  qed
+                                                qed
+                                              qed
+                                            qed
+                                          qed
+                                        qed
+                                      qed
+                                    qed
+                                  qed
+                                qed
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: pqake.spthy
+
+  processing time: 65.49s
+  
+  executable (exists-trace): verified (25 steps)
+  secrecy_UAV (all-traces): verified (80 steps)
+  secrecy_GCS (all-traces): verified (43 steps)
+  injective_agreement_GCS_on_UAV (all-traces): verified (43 steps)
+  agreement_UAV_on_GCS (all-traces): verified (34 steps)
+  kci_UAV (all-traces): verified (34 steps)
+  kci_GCS (all-traces): verified (37 steps)
+  perfect_forward_secrecy (all-traces): falsified - found trace (30 steps)
+
+==============================================================================

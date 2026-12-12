@@ -1,0 +1,3496 @@
+maude tool: '/home/yatin/tools/maude/maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory PQAKE_KEMAUTH_EPH] Theory loaded
+[Theory PQAKE_KEMAUTH_EPH] Theory translated
+[Theory PQAKE_KEMAUTH_EPH] Derivation checks started
+[Theory PQAKE_KEMAUTH_EPH] Derivation checks ended
+[Theory PQAKE_KEMAUTH_EPH] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory PQAKE_KEMAUTH_EPH
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: adec/2, aenc/2, fst/1, h/1, pair/2, pk/1, sdec/2, senc/2,
+           snd/1
+equations:
+    adec(aenc(x.1, pk(x.2)), x.2) = x.1,
+    fst(<x.1, x.2>) = x.1,
+    sdec(senc(x.1, x.2), x.2) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+restriction Equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction OnlyOnce:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  */
+
+restriction Inequality:
+  "∀ x #i. (Neq( x, x ) @ #i) ⇒ (⊥)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i. (Neq( x, x ) @ #i) ⇒ (⊥)"
+  */
+
+rule (modulo E) Register:
+   [ Fr( ~dk ) ]
+  --[ OnlyOnce( <'reg', $A> ) ]->
+   [ !Ltk( $A, ~dk ), !Pk( $A, pk(~dk) ), Out( pk(~dk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Ltk:
+   [ !Ltk( $A, dk ) ] --[ LtkReveal( $A ) ]-> [ Out( dk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) UAV_1:
+   [ !Ltk( $U, dkU ), !Pk( $G, ekG ), Fr( ~ss1 ), Fr( ~nU ), Fr( ~edk ) ]
+  --[ StartU( $U, $G ), Neq( $U, $G ) ]->
+   [
+   Out( <'M1', $U, $G, aenc(~ss1, ekG), ~nU, pk(~edk)> ),
+   UAV_1( $U, $G, ~ss1, <'M1', $U, $G, aenc(~ss1, ekG), ~nU, pk(~edk)>, dkU,
+          ~edk
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) GCS_1:
+   [
+   In( <'M1', U, $G, ct1, nU, epk> ), !Ltk( $G, dkG ), !Pk( U, ekU ),
+   Fr( ~ss2 ), Fr( ~ss3 ), Fr( ~nG )
+   ]
+  --[
+  Running_G( $G, U,
+             h(<'sk', 
+                h(<'KA', adec(ct1, dkG), ~ss2, ~ss3, 
+                   h(<h(<'M1', U, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, ekU), 
+                      aenc(~ss3, epk), ~nG, $p>), 
+                   U, $G>)
+               >),
+             $p
+  )
+  ]->
+   [
+   Out( <<'M2', $G, aenc(~ss2, ekU), aenc(~ss3, epk), ~nG, $p>, 
+         senc(<'gtag', 
+               h(<h(<'M1', U, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, ekU), 
+                  aenc(~ss3, epk), ~nG, $p>)
+              >,
+              h(<'gc', 
+                 h(<'KA', adec(ct1, dkG), ~ss2, ~ss3, 
+                    h(<h(<'M1', U, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, ekU), 
+                       aenc(~ss3, epk), ~nG, $p>), 
+                    U, $G>)
+                >))
+        >
+   ),
+   GCS_1( $G, U,
+          h(<'KA', adec(ct1, dkG), ~ss2, ~ss3, 
+             h(<h(<'M1', U, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, ekU), 
+                aenc(~ss3, epk), ~nG, $p>), 
+             U, $G>),
+          h(<h(<'M1', U, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, ekU), 
+             aenc(~ss3, epk), ~nG, $p>)
+   )
+   ]
+
+  /*
+  rule (modulo AC) GCS_1:
+     [
+     In( <'M1', U, $G, ct1, nU, epk> ), !Ltk( $G, dkG ), !Pk( U, ekU ),
+     Fr( ~ss2 ), Fr( ~ss3 ), Fr( ~nG )
+     ]
+    --[
+    Running_G( $G, U,
+               h(<'sk', 
+                  h(<'KA', z, ~ss2, ~ss3, 
+                     h(<h(<'M1', U, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, ekU), 
+                        aenc(~ss3, epk), ~nG, $p>), 
+                     U, $G>)
+                 >),
+               $p
+    )
+    ]->
+     [
+     Out( <<'M2', $G, aenc(~ss2, ekU), aenc(~ss3, epk), ~nG, $p>, 
+           senc(<'gtag', 
+                 h(<h(<'M1', U, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, ekU), 
+                    aenc(~ss3, epk), ~nG, $p>)
+                >,
+                h(<'gc', 
+                   h(<'KA', z, ~ss2, ~ss3, 
+                      h(<h(<'M1', U, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, ekU), 
+                         aenc(~ss3, epk), ~nG, $p>), 
+                      U, $G>)
+                  >))
+          >
+     ),
+     GCS_1( $G, U,
+            h(<'KA', z, ~ss2, ~ss3, 
+               h(<h(<'M1', U, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, ekU), 
+                  aenc(~ss3, epk), ~nG, $p>), 
+               U, $G>),
+            h(<h(<'M1', U, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, ekU), 
+               aenc(~ss3, epk), ~nG, $p>)
+     )
+     ]
+    variants (modulo AC)
+    1. ct1   = ct1.20
+       dkG   = dkG.21
+       z     = adec(ct1.20, dkG.21)
+    
+    2. ct1   = aenc(z.37, pk(dkG.28))
+       dkG   = dkG.28
+       z     = z.37
+  */
+
+rule (modulo E) UAV_2:
+   [
+   In( <<'M2', $G, ct2, ct3, nG, p>, tag> ),
+   UAV_1( $U, $G, ~ss1, m1, dkU, edk )
+   ]
+  --[
+  Eq( sdec(tag,
+           h(<'gc', 
+              h(<'KA', ~ss1, adec(ct2, dkU), adec(ct3, edk), 
+                 h(<h(m1), 'M2', $G, ct2, ct3, nG, p>), $U, $G>)
+             >)),
+      <'gtag', h(<h(m1), 'M2', $G, ct2, ct3, nG, p>)>
+  ),
+  Commit_U( $U, $G,
+            h(<'sk', 
+               h(<'KA', ~ss1, adec(ct2, dkU), adec(ct3, edk), 
+                  h(<h(m1), 'M2', $G, ct2, ct3, nG, p>), $U, $G>)
+              >),
+            p
+  ),
+  Running_U( $U, $G,
+             h(<'sk', 
+                h(<'KA', ~ss1, adec(ct2, dkU), adec(ct3, edk), 
+                   h(<h(m1), 'M2', $G, ct2, ct3, nG, p>), $U, $G>)
+               >)
+  ),
+  SecretU( $U, $G,
+           h(<'sk', 
+              h(<'KA', ~ss1, adec(ct2, dkU), adec(ct3, edk), 
+                 h(<h(m1), 'M2', $G, ct2, ct3, nG, p>), $U, $G>)
+             >)
+  )
+  ]->
+   [
+   Out( <'M3', $U, 
+         senc(<'M3', h(<h(m1), 'M2', $G, ct2, ct3, nG, p>)>,
+              h(<'kc', 
+                 h(<'KA', ~ss1, adec(ct2, dkU), adec(ct3, edk), 
+                    h(<h(m1), 'M2', $G, ct2, ct3, nG, p>), $U, $G>)
+                >))
+        >
+   )
+   ]
+
+  /*
+  rule (modulo AC) UAV_2:
+     [
+     In( <<'M2', $G, ct2, ct3, nG, p>, tag> ),
+     UAV_1( $U, $G, ~ss1, m1, dkU, edk )
+     ]
+    --[
+    Eq( z.2, <'gtag', h(<h(m1), 'M2', $G, ct2, ct3, nG, p>)> ),
+    Commit_U( $U, $G,
+              h(<'sk', 
+                 h(<'KA', ~ss1, z, z.1, h(<h(m1), 'M2', $G, ct2, ct3, nG, p>), $U, $G>)>),
+              p
+    ),
+    Running_U( $U, $G,
+               h(<'sk', 
+                  h(<'KA', ~ss1, z, z.1, h(<h(m1), 'M2', $G, ct2, ct3, nG, p>), $U, $G>)>)
+    ),
+    SecretU( $U, $G,
+             h(<'sk', 
+                h(<'KA', ~ss1, z, z.1, h(<h(m1), 'M2', $G, ct2, ct3, nG, p>), $U, $G>)>)
+    )
+    ]->
+     [
+     Out( <'M3', $U, 
+           senc(<'M3', h(<h(m1), 'M2', $G, ct2, ct3, nG, p>)>,
+                h(<'kc', 
+                   h(<'KA', ~ss1, z, z.1, h(<h(m1), 'M2', $G, ct2, ct3, nG, p>), $U, $G>)>))
+          >
+     )
+     ]
+    variants (modulo AC)
+    1. $G    = $G.30
+       $U    = $U.31
+       ~ss1  = ~ss1.32
+       ct2   = ct2.33
+       ct3   = ct3.34
+       dkU   = dkU.35
+       edk   = edk.36
+       m1    = m1.37
+       nG    = nG.38
+       p     = p.39
+       tag   = tag.40
+       z     = adec(ct2.33, dkU.35)
+       z.1   = adec(ct3.34, edk.36)
+       z.2   = sdec(tag.40,
+                    h(<'gc', 
+                       h(<'KA', ~ss1.32, adec(ct2.33, dkU.35), adec(ct3.34, edk.36), 
+                          h(<h(m1.37), 'M2', $G.30, ct2.33, ct3.34, nG.38, p.39>), $U.31, $G.30>)
+                      >))
+    
+    2. $G    = $G.35
+       $U    = $U.36
+       ~ss1  = ~ss1.37
+       ct2   = aenc(z.50, pk(dkU.40))
+       ct3   = ct3.39
+       dkU   = dkU.40
+       edk   = edk.41
+       m1    = m1.42
+       nG    = nG.43
+       p     = p.44
+       tag   = tag.45
+       z     = z.50
+       z.1   = adec(ct3.39, edk.41)
+       z.2   = sdec(tag.45,
+                    h(<'gc', 
+                       h(<'KA', ~ss1.37, z.50, adec(ct3.39, edk.41), 
+                          h(<h(m1.42), 'M2', $G.35, aenc(z.50, pk(dkU.40)), ct3.39, nG.43, p.44>), 
+                          $U.36, $G.35>)
+                      >))
+    
+    3. $G    = $G.36
+       $U    = $U.37
+       ~ss1  = ~ss1.38
+       ct2   = ct2.39
+       ct3   = aenc(z.52, pk(edk.42))
+       dkU   = dkU.41
+       edk   = edk.42
+       m1    = m1.43
+       nG    = nG.44
+       p     = p.45
+       tag   = tag.46
+       z     = adec(ct2.39, dkU.41)
+       z.1   = z.52
+       z.2   = sdec(tag.46,
+                    h(<'gc', 
+                       h(<'KA', ~ss1.38, adec(ct2.39, dkU.41), z.52, 
+                          h(<h(m1.43), 'M2', $G.36, ct2.39, aenc(z.52, pk(edk.42)), nG.44, p.45>), 
+                          $U.37, $G.36>)
+                      >))
+    
+    4. $G    = $G.36
+       $U    = $U.37
+       ~ss1  = ~ss1.38
+       ct2   = aenc(z.51, pk(dkU.41))
+       ct3   = aenc(z.52, pk(edk.42))
+       dkU   = dkU.41
+       edk   = edk.42
+       m1    = m1.43
+       nG    = nG.44
+       p     = p.45
+       tag   = tag.46
+       z     = z.51
+       z.1   = z.52
+       z.2   = sdec(tag.46,
+                    h(<'gc', 
+                       h(<'KA', ~ss1.38, z.51, z.52, 
+                          h(<h(m1.43), 'M2', $G.36, aenc(z.51, pk(dkU.41)), 
+                             aenc(z.52, pk(edk.42)), nG.44, p.45>), 
+                          $U.37, $G.36>)
+                      >))
+    
+    5. $G    = $G.37
+       $U    = $U.38
+       ~ss1  = ~ss1.39
+       ct2   = ct2.40
+       ct3   = ct3.41
+       dkU   = dkU.42
+       edk   = edk.43
+       m1    = m1.44
+       nG    = nG.45
+       p     = p.46
+       tag   = senc(z.54,
+                    h(<'gc', 
+                       h(<'KA', ~ss1.39, adec(ct2.40, dkU.42), adec(ct3.41, edk.43), 
+                          h(<h(m1.44), 'M2', $G.37, ct2.40, ct3.41, nG.45, p.46>), $U.38, $G.37>)
+                      >))
+       z     = adec(ct2.40, dkU.42)
+       z.1   = adec(ct3.41, edk.43)
+       z.2   = z.54
+    
+    6. $G    = $G.37
+       $U    = $U.38
+       ~ss1  = ~ss1.39
+       ct2   = ct2.40
+       ct3   = aenc(z.53, pk(edk.43))
+       dkU   = dkU.42
+       edk   = edk.43
+       m1    = m1.44
+       nG    = nG.45
+       p     = p.46
+       tag   = senc(z.54,
+                    h(<'gc', 
+                       h(<'KA', ~ss1.39, adec(ct2.40, dkU.42), z.53, 
+                          h(<h(m1.44), 'M2', $G.37, ct2.40, aenc(z.53, pk(edk.43)), nG.45, p.46>), 
+                          $U.38, $G.37>)
+                      >))
+       z     = adec(ct2.40, dkU.42)
+       z.1   = z.53
+       z.2   = z.54
+    
+    7. $G    = $G.37
+       $U    = $U.38
+       ~ss1  = ~ss1.39
+       ct2   = aenc(z.52, pk(dkU.42))
+       ct3   = ct3.41
+       dkU   = dkU.42
+       edk   = edk.43
+       m1    = m1.44
+       nG    = nG.45
+       p     = p.46
+       tag   = senc(z.54,
+                    h(<'gc', 
+                       h(<'KA', ~ss1.39, z.52, adec(ct3.41, edk.43), 
+                          h(<h(m1.44), 'M2', $G.37, aenc(z.52, pk(dkU.42)), ct3.41, nG.45, p.46>), 
+                          $U.38, $G.37>)
+                      >))
+       z     = z.52
+       z.1   = adec(ct3.41, edk.43)
+       z.2   = z.54
+    
+    8. $G    = $G.37
+       $U    = $U.38
+       ~ss1  = ~ss1.39
+       ct2   = aenc(z.52, pk(dkU.42))
+       ct3   = aenc(z.53, pk(edk.43))
+       dkU   = dkU.42
+       edk   = edk.43
+       m1    = m1.44
+       nG    = nG.45
+       p     = p.46
+       tag   = senc(z.54,
+                    h(<'gc', 
+                       h(<'KA', ~ss1.39, z.52, z.53, 
+                          h(<h(m1.44), 'M2', $G.37, aenc(z.52, pk(dkU.42)), 
+                             aenc(z.53, pk(edk.43)), nG.45, p.46>), 
+                          $U.38, $G.37>)
+                      >))
+       z     = z.52
+       z.1   = z.53
+       z.2   = z.54
+  */
+
+rule (modulo E) GCS_2:
+   [ In( <'M3', U, c3> ), GCS_1( $G, U, K, th ) ]
+  --[
+  Eq( sdec(c3, h(<'kc', K>)), <'M3', th> ),
+  Commit_G( $G, U, h(<'sk', K>) ), SecretG( $G, U, h(<'sk', K>) )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) GCS_2:
+     [ In( <'M3', U, c3> ), GCS_1( $G, U, K, th ) ]
+    --[
+    Eq( z, <'M3', th> ), Commit_G( $G, U, h(<'sk', K>) ),
+    SecretG( $G, U, h(<'sk', K>) )
+    ]->
+     [ ]
+    variants (modulo AC)
+    1. K     = K.11
+       c3    = c3.13
+       z     = sdec(c3.13, h(<'kc', K.11>))
+    
+    2. K     = K.14
+       c3    = senc(z.19, h(<'kc', K.14>))
+       z     = z.19
+  */
+
+lemma executable:
+  exists-trace
+  "∃ G U k p #i #j.
+    ((Commit_G( G, U, k ) @ #i) ∧ (Commit_U( U, G, k, p ) @ #j)) ∧
+    (¬(∃ A #r. LtkReveal( A ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ G U k p #i #j.
+  (Commit_G( G, U, k ) @ #i) ∧ (Commit_U( U, G, k, p ) @ #j)
+ ∧
+  ∀ A #r. (LtkReveal( A ) @ #r) ⇒ ⊥"
+*/
+simplify
+solve( GCS_1( $G, $U,
+              h(<'KA', ~ss1, z, z.1, h(<h(m1), 'M2', $G, ct2, ct3, nG, p>), $U, $G>),
+              th
+       ) ▶₁ #i )
+  case GCS_1
+  solve( UAV_1( $U, $G, ~ss1,
+                <'M1', $U, $G, aenc(~ss1, pk(~dk)), nU, pk(edk)>, ~dkU, edk
+         ) ▶₁ #j )
+    case UAV_1
+    solve( !KU( ~nG ) @ #vk.18 )
+      case GCS_1
+      solve( !KU( ~nU ) @ #vk.25 )
+        case UAV_1
+        solve( !KU( senc(<'M3', 
+                          h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, 
+                             aenc(~ss2, pk(~dkU)), aenc(~ss3, pk(~edk)), ~nG, $p>)
+                         >,
+                         h(<'kc', 
+                            h(<'KA', ~ss1, ~ss2, ~ss3, 
+                               h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, 
+                                  aenc(~ss2, pk(~dkU)), aenc(~ss3, pk(~edk)), ~nG, $p>), 
+                               $U, $G>)
+                           >))
+               ) @ #vk.13 )
+          case UAV_2
+          solve( !KU( senc(<'gtag', 
+                            h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, 
+                               aenc(~ss2, pk(~dkU)), aenc(~ss3, pk(~edk)), ~nG, $p>)
+                           >,
+                           h(<'gc', 
+                              h(<'KA', ~ss1, ~ss2, ~ss3, 
+                                 h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, 
+                                    aenc(~ss2, pk(~dkU)), aenc(~ss3, pk(~edk)), ~nG, $p>), 
+                                 $U, $G>)
+                             >))
+                 ) @ #vk.23 )
+            case GCS_1
+            solve( !KU( aenc(~ss1, pk(~dk)) ) @ #vk.25 )
+              case UAV_1
+              solve( !KU( aenc(~ss2, pk(~dkU)) ) @ #vk.22 )
+                case GCS_1
+                solve( !KU( aenc(~ss3, pk(~edk)) ) @ #vk.23 )
+                  case GCS_1
+                  solve( !KU( pk(~edk) ) @ #vk.26 )
+                    case UAV_1
+                    SOLVED // trace found
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma secrecy_UAV:
+  all-traces
+  "∀ U G k #i.
+    (SecretU( U, G, k ) @ #i) ⇒
+    (((¬(∃ #j. K( k ) @ #j)) ∨ (∃ #r. LtkReveal( U ) @ #r)) ∨
+     (∃ #r. LtkReveal( G ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k #i.
+  (SecretU( U, G, k ) @ #i)
+ ∧
+  (∃ #j. (K( k ) @ #j)) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( UAV_1( $U, $G, ~ss1, m1, dkU, edk ) ▶₁ #i )
+  case UAV_1
+  solve( !KU( senc(<'gtag', 
+                    h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                       ct3, nG, p>)
+                   >,
+                   h(<'gc', 
+                      h(<'KA', ~ss1, z, z.1, 
+                         h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                            ct3, nG, p>), 
+                         $U, $G>)
+                     >))
+         ) @ #vk.12 )
+    case GCS_1
+    solve( !KU( h(<'sk', 
+                   h(<'KA', ~ss1, ~ss2, ~ss3, 
+                      h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk.1)), ~nU, pk(~edk)>), 'M2', $G, 
+                         aenc(~ss2, pk(~dk)), aenc(~ss3, pk(~edk)), ~nG, $p>), 
+                      $U, $G>)
+                  >)
+           ) @ #vk.14 )
+      case c_h
+      solve( !KU( h(<'KA', ~ss1, ~ss2, ~ss3, 
+                     h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk.1)), ~nU, pk(~edk)>), 'M2', $G, 
+                        aenc(~ss2, pk(~dk)), aenc(~ss3, pk(~edk)), ~nG, $p>), 
+                     $U, $G>)
+             ) @ #vk.26 )
+        case c_h
+        solve( !KU( ~ss1 ) @ #vk.31 )
+          case UAV_1
+          solve( !KU( ~ss2 ) @ #vk.34 )
+            case GCS_1
+            solve( !KU( ~ss3 ) @ #vk.36 )
+              case GCS_1
+              solve( !KU( ~dk.1 ) @ #vk.38 )
+                case Reveal_Ltk
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case c_senc
+    solve( !KU( h(<'sk', 
+                   h(<'KA', ~ss1, z, z.1, 
+                      h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                         ct3, nG, p>), 
+                      $U, $G>)
+                  >)
+           ) @ #vk.13 )
+      case c_h
+      solve( !KU( h(<'gc', 
+                     h(<'KA', ~ss1, z, z.1, 
+                        h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                           ct3, nG, p>), 
+                        $U, $G>)
+                    >)
+             ) @ #vk.15 )
+        case c_h
+        solve( !KU( h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 
+                       'M2', $G, ct2, ct3, nG, p>)
+               ) @ #vk.17 )
+          case GCS_1
+          solve( !KU( h(<'KA', ~ss1, ~ss2, ~ss3, 
+                         h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk.1)), ~nU, pk(~edk)>), 'M2', $G, 
+                            aenc(~ss2, pk(~dk)), aenc(~ss3, pk(~edk)), ~nG, $p>), 
+                         $U, $G>)
+                 ) @ #vk.21 )
+            case c_h
+            by contradiction /* cyclic */
+          qed
+        next
+          case UAV_2
+          by contradiction /* cyclic */
+        next
+          case c_h
+          solve( !KU( h(<'KA', ~ss1, z, z.1, 
+                         h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                            ct3, nG, p>), 
+                         $U, $G>)
+                 ) @ #vk.21 )
+            case c_h
+            solve( !KU( ~ss1 ) @ #vk.30 )
+              case UAV_1
+              solve( !KU( ~dk ) @ #vk.36 )
+                case Reveal_Ltk
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma secrecy_GCS:
+  all-traces
+  "∀ G U k #i.
+    (SecretG( G, U, k ) @ #i) ⇒
+    (((¬(∃ #j. K( k ) @ #j)) ∨ (∃ #r. LtkReveal( U ) @ #r)) ∨
+     (∃ #r. LtkReveal( G ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ G U k #i.
+  (SecretG( G, U, k ) @ #i)
+ ∧
+  (∃ #j. (K( k ) @ #j)) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( GCS_1( $G, U, K, th ) ▶₁ #i )
+  case GCS_1
+  solve( splitEqs(1) )
+    case split_case_1
+    solve( !KU( senc(<'M3', 
+                      h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                         aenc(~ss3, epk), ~nG, $p>)
+                     >,
+                     h(<'kc', 
+                        h(<'KA', adec(ct1, ~dk.1), ~ss2, ~ss3, 
+                           h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                              aenc(~ss3, epk), ~nG, $p>), 
+                           $A, $G>)
+                       >))
+           ) @ #vk.6 )
+      case c_senc
+      solve( !KU( h(<'sk', 
+                     h(<'KA', adec(ct1, ~dk.1), ~ss2, ~ss3, 
+                        h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                           aenc(~ss3, epk), ~nG, $p>), 
+                        $A, $G>)
+                    >)
+             ) @ #vk.8 )
+        case c_h
+        solve( !KU( h(<'kc', 
+                       h(<'KA', adec(ct1, ~dk.1), ~ss2, ~ss3, 
+                          h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                             aenc(~ss3, epk), ~nG, $p>), 
+                          $A, $G>)
+                      >)
+               ) @ #vk.17 )
+          case c_h
+          solve( !KU( h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, 
+                         aenc(~ss2, pk(~dk)), aenc(~ss3, epk), ~nG, $p>)
+                 ) @ #vk.18 )
+            case GCS_1
+            solve( !KU( h(<'KA', adec(ct1, ~dk.1), ~ss2, ~ss3, 
+                           h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                              aenc(~ss3, epk), ~nG, $p>), 
+                           $A, $G>)
+                   ) @ #vk.21 )
+              case c_h
+              solve( !KU( ~ss2 ) @ #vk.32 )
+                case GCS_1
+                solve( !KU( ~ss3 ) @ #vk.34 )
+                  case GCS_1
+                  solve( !KU( ~dk ) @ #vk.35 )
+                    case Reveal_Ltk
+                    by contradiction /* from formulas */
+                  qed
+                qed
+              qed
+            qed
+          next
+            case UAV_2
+            by contradiction /* non-normal terms */
+          next
+            case c_h
+            solve( !KU( h(<'KA', adec(ct1, ~dk.1), ~ss2, ~ss3, 
+                           h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                              aenc(~ss3, epk), ~nG, $p>), 
+                           $A, $G>)
+                   ) @ #vk.22 )
+              case c_h
+              solve( !KU( ~ss2 ) @ #vk.43 )
+                case GCS_1
+                solve( !KU( ~ss3 ) @ #vk.45 )
+                  case GCS_1
+                  solve( !KU( ~dk ) @ #vk.46 )
+                    case Reveal_Ltk
+                    by contradiction /* from formulas */
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case split_case_2
+    solve( !KU( senc(<'M3', 
+                      h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                         aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>)
+                     >,
+                     h(<'kc', 
+                        h(<'KA', z, ~ss2, ~ss3, 
+                           h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                              aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                           $A, $G>)
+                       >))
+           ) @ #vk.6 )
+      case UAV_2
+      solve( !KU( h(<'sk', 
+                     h(<'KA', ~ss1, ~ss2, ~ss3, 
+                        h(<h(<'M1', $A, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, 
+                           aenc(~ss2, pk(~dk.1)), aenc(~ss3, pk(~edk)), ~nG, $p>), 
+                        $A, $G>)
+                    >)
+             ) @ #vk.7 )
+        case c_h
+        solve( !KU( h(<'KA', ~ss1, ~ss2, ~ss3, 
+                       h(<h(<'M1', $A, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, 
+                          aenc(~ss2, pk(~dk.1)), aenc(~ss3, pk(~edk)), ~nG, $p>), 
+                       $A, $G>)
+               ) @ #vk.30 )
+          case c_h
+          solve( !KU( ~ss1 ) @ #vk.35 )
+            case UAV_1
+            solve( !KU( ~ss2 ) @ #vk.38 )
+              case GCS_1
+              solve( !KU( ~ss3 ) @ #vk.40 )
+                case GCS_1
+                solve( !KU( ~dk ) @ #vk.42 )
+                  case Reveal_Ltk
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    next
+      case c_senc
+      solve( !KU( h(<'sk', 
+                     h(<'KA', z, ~ss2, ~ss3, 
+                        h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                           aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                        $A, $G>)
+                    >)
+             ) @ #vk.8 )
+        case c_h
+        solve( !KU( aenc(z, pk(~dk)) ) @ #vk.13 )
+          case GCS_1_case_1
+          solve( splitEqs(3) )
+            case split_case_1
+            solve( !KU( h(<'kc', 
+                           h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                              h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                 aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                              $A, $G>)
+                          >)
+                   ) @ #vk.19 )
+              case c_h
+              solve( !KU( h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', 
+                             $G, aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>)
+                     ) @ #vk.20 )
+                case GCS_1
+                solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                               h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.23 )
+                  case c_h
+                  solve( !KU( ~ss2 ) @ #vk.39 )
+                    case GCS_1
+                    solve( !KU( ~ss2.1 ) @ #vk.42 )
+                      case GCS_1
+                      solve( !KU( ~ss3 ) @ #vk.43 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.44 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case c_h
+                solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                               h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.24 )
+                  case c_h
+                  solve( !KU( ~ss2 ) @ #vk.50 )
+                    case GCS_1
+                    solve( !KU( ~ss2.1 ) @ #vk.53 )
+                      case GCS_1
+                      solve( !KU( ~ss3 ) @ #vk.54 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.55 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          next
+            case split_case_2
+            solve( !KU( h(<'kc', 
+                           h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                              h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                 aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                              $A, $G>)
+                          >)
+                   ) @ #vk.19 )
+              case c_h
+              solve( !KU( h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', 
+                             $G, aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>)
+                     ) @ #vk.20 )
+                case GCS_1
+                solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                               h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.23 )
+                  case c_h
+                  solve( !KU( ~ss2 ) @ #vk.39 )
+                    case GCS_1
+                    solve( !KU( ~ss2.1 ) @ #vk.42 )
+                      case GCS_1
+                      solve( !KU( ~ss3 ) @ #vk.43 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.44 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case c_h
+                solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                               h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.24 )
+                  case c_h
+                  solve( !KU( ~ss2 ) @ #vk.50 )
+                    case GCS_1
+                    solve( !KU( ~ss2.1 ) @ #vk.53 )
+                      case GCS_1
+                      solve( !KU( ~ss3 ) @ #vk.54 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.55 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case GCS_1_case_2
+          solve( splitEqs(3) )
+            case split_case_1
+            solve( !KU( h(<'kc', 
+                           h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                              h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                 aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                              $A, $G>)
+                          >)
+                   ) @ #vk.18 )
+              case c_h
+              solve( !KU( h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', 
+                             $G, aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>)
+                     ) @ #vk.19 )
+                case GCS_1
+                solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                               h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.22 )
+                  case c_h
+                  solve( !KU( ~ss3 ) @ #vk.40 )
+                    case GCS_1
+                    solve( !KU( ~ss2 ) @ #vk.43 )
+                      case GCS_1
+                      solve( !KU( ~ss3.1 ) @ #vk.44 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.45 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case c_h
+                solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                               h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.23 )
+                  case c_h
+                  solve( !KU( ~ss3 ) @ #vk.51 )
+                    case GCS_1
+                    solve( !KU( ~ss2 ) @ #vk.54 )
+                      case GCS_1
+                      solve( !KU( ~ss3.1 ) @ #vk.55 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.56 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          next
+            case split_case_2
+            solve( !KU( h(<'kc', 
+                           h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                              h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                 aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                              $A, $G>)
+                          >)
+                   ) @ #vk.18 )
+              case c_h
+              solve( !KU( h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', 
+                             $G, aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>)
+                     ) @ #vk.19 )
+                case GCS_1
+                solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                               h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.22 )
+                  case c_h
+                  solve( !KU( ~ss3 ) @ #vk.40 )
+                    case GCS_1
+                    solve( !KU( ~ss2 ) @ #vk.43 )
+                      case GCS_1
+                      solve( !KU( ~ss3.1 ) @ #vk.44 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.45 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case c_h
+                solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                               h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.23 )
+                  case c_h
+                  solve( !KU( ~ss3 ) @ #vk.51 )
+                    case GCS_1
+                    solve( !KU( ~ss2 ) @ #vk.54 )
+                      case GCS_1
+                      solve( !KU( ~ss3.1 ) @ #vk.55 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.56 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case UAV_1
+          solve( !KU( h(<'kc', 
+                         h(<'KA', ~ss1, ~ss2, ~ss3, 
+                            h(<h(<'M1', $A, $G, aenc(~ss1, pk(~dk)), nU, epk>), 'M2', $G, 
+                               aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                            $A, $G>)
+                        >)
+                 ) @ #vk.17 )
+            case c_h
+            solve( !KU( h(<h(<'M1', $A, $G, aenc(~ss1, pk(~dk)), nU, epk>), 'M2', 
+                           $G, aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>)
+                   ) @ #vk.18 )
+              case GCS_1
+              solve( !KU( h(<'KA', ~ss1, ~ss2, ~ss3, 
+                             h(<h(<'M1', $A, $G, aenc(~ss1, pk(~dk)), nU, epk>), 'M2', $G, 
+                                aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                             $A, $G>)
+                     ) @ #vk.21 )
+                case c_h
+                solve( !KU( ~ss1 ) @ #vk.30 )
+                  case UAV_1
+                  solve( !KU( ~ss2 ) @ #vk.33 )
+                    case GCS_1
+                    solve( !KU( ~ss3 ) @ #vk.34 )
+                      case GCS_1
+                      solve( !KU( ~dk ) @ #vk.35 )
+                        case Reveal_Ltk
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case UAV_2
+              solve( !KU( h(<'KA', ~ss1, ~ss2, ~ss3, 
+                             h(<h(<'M1', $A, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, 
+                                aenc(~ss2, pk(~dk.1)), aenc(~ss3, pk(~edk)), ~nG, $p>), 
+                             $A, $G>)
+                     ) @ #vk.22 )
+                case c_h
+                by contradiction /* cyclic */
+              qed
+            next
+              case c_h
+              solve( !KU( h(<'KA', ~ss1, ~ss2, ~ss3, 
+                             h(<h(<'M1', $A, $G, aenc(~ss1, pk(~dk)), nU, epk>), 'M2', $G, 
+                                aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                             $A, $G>)
+                     ) @ #vk.22 )
+                case c_h
+                solve( !KU( ~ss1 ) @ #vk.41 )
+                  case UAV_1
+                  solve( !KU( ~ss2 ) @ #vk.44 )
+                    case GCS_1
+                    solve( !KU( ~ss3 ) @ #vk.45 )
+                      case GCS_1
+                      solve( !KU( ~dk ) @ #vk.46 )
+                        case Reveal_Ltk
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case c_aenc
+          solve( !KU( h(<'kc', 
+                         h(<'KA', z, ~ss2, ~ss3, 
+                            h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                               aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                            $A, $G>)
+                        >)
+                 ) @ #vk.17 )
+            case c_h
+            solve( !KU( h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                           aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>)
+                   ) @ #vk.18 )
+              case GCS_1
+              solve( !KU( h(<'KA', z, ~ss2, ~ss3, 
+                             h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                                aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                             $A, $G>)
+                     ) @ #vk.21 )
+                case c_h
+                solve( !KU( ~ss2 ) @ #vk.33 )
+                  case GCS_1
+                  solve( !KU( ~ss3 ) @ #vk.35 )
+                    case GCS_1
+                    solve( !KU( ~dk.1 ) @ #vk.36 )
+                      case Reveal_Ltk
+                      by contradiction /* from formulas */
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case UAV_2
+              solve( !KU( ~ss1 ) @ #vk.24 )
+                case UAV_1
+                solve( !KU( ~dk ) @ #vk.38 )
+                  case Reveal_Ltk
+                  by contradiction /* from formulas */
+                qed
+              qed
+            next
+              case c_h
+              solve( !KU( h(<'KA', z, ~ss2, ~ss3, 
+                             h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                                aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                             $A, $G>)
+                     ) @ #vk.22 )
+                case c_h
+                solve( !KU( ~ss2 ) @ #vk.44 )
+                  case GCS_1
+                  solve( !KU( ~ss3 ) @ #vk.46 )
+                    case GCS_1
+                    solve( !KU( ~dk.1 ) @ #vk.47 )
+                      case Reveal_Ltk
+                      by contradiction /* from formulas */
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma injective_agreement_GCS_on_UAV:
+  all-traces
+  "∀ G U k #i.
+    (Commit_G( G, U, k ) @ #i) ⇒
+    ((((∃ #j. (Running_U( U, G, k ) @ #j) ∧ (#j < #i)) ∧
+       (¬(∃ G2 U2 #i2. (Commit_G( G2, U2, k ) @ #i2) ∧ (¬(#i2 = #i))))) ∨
+      (∃ #r. LtkReveal( U ) @ #r)) ∨
+     (∃ #r. LtkReveal( G ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ G U k #i.
+  (Commit_G( G, U, k ) @ #i)
+ ∧
+  (((∀ #j. (Running_U( U, G, k ) @ #j) ⇒ ¬(#j < #i)) ∨
+    (∃ G2 U2 #i2. (Commit_G( G2, U2, k ) @ #i2) ∧ ¬(#i2 = #i)))) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( (∀ #j. (Running_U( U, $G, h(<'sk', K>) ) @ #j) ⇒ ¬(#j < #i))  ∥
+       (∃ G2 U2 #i2. (Commit_G( G2, U2, h(<'sk', K>) ) @ #i2) ∧ ¬(#i2 = #i)) )
+  case case_1
+  solve( GCS_1( $G, U, K, th ) ▶₁ #i )
+    case GCS_1
+    solve( splitEqs(1) )
+      case split_case_1
+      solve( !KU( senc(<'M3', 
+                        h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                           aenc(~ss3, epk), ~nG, $p>)
+                       >,
+                       h(<'kc', 
+                          h(<'KA', adec(ct1, ~dk.1), ~ss2, ~ss3, 
+                             h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                                aenc(~ss3, epk), ~nG, $p>), 
+                             $A, $G>)
+                         >))
+             ) @ #vk.6 )
+        case c_senc
+        solve( !KU( h(<'kc', 
+                       h(<'KA', adec(ct1, ~dk.1), ~ss2, ~ss3, 
+                          h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                             aenc(~ss3, epk), ~nG, $p>), 
+                          $A, $G>)
+                      >)
+               ) @ #vk.16 )
+          case c_h
+          solve( !KU( h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, 
+                         aenc(~ss2, pk(~dk)), aenc(~ss3, epk), ~nG, $p>)
+                 ) @ #vk.17 )
+            case GCS_1
+            solve( !KU( h(<'KA', adec(ct1, ~dk.1), ~ss2, ~ss3, 
+                           h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                              aenc(~ss3, epk), ~nG, $p>), 
+                           $A, $G>)
+                   ) @ #vk.20 )
+              case c_h
+              solve( !KU( ~ss2 ) @ #vk.29 )
+                case GCS_1
+                solve( !KU( ~ss3 ) @ #vk.31 )
+                  case GCS_1
+                  solve( !KU( ~dk ) @ #vk.32 )
+                    case Reveal_Ltk
+                    by contradiction /* from formulas */
+                  qed
+                qed
+              qed
+            qed
+          next
+            case UAV_2
+            by contradiction /* non-normal terms */
+          next
+            case c_h
+            solve( !KU( h(<'KA', adec(ct1, ~dk.1), ~ss2, ~ss3, 
+                           h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                              aenc(~ss3, epk), ~nG, $p>), 
+                           $A, $G>)
+                   ) @ #vk.21 )
+              case c_h
+              solve( !KU( ~ss2 ) @ #vk.40 )
+                case GCS_1
+                solve( !KU( ~ss3 ) @ #vk.42 )
+                  case GCS_1
+                  solve( !KU( ~dk ) @ #vk.43 )
+                    case Reveal_Ltk
+                    by contradiction /* from formulas */
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    next
+      case split_case_2
+      solve( !KU( senc(<'M3', 
+                        h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                           aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>)
+                       >,
+                       h(<'kc', 
+                          h(<'KA', z, ~ss2, ~ss3, 
+                             h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                                aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                             $A, $G>)
+                         >))
+             ) @ #vk.6 )
+        case UAV_2
+        by contradiction /* from formulas */
+      next
+        case c_senc
+        solve( !KU( aenc(z, pk(~dk)) ) @ #vk.12 )
+          case GCS_1_case_1
+          solve( splitEqs(3) )
+            case split_case_1
+            solve( !KU( h(<'kc', 
+                           h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                              h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                 aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                              $A, $G>)
+                          >)
+                   ) @ #vk.18 )
+              case c_h
+              solve( !KU( h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', 
+                             $G, aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>)
+                     ) @ #vk.19 )
+                case GCS_1
+                solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                               h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.29 )
+                  case c_h
+                  solve( !KU( ~ss2 ) @ #vk.36 )
+                    case GCS_1
+                    solve( !KU( ~ss2.1 ) @ #vk.39 )
+                      case GCS_1
+                      solve( !KU( ~ss3 ) @ #vk.40 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.41 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case c_h
+                solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                               h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.30 )
+                  case c_h
+                  solve( !KU( ~ss2 ) @ #vk.47 )
+                    case GCS_1
+                    solve( !KU( ~ss2.1 ) @ #vk.50 )
+                      case GCS_1
+                      solve( !KU( ~ss3 ) @ #vk.51 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.52 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          next
+            case split_case_2
+            solve( !KU( h(<'kc', 
+                           h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                              h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                 aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                              $A, $G>)
+                          >)
+                   ) @ #vk.18 )
+              case c_h
+              solve( !KU( h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', 
+                             $G, aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>)
+                     ) @ #vk.19 )
+                case GCS_1
+                solve( !KU( aenc(z, pk(~dk.2)) ) @ #vk.23 )
+                  case GCS_1_case_1
+                  solve( splitEqs(6) )
+                    case split_case_1
+                    solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.31 )
+                      case c_h
+                      solve( !KU( ~ss2 ) @ #vk.45 )
+                        case GCS_1
+                        solve( !KU( ~ss2.1 ) @ #vk.48 )
+                          case GCS_1
+                          solve( !KU( ~ss3 ) @ #vk.49 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.50 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  next
+                    case split_case_2
+                    solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.31 )
+                      case c_h
+                      solve( !KU( ~ss2 ) @ #vk.45 )
+                        case GCS_1
+                        solve( !KU( ~ss2.1 ) @ #vk.48 )
+                          case GCS_1
+                          solve( !KU( ~ss3 ) @ #vk.49 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.50 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case GCS_1_case_2
+                  solve( splitEqs(6) )
+                    case split_case_1
+                    solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.30 )
+                      case c_h
+                      solve( !KU( ~ss2 ) @ #vk.46 )
+                        case GCS_1
+                        solve( !KU( ~ss2.1 ) @ #vk.49 )
+                          case GCS_1
+                          solve( !KU( ~ss3 ) @ #vk.50 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.51 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  next
+                    case split_case_2
+                    solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.30 )
+                      case c_h
+                      solve( !KU( ~ss2 ) @ #vk.46 )
+                        case GCS_1
+                        solve( !KU( ~ss2.1 ) @ #vk.49 )
+                          case GCS_1
+                          solve( !KU( ~ss3 ) @ #vk.50 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.51 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case UAV_1
+                  solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.29 )
+                    case c_h
+                    solve( !KU( ~ss2 ) @ #vk.36 )
+                      case GCS_1
+                      solve( !KU( ~ss2.1 ) @ #vk.39 )
+                        case GCS_1
+                        solve( !KU( ~ss3 ) @ #vk.40 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.41 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case c_aenc
+                  solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.29 )
+                    case c_h
+                    solve( !KU( ~ss2 ) @ #vk.38 )
+                      case GCS_1
+                      solve( !KU( ~ss2.1 ) @ #vk.41 )
+                        case GCS_1
+                        solve( !KU( ~ss3 ) @ #vk.42 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.43 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case c_h
+                solve( !KU( aenc(z, pk(~dk.2)) ) @ #vk.24 )
+                  case GCS_1_case_1
+                  solve( splitEqs(5) )
+                    case split_case_1
+                    solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.34 )
+                      case c_h
+                      solve( !KU( ~ss2 ) @ #vk.56 )
+                        case GCS_1
+                        solve( !KU( ~ss2.1 ) @ #vk.59 )
+                          case GCS_1
+                          solve( !KU( ~ss3 ) @ #vk.60 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.61 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  next
+                    case split_case_2
+                    solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.34 )
+                      case c_h
+                      solve( !KU( ~ss2 ) @ #vk.56 )
+                        case GCS_1
+                        solve( !KU( ~ss2.1 ) @ #vk.59 )
+                          case GCS_1
+                          solve( !KU( ~ss3 ) @ #vk.60 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.61 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case GCS_1_case_2
+                  solve( splitEqs(5) )
+                    case split_case_1
+                    solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.33 )
+                      case c_h
+                      solve( !KU( ~ss2 ) @ #vk.57 )
+                        case GCS_1
+                        solve( !KU( ~ss2.1 ) @ #vk.60 )
+                          case GCS_1
+                          solve( !KU( ~ss3 ) @ #vk.61 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.62 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  next
+                    case split_case_2
+                    solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.33 )
+                      case c_h
+                      solve( !KU( ~ss2 ) @ #vk.57 )
+                        case GCS_1
+                        solve( !KU( ~ss2.1 ) @ #vk.60 )
+                          case GCS_1
+                          solve( !KU( ~ss3 ) @ #vk.61 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.62 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case UAV_1
+                  solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.31 )
+                    case c_h
+                    solve( !KU( ~ss2 ) @ #vk.47 )
+                      case GCS_1
+                      solve( !KU( ~ss2.1 ) @ #vk.50 )
+                        case GCS_1
+                        solve( !KU( ~ss3 ) @ #vk.51 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.52 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case c_aenc
+                  solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.31 )
+                    case c_h
+                    solve( !KU( ~ss2 ) @ #vk.49 )
+                      case GCS_1
+                      solve( !KU( ~ss2.1 ) @ #vk.52 )
+                        case GCS_1
+                        solve( !KU( ~ss3 ) @ #vk.53 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.54 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case GCS_1_case_2
+          solve( splitEqs(3) )
+            case split_case_1
+            solve( !KU( h(<'kc', 
+                           h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                              h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                 aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                              $A, $G>)
+                          >)
+                   ) @ #vk.17 )
+              case c_h
+              solve( !KU( h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', 
+                             $G, aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>)
+                     ) @ #vk.18 )
+                case GCS_1
+                solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                               h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.30 )
+                  case c_h
+                  solve( !KU( ~ss3 ) @ #vk.37 )
+                    case GCS_1
+                    solve( !KU( ~ss2 ) @ #vk.40 )
+                      case GCS_1
+                      solve( !KU( ~ss3.1 ) @ #vk.41 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.42 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case c_h
+                solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                               h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.31 )
+                  case c_h
+                  solve( !KU( ~ss3 ) @ #vk.48 )
+                    case GCS_1
+                    solve( !KU( ~ss2 ) @ #vk.51 )
+                      case GCS_1
+                      solve( !KU( ~ss3.1 ) @ #vk.52 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.53 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          next
+            case split_case_2
+            solve( !KU( h(<'kc', 
+                           h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                              h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                 aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                              $A, $G>)
+                          >)
+                   ) @ #vk.17 )
+              case c_h
+              solve( !KU( h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', 
+                             $G, aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>)
+                     ) @ #vk.18 )
+                case GCS_1
+                solve( !KU( aenc(z, pk(~dk.3)) ) @ #vk.24 )
+                  case GCS_1_case_1
+                  solve( splitEqs(6) )
+                    case split_case_1
+                    solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.32 )
+                      case c_h
+                      solve( !KU( ~ss3 ) @ #vk.46 )
+                        case GCS_1
+                        solve( !KU( ~ss2 ) @ #vk.49 )
+                          case GCS_1
+                          solve( !KU( ~ss3.1 ) @ #vk.50 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.51 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  next
+                    case split_case_2
+                    solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.32 )
+                      case c_h
+                      solve( !KU( ~ss3 ) @ #vk.46 )
+                        case GCS_1
+                        solve( !KU( ~ss2 ) @ #vk.49 )
+                          case GCS_1
+                          solve( !KU( ~ss3.1 ) @ #vk.50 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.51 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case GCS_1_case_2
+                  solve( splitEqs(6) )
+                    case split_case_1
+                    solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.31 )
+                      case c_h
+                      solve( !KU( ~ss3 ) @ #vk.47 )
+                        case GCS_1
+                        solve( !KU( ~ss2 ) @ #vk.50 )
+                          case GCS_1
+                          solve( !KU( ~ss3.1 ) @ #vk.51 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.52 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  next
+                    case split_case_2
+                    solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.31 )
+                      case c_h
+                      solve( !KU( ~ss3 ) @ #vk.47 )
+                        case GCS_1
+                        solve( !KU( ~ss2 ) @ #vk.50 )
+                          case GCS_1
+                          solve( !KU( ~ss3.1 ) @ #vk.51 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.52 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case UAV_1
+                  solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.30 )
+                    case c_h
+                    solve( !KU( ~ss3 ) @ #vk.37 )
+                      case GCS_1
+                      solve( !KU( ~ss2 ) @ #vk.40 )
+                        case GCS_1
+                        solve( !KU( ~ss3.1 ) @ #vk.41 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.42 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case c_aenc
+                  solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.30 )
+                    case c_h
+                    solve( !KU( ~ss3 ) @ #vk.39 )
+                      case GCS_1
+                      solve( !KU( ~ss2 ) @ #vk.42 )
+                        case GCS_1
+                        solve( !KU( ~ss3.1 ) @ #vk.43 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.44 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case c_h
+                solve( !KU( aenc(z, pk(~dk.3)) ) @ #vk.25 )
+                  case GCS_1_case_1
+                  solve( splitEqs(5) )
+                    case split_case_1
+                    solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.35 )
+                      case c_h
+                      solve( !KU( ~ss3 ) @ #vk.57 )
+                        case GCS_1
+                        solve( !KU( ~ss2 ) @ #vk.60 )
+                          case GCS_1
+                          solve( !KU( ~ss3.1 ) @ #vk.61 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.62 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  next
+                    case split_case_2
+                    solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.35 )
+                      case c_h
+                      solve( !KU( ~ss3 ) @ #vk.57 )
+                        case GCS_1
+                        solve( !KU( ~ss2 ) @ #vk.60 )
+                          case GCS_1
+                          solve( !KU( ~ss3.1 ) @ #vk.61 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.62 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case GCS_1_case_2
+                  solve( splitEqs(5) )
+                    case split_case_1
+                    solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.34 )
+                      case c_h
+                      solve( !KU( ~ss3 ) @ #vk.58 )
+                        case GCS_1
+                        solve( !KU( ~ss2 ) @ #vk.61 )
+                          case GCS_1
+                          solve( !KU( ~ss3.1 ) @ #vk.62 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.63 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  next
+                    case split_case_2
+                    solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                   h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                      aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                   $A, $G>)
+                           ) @ #vk.34 )
+                      case c_h
+                      solve( !KU( ~ss3 ) @ #vk.58 )
+                        case GCS_1
+                        solve( !KU( ~ss2 ) @ #vk.61 )
+                          case GCS_1
+                          solve( !KU( ~ss3.1 ) @ #vk.62 )
+                            case GCS_1
+                            solve( !KU( ~dk ) @ #vk.63 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case UAV_1
+                  solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.32 )
+                    case c_h
+                    solve( !KU( ~ss3 ) @ #vk.48 )
+                      case GCS_1
+                      solve( !KU( ~ss2 ) @ #vk.51 )
+                        case GCS_1
+                        solve( !KU( ~ss3.1 ) @ #vk.52 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.53 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case c_aenc
+                  solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.32 )
+                    case c_h
+                    solve( !KU( ~ss3 ) @ #vk.50 )
+                      case GCS_1
+                      solve( !KU( ~ss2 ) @ #vk.53 )
+                        case GCS_1
+                        solve( !KU( ~ss3.1 ) @ #vk.54 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.55 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case UAV_1
+          solve( !KU( h(<'kc', 
+                         h(<'KA', ~ss1, ~ss2, ~ss3, 
+                            h(<h(<'M1', $A, $G, aenc(~ss1, pk(~dk)), nU, epk>), 'M2', $G, 
+                               aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                            $A, $G>)
+                        >)
+                 ) @ #vk.16 )
+            case c_h
+            solve( !KU( h(<h(<'M1', $A, $G, aenc(~ss1, pk(~dk)), nU, epk>), 'M2', 
+                           $G, aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>)
+                   ) @ #vk.17 )
+              case GCS_1
+              solve( !KU( h(<'KA', ~ss1, ~ss2, ~ss3, 
+                             h(<h(<'M1', $A, $G, aenc(~ss1, pk(~dk)), nU, epk>), 'M2', $G, 
+                                aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                             $A, $G>)
+                     ) @ #vk.20 )
+                case c_h
+                solve( !KU( ~ss1 ) @ #vk.27 )
+                  case UAV_1
+                  solve( !KU( ~ss2 ) @ #vk.30 )
+                    case GCS_1
+                    solve( !KU( ~ss3 ) @ #vk.31 )
+                      case GCS_1
+                      solve( !KU( ~dk ) @ #vk.32 )
+                        case Reveal_Ltk
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case UAV_2
+              by contradiction /* from formulas */
+            next
+              case c_h
+              solve( !KU( h(<'KA', ~ss1, ~ss2, ~ss3, 
+                             h(<h(<'M1', $A, $G, aenc(~ss1, pk(~dk)), nU, epk>), 'M2', $G, 
+                                aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                             $A, $G>)
+                     ) @ #vk.21 )
+                case c_h
+                solve( !KU( ~ss1 ) @ #vk.38 )
+                  case UAV_1
+                  solve( !KU( ~ss2 ) @ #vk.41 )
+                    case GCS_1
+                    solve( !KU( ~ss3 ) @ #vk.42 )
+                      case GCS_1
+                      solve( !KU( ~dk ) @ #vk.43 )
+                        case Reveal_Ltk
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case c_aenc
+          solve( !KU( h(<'kc', 
+                         h(<'KA', z, ~ss2, ~ss3, 
+                            h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                               aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                            $A, $G>)
+                        >)
+                 ) @ #vk.16 )
+            case c_h
+            solve( !KU( h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                           aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>)
+                   ) @ #vk.17 )
+              case GCS_1
+              solve( !KU( h(<'KA', z, ~ss2, ~ss3, 
+                             h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                                aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                             $A, $G>)
+                     ) @ #vk.22 )
+                case c_h
+                solve( !KU( ~ss2 ) @ #vk.30 )
+                  case GCS_1
+                  solve( !KU( ~ss3 ) @ #vk.32 )
+                    case GCS_1
+                    solve( !KU( ~dk.1 ) @ #vk.33 )
+                      case Reveal_Ltk
+                      by contradiction /* from formulas */
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case UAV_2
+              by contradiction /* from formulas */
+            next
+              case c_h
+              solve( !KU( h(<'KA', z, ~ss2, ~ss3, 
+                             h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                                aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                             $A, $G>)
+                     ) @ #vk.23 )
+                case c_h
+                solve( !KU( ~ss2 ) @ #vk.41 )
+                  case GCS_1
+                  solve( !KU( ~ss3 ) @ #vk.43 )
+                    case GCS_1
+                    solve( !KU( ~dk.1 ) @ #vk.44 )
+                      case Reveal_Ltk
+                      by contradiction /* from formulas */
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+next
+  case case_2
+  solve( (#i2 < #i)  ∥ (#i < #i2) )
+    case case_1
+    solve( GCS_1( $G, U, K, th ) ▶₁ #i )
+      case GCS_1
+      solve( GCS_1( $G.1, U2,
+                    h(<'KA', z, ~ss2, ~ss3, 
+                       h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                          aenc(~ss3, epk), ~nG, $p>), 
+                       $A, $G>),
+                    th
+             ) ▶₁ #i2 )
+        case GCS_1
+        by contradiction /* cyclic */
+      qed
+    qed
+  next
+    case case_2
+    solve( GCS_1( $G, U, K, th ) ▶₁ #i )
+      case GCS_1
+      solve( GCS_1( $G.1, U2,
+                    h(<'KA', z, ~ss2, ~ss3, 
+                       h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                          aenc(~ss3, epk), ~nG, $p>), 
+                       $A, $G>),
+                    th
+             ) ▶₁ #i2 )
+        case GCS_1
+        by contradiction /* cyclic */
+      qed
+    qed
+  qed
+qed
+
+lemma agreement_UAV_on_GCS_key:
+  all-traces
+  "∀ U G k p #i.
+    (Commit_U( U, G, k, p ) @ #i) ⇒
+    (((∃ p2 #j. (Running_G( G, U, k, p2 ) @ #j) ∧ (#j < #i)) ∨
+      (∃ #r. LtkReveal( G ) @ #r)) ∨
+     (∃ #r. LtkReveal( U ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k p #i.
+  (Commit_U( U, G, k, p ) @ #i)
+ ∧
+  (∀ p2 #j. (Running_G( G, U, k, p2 ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( UAV_1( $U, $G, ~ss1, m1, dkU, edk ) ▶₁ #i )
+  case UAV_1
+  solve( !KU( senc(<'gtag', 
+                    h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                       ct3, nG, p>)
+                   >,
+                   h(<'gc', 
+                      h(<'KA', ~ss1, z, z.1, 
+                         h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                            ct3, nG, p>), 
+                         $U, $G>)
+                     >))
+         ) @ #vk.12 )
+    case GCS_1
+    by contradiction /* from formulas */
+  next
+    case c_senc
+    solve( !KU( h(<'gc', 
+                   h(<'KA', ~ss1, z, z.1, 
+                      h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                         ct3, nG, p>), 
+                      $U, $G>)
+                  >)
+           ) @ #vk.14 )
+      case c_h
+      solve( !KU( h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 
+                     'M2', $G, ct2, ct3, nG, p>)
+             ) @ #vk.16 )
+        case GCS_1
+        by contradiction /* from formulas */
+      next
+        case UAV_2
+        by contradiction /* cyclic */
+      next
+        case c_h
+        solve( !KU( h(<'KA', ~ss1, z, z.1, 
+                       h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                          ct3, nG, p>), 
+                       $U, $G>)
+               ) @ #vk.20 )
+          case c_h
+          solve( !KU( ~ss1 ) @ #vk.27 )
+            case UAV_1
+            solve( !KU( ~dk ) @ #vk.33 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma agreement_UAV_on_GCS_key_and_params:
+  all-traces
+  "∀ U G k p #i.
+    (Commit_U( U, G, k, p ) @ #i) ⇒
+    (((∃ #j. (Running_G( G, U, k, p ) @ #j) ∧ (#j < #i)) ∨
+      (∃ #r. LtkReveal( G ) @ #r)) ∨
+     (∃ #r. LtkReveal( U ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k p #i.
+  (Commit_U( U, G, k, p ) @ #i)
+ ∧
+  (∀ #j. (Running_G( G, U, k, p ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( UAV_1( $U, $G, ~ss1, m1, dkU, edk ) ▶₁ #i )
+  case UAV_1
+  solve( !KU( senc(<'gtag', 
+                    h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                       ct3, nG, p>)
+                   >,
+                   h(<'gc', 
+                      h(<'KA', ~ss1, z, z.1, 
+                         h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                            ct3, nG, p>), 
+                         $U, $G>)
+                     >))
+         ) @ #vk.12 )
+    case GCS_1
+    by contradiction /* from formulas */
+  next
+    case c_senc
+    solve( !KU( h(<'gc', 
+                   h(<'KA', ~ss1, z, z.1, 
+                      h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                         ct3, nG, p>), 
+                      $U, $G>)
+                  >)
+           ) @ #vk.14 )
+      case c_h
+      solve( !KU( h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 
+                     'M2', $G, ct2, ct3, nG, p>)
+             ) @ #vk.16 )
+        case GCS_1
+        by contradiction /* from formulas */
+      next
+        case UAV_2
+        by contradiction /* cyclic */
+      next
+        case c_h
+        solve( !KU( h(<'KA', ~ss1, z, z.1, 
+                       h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                          ct3, nG, p>), 
+                       $U, $G>)
+               ) @ #vk.20 )
+          case c_h
+          solve( !KU( ~ss1 ) @ #vk.27 )
+            case UAV_1
+            solve( !KU( ~dk ) @ #vk.33 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma kci_UAV:
+  all-traces
+  "∀ U G k p #i.
+    (Commit_U( U, G, k, p ) @ #i) ⇒
+    ((∃ p2 #j. (Running_G( G, U, k, p2 ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #r. LtkReveal( G ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k p #i.
+  (Commit_U( U, G, k, p ) @ #i)
+ ∧
+  (∀ p2 #j. (Running_G( G, U, k, p2 ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( UAV_1( $U, $G, ~ss1, m1, dkU, edk ) ▶₁ #i )
+  case UAV_1
+  solve( !KU( senc(<'gtag', 
+                    h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                       ct3, nG, p>)
+                   >,
+                   h(<'gc', 
+                      h(<'KA', ~ss1, z, z.1, 
+                         h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                            ct3, nG, p>), 
+                         $U, $G>)
+                     >))
+         ) @ #vk.12 )
+    case GCS_1
+    by contradiction /* from formulas */
+  next
+    case c_senc
+    solve( !KU( h(<'gc', 
+                   h(<'KA', ~ss1, z, z.1, 
+                      h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                         ct3, nG, p>), 
+                      $U, $G>)
+                  >)
+           ) @ #vk.14 )
+      case c_h
+      solve( !KU( h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 
+                     'M2', $G, ct2, ct3, nG, p>)
+             ) @ #vk.16 )
+        case GCS_1
+        by contradiction /* from formulas */
+      next
+        case UAV_2
+        by contradiction /* cyclic */
+      next
+        case c_h
+        solve( !KU( h(<'KA', ~ss1, z, z.1, 
+                       h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                          ct3, nG, p>), 
+                       $U, $G>)
+               ) @ #vk.20 )
+          case c_h
+          solve( !KU( ~ss1 ) @ #vk.27 )
+            case UAV_1
+            solve( !KU( ~dk ) @ #vk.33 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma kci_GCS:
+  all-traces
+  "∀ G U k #i.
+    (Commit_G( G, U, k ) @ #i) ⇒
+    ((∃ #j. (Running_U( U, G, k ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #r. LtkReveal( U ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ G U k #i.
+  (Commit_G( G, U, k ) @ #i)
+ ∧
+  (∀ #j. (Running_U( U, G, k ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( GCS_1( $G, U, K, th ) ▶₁ #i )
+  case GCS_1
+  solve( splitEqs(1) )
+    case split_case_1
+    solve( !KU( senc(<'M3', 
+                      h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                         aenc(~ss3, epk), ~nG, $p>)
+                     >,
+                     h(<'kc', 
+                        h(<'KA', adec(ct1, ~dk.1), ~ss2, ~ss3, 
+                           h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                              aenc(~ss3, epk), ~nG, $p>), 
+                           $A, $G>)
+                       >))
+           ) @ #vk.6 )
+      case c_senc
+      solve( !KU( h(<'kc', 
+                     h(<'KA', adec(ct1, ~dk.1), ~ss2, ~ss3, 
+                        h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                           aenc(~ss3, epk), ~nG, $p>), 
+                        $A, $G>)
+                    >)
+             ) @ #vk.16 )
+        case c_h
+        solve( !KU( h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, 
+                       aenc(~ss2, pk(~dk)), aenc(~ss3, epk), ~nG, $p>)
+               ) @ #vk.17 )
+          case GCS_1
+          solve( !KU( h(<'KA', adec(ct1, ~dk.1), ~ss2, ~ss3, 
+                         h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                            aenc(~ss3, epk), ~nG, $p>), 
+                         $A, $G>)
+                 ) @ #vk.20 )
+            case c_h
+            solve( !KU( ~ss2 ) @ #vk.29 )
+              case GCS_1
+              solve( !KU( ~ss3 ) @ #vk.31 )
+                case GCS_1
+                solve( !KU( ~dk ) @ #vk.32 )
+                  case Reveal_Ltk
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          qed
+        next
+          case UAV_2
+          by contradiction /* non-normal terms */
+        next
+          case c_h
+          solve( !KU( h(<'KA', adec(ct1, ~dk.1), ~ss2, ~ss3, 
+                         h(<h(<'M1', $A, $G, ct1, nU, epk>), 'M2', $G, aenc(~ss2, pk(~dk)), 
+                            aenc(~ss3, epk), ~nG, $p>), 
+                         $A, $G>)
+                 ) @ #vk.21 )
+            case c_h
+            solve( !KU( ~ss2 ) @ #vk.40 )
+              case GCS_1
+              solve( !KU( ~ss3 ) @ #vk.42 )
+                case GCS_1
+                solve( !KU( ~dk ) @ #vk.43 )
+                  case Reveal_Ltk
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case split_case_2
+    solve( !KU( senc(<'M3', 
+                      h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                         aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>)
+                     >,
+                     h(<'kc', 
+                        h(<'KA', z, ~ss2, ~ss3, 
+                           h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                              aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                           $A, $G>)
+                       >))
+           ) @ #vk.6 )
+      case UAV_2
+      by contradiction /* from formulas */
+    next
+      case c_senc
+      solve( !KU( aenc(z, pk(~dk)) ) @ #vk.12 )
+        case GCS_1_case_1
+        solve( splitEqs(3) )
+          case split_case_1
+          solve( !KU( h(<'kc', 
+                         h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                            h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                               aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                            $A, $G>)
+                        >)
+                 ) @ #vk.18 )
+            case c_h
+            solve( !KU( h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', 
+                           $G, aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>)
+                   ) @ #vk.19 )
+              case GCS_1
+              solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                             h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                             $A, $G>)
+                     ) @ #vk.29 )
+                case c_h
+                solve( !KU( ~ss2 ) @ #vk.36 )
+                  case GCS_1
+                  solve( !KU( ~ss2.1 ) @ #vk.39 )
+                    case GCS_1
+                    solve( !KU( ~ss3 ) @ #vk.40 )
+                      case GCS_1
+                      solve( !KU( ~dk ) @ #vk.41 )
+                        case Reveal_Ltk
+                        solve( !KU( ~dk.1 ) @ #vk.42 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case c_h
+              solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                             h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                             $A, $G>)
+                     ) @ #vk.30 )
+                case c_h
+                solve( !KU( ~ss2 ) @ #vk.47 )
+                  case GCS_1
+                  solve( !KU( ~ss2.1 ) @ #vk.50 )
+                    case GCS_1
+                    solve( !KU( ~ss3 ) @ #vk.51 )
+                      case GCS_1
+                      solve( !KU( ~dk ) @ #vk.52 )
+                        case Reveal_Ltk
+                        solve( !KU( ~dk.1 ) @ #vk.53 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case split_case_2
+          solve( !KU( h(<'kc', 
+                         h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                            h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                               aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                            $A, $G>)
+                        >)
+                 ) @ #vk.18 )
+            case c_h
+            solve( !KU( h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', 
+                           $G, aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>)
+                   ) @ #vk.19 )
+              case GCS_1
+              solve( !KU( aenc(z, pk(~dk.2)) ) @ #vk.23 )
+                case GCS_1_case_1
+                solve( splitEqs(6) )
+                  case split_case_1
+                  solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.31 )
+                    case c_h
+                    solve( !KU( ~ss2 ) @ #vk.45 )
+                      case GCS_1
+                      solve( !KU( ~ss2.1 ) @ #vk.48 )
+                        case GCS_1
+                        solve( !KU( ~ss3 ) @ #vk.49 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.50 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.51 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case split_case_2
+                  solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.31 )
+                    case c_h
+                    solve( !KU( ~ss2 ) @ #vk.45 )
+                      case GCS_1
+                      solve( !KU( ~ss2.1 ) @ #vk.48 )
+                        case GCS_1
+                        solve( !KU( ~ss3 ) @ #vk.49 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.50 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.51 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case GCS_1_case_2
+                solve( splitEqs(6) )
+                  case split_case_1
+                  solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.30 )
+                    case c_h
+                    solve( !KU( ~ss2 ) @ #vk.46 )
+                      case GCS_1
+                      solve( !KU( ~ss2.1 ) @ #vk.49 )
+                        case GCS_1
+                        solve( !KU( ~ss3 ) @ #vk.50 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.51 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.52 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case split_case_2
+                  solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.30 )
+                    case c_h
+                    solve( !KU( ~ss2 ) @ #vk.46 )
+                      case GCS_1
+                      solve( !KU( ~ss2.1 ) @ #vk.49 )
+                        case GCS_1
+                        solve( !KU( ~ss3 ) @ #vk.50 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.51 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.52 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case UAV_1
+                solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                               h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.29 )
+                  case c_h
+                  solve( !KU( ~ss2 ) @ #vk.36 )
+                    case GCS_1
+                    solve( !KU( ~ss2.1 ) @ #vk.39 )
+                      case GCS_1
+                      solve( !KU( ~ss3 ) @ #vk.40 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.41 )
+                          case Reveal_Ltk
+                          solve( !KU( ~dk.1 ) @ #vk.42 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case c_aenc
+                solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                               h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.29 )
+                  case c_h
+                  solve( !KU( ~ss2 ) @ #vk.38 )
+                    case GCS_1
+                    solve( !KU( ~ss2.1 ) @ #vk.41 )
+                      case GCS_1
+                      solve( !KU( ~ss3 ) @ #vk.42 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.43 )
+                          case Reveal_Ltk
+                          solve( !KU( ~dk.1 ) @ #vk.44 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case c_h
+              solve( !KU( aenc(z, pk(~dk.2)) ) @ #vk.24 )
+                case GCS_1_case_1
+                solve( splitEqs(5) )
+                  case split_case_1
+                  solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.34 )
+                    case c_h
+                    solve( !KU( ~ss2 ) @ #vk.56 )
+                      case GCS_1
+                      solve( !KU( ~ss2.1 ) @ #vk.59 )
+                        case GCS_1
+                        solve( !KU( ~ss3 ) @ #vk.60 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.61 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.62 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case split_case_2
+                  solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.34 )
+                    case c_h
+                    solve( !KU( ~ss2 ) @ #vk.56 )
+                      case GCS_1
+                      solve( !KU( ~ss2.1 ) @ #vk.59 )
+                        case GCS_1
+                        solve( !KU( ~ss3 ) @ #vk.60 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.61 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.62 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case GCS_1_case_2
+                solve( splitEqs(5) )
+                  case split_case_1
+                  solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.33 )
+                    case c_h
+                    solve( !KU( ~ss2 ) @ #vk.57 )
+                      case GCS_1
+                      solve( !KU( ~ss2.1 ) @ #vk.60 )
+                        case GCS_1
+                        solve( !KU( ~ss3 ) @ #vk.61 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.62 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.63 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case split_case_2
+                  solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.33 )
+                    case c_h
+                    solve( !KU( ~ss2 ) @ #vk.57 )
+                      case GCS_1
+                      solve( !KU( ~ss2.1 ) @ #vk.60 )
+                        case GCS_1
+                        solve( !KU( ~ss3 ) @ #vk.61 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.62 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.63 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case UAV_1
+                solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                               h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.31 )
+                  case c_h
+                  solve( !KU( ~ss2 ) @ #vk.47 )
+                    case GCS_1
+                    solve( !KU( ~ss2.1 ) @ #vk.50 )
+                      case GCS_1
+                      solve( !KU( ~ss3 ) @ #vk.51 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.52 )
+                          case Reveal_Ltk
+                          solve( !KU( ~dk.1 ) @ #vk.53 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case c_aenc
+                solve( !KU( h(<'KA', ~ss2, ~ss2.1, ~ss3, 
+                               h(<h(<'M1', $A, $G, aenc(~ss2, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2.1, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.31 )
+                  case c_h
+                  solve( !KU( ~ss2 ) @ #vk.49 )
+                    case GCS_1
+                    solve( !KU( ~ss2.1 ) @ #vk.52 )
+                      case GCS_1
+                      solve( !KU( ~ss3 ) @ #vk.53 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.54 )
+                          case Reveal_Ltk
+                          solve( !KU( ~dk.1 ) @ #vk.55 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      next
+        case GCS_1_case_2
+        solve( splitEqs(3) )
+          case split_case_1
+          solve( !KU( h(<'kc', 
+                         h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                            h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                               aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                            $A, $G>)
+                        >)
+                 ) @ #vk.17 )
+            case c_h
+            solve( !KU( h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', 
+                           $G, aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>)
+                   ) @ #vk.18 )
+              case GCS_1
+              solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                             h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                             $A, $G>)
+                     ) @ #vk.30 )
+                case c_h
+                solve( !KU( ~ss3 ) @ #vk.37 )
+                  case GCS_1
+                  solve( !KU( ~ss2 ) @ #vk.40 )
+                    case GCS_1
+                    solve( !KU( ~ss3.1 ) @ #vk.41 )
+                      case GCS_1
+                      solve( !KU( ~dk ) @ #vk.42 )
+                        case Reveal_Ltk
+                        solve( !KU( ~dk.1 ) @ #vk.43 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case c_h
+              solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                             h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                             $A, $G>)
+                     ) @ #vk.31 )
+                case c_h
+                solve( !KU( ~ss3 ) @ #vk.48 )
+                  case GCS_1
+                  solve( !KU( ~ss2 ) @ #vk.51 )
+                    case GCS_1
+                    solve( !KU( ~ss3.1 ) @ #vk.52 )
+                      case GCS_1
+                      solve( !KU( ~dk ) @ #vk.53 )
+                        case Reveal_Ltk
+                        solve( !KU( ~dk.1 ) @ #vk.54 )
+                          case Reveal_Ltk
+                          by contradiction /* from formulas */
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case split_case_2
+          solve( !KU( h(<'kc', 
+                         h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                            h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                               aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                            $A, $G>)
+                        >)
+                 ) @ #vk.17 )
+            case c_h
+            solve( !KU( h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', 
+                           $G, aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>)
+                   ) @ #vk.18 )
+              case GCS_1
+              solve( !KU( aenc(z, pk(~dk.3)) ) @ #vk.24 )
+                case GCS_1_case_1
+                solve( splitEqs(6) )
+                  case split_case_1
+                  solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.32 )
+                    case c_h
+                    solve( !KU( ~ss3 ) @ #vk.46 )
+                      case GCS_1
+                      solve( !KU( ~ss2 ) @ #vk.49 )
+                        case GCS_1
+                        solve( !KU( ~ss3.1 ) @ #vk.50 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.51 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.52 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case split_case_2
+                  solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.32 )
+                    case c_h
+                    solve( !KU( ~ss3 ) @ #vk.46 )
+                      case GCS_1
+                      solve( !KU( ~ss2 ) @ #vk.49 )
+                        case GCS_1
+                        solve( !KU( ~ss3.1 ) @ #vk.50 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.51 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.52 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case GCS_1_case_2
+                solve( splitEqs(6) )
+                  case split_case_1
+                  solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.31 )
+                    case c_h
+                    solve( !KU( ~ss3 ) @ #vk.47 )
+                      case GCS_1
+                      solve( !KU( ~ss2 ) @ #vk.50 )
+                        case GCS_1
+                        solve( !KU( ~ss3.1 ) @ #vk.51 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.52 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.53 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case split_case_2
+                  solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.31 )
+                    case c_h
+                    solve( !KU( ~ss3 ) @ #vk.47 )
+                      case GCS_1
+                      solve( !KU( ~ss2 ) @ #vk.50 )
+                        case GCS_1
+                        solve( !KU( ~ss3.1 ) @ #vk.51 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.52 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.53 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case UAV_1
+                solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                               h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.30 )
+                  case c_h
+                  solve( !KU( ~ss3 ) @ #vk.37 )
+                    case GCS_1
+                    solve( !KU( ~ss2 ) @ #vk.40 )
+                      case GCS_1
+                      solve( !KU( ~ss3.1 ) @ #vk.41 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.42 )
+                          case Reveal_Ltk
+                          solve( !KU( ~dk.1 ) @ #vk.43 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case c_aenc
+                solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                               h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.30 )
+                  case c_h
+                  solve( !KU( ~ss3 ) @ #vk.39 )
+                    case GCS_1
+                    solve( !KU( ~ss2 ) @ #vk.42 )
+                      case GCS_1
+                      solve( !KU( ~ss3.1 ) @ #vk.43 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.44 )
+                          case Reveal_Ltk
+                          solve( !KU( ~dk.1 ) @ #vk.45 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case c_h
+              solve( !KU( aenc(z, pk(~dk.3)) ) @ #vk.25 )
+                case GCS_1_case_1
+                solve( splitEqs(5) )
+                  case split_case_1
+                  solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.35 )
+                    case c_h
+                    solve( !KU( ~ss3 ) @ #vk.57 )
+                      case GCS_1
+                      solve( !KU( ~ss2 ) @ #vk.60 )
+                        case GCS_1
+                        solve( !KU( ~ss3.1 ) @ #vk.61 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.62 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.63 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case split_case_2
+                  solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.35 )
+                    case c_h
+                    solve( !KU( ~ss3 ) @ #vk.57 )
+                      case GCS_1
+                      solve( !KU( ~ss2 ) @ #vk.60 )
+                        case GCS_1
+                        solve( !KU( ~ss3.1 ) @ #vk.61 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.62 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.63 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case GCS_1_case_2
+                solve( splitEqs(5) )
+                  case split_case_1
+                  solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.34 )
+                    case c_h
+                    solve( !KU( ~ss3 ) @ #vk.58 )
+                      case GCS_1
+                      solve( !KU( ~ss2 ) @ #vk.61 )
+                        case GCS_1
+                        solve( !KU( ~ss3.1 ) @ #vk.62 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.63 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.64 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                next
+                  case split_case_2
+                  solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                                 h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                    aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                                 $A, $G>)
+                         ) @ #vk.34 )
+                    case c_h
+                    solve( !KU( ~ss3 ) @ #vk.58 )
+                      case GCS_1
+                      solve( !KU( ~ss2 ) @ #vk.61 )
+                        case GCS_1
+                        solve( !KU( ~ss3.1 ) @ #vk.62 )
+                          case GCS_1
+                          solve( !KU( ~dk ) @ #vk.63 )
+                            case Reveal_Ltk
+                            solve( !KU( ~dk.1 ) @ #vk.64 )
+                              case Reveal_Ltk
+                              by contradiction /* from formulas */
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case UAV_1
+                solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                               h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.32 )
+                  case c_h
+                  solve( !KU( ~ss3 ) @ #vk.48 )
+                    case GCS_1
+                    solve( !KU( ~ss2 ) @ #vk.51 )
+                      case GCS_1
+                      solve( !KU( ~ss3.1 ) @ #vk.52 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.53 )
+                          case Reveal_Ltk
+                          solve( !KU( ~dk.1 ) @ #vk.54 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              next
+                case c_aenc
+                solve( !KU( h(<'KA', ~ss3, ~ss2, ~ss3.1, 
+                               h(<h(<'M1', $A, $G, aenc(~ss3, pk(~dk)), nU, epk>), 'M2', $G, 
+                                  aenc(~ss2, pk(~dk.1)), aenc(~ss3.1, epk), ~nG, $p>), 
+                               $A, $G>)
+                       ) @ #vk.32 )
+                  case c_h
+                  solve( !KU( ~ss3 ) @ #vk.50 )
+                    case GCS_1
+                    solve( !KU( ~ss2 ) @ #vk.53 )
+                      case GCS_1
+                      solve( !KU( ~ss3.1 ) @ #vk.54 )
+                        case GCS_1
+                        solve( !KU( ~dk ) @ #vk.55 )
+                          case Reveal_Ltk
+                          solve( !KU( ~dk.1 ) @ #vk.56 )
+                            case Reveal_Ltk
+                            by contradiction /* from formulas */
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      next
+        case UAV_1
+        solve( !KU( h(<'kc', 
+                       h(<'KA', ~ss1, ~ss2, ~ss3, 
+                          h(<h(<'M1', $A, $G, aenc(~ss1, pk(~dk)), nU, epk>), 'M2', $G, 
+                             aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                          $A, $G>)
+                      >)
+               ) @ #vk.16 )
+          case c_h
+          solve( !KU( h(<h(<'M1', $A, $G, aenc(~ss1, pk(~dk)), nU, epk>), 'M2', 
+                         $G, aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>)
+                 ) @ #vk.17 )
+            case GCS_1
+            solve( !KU( h(<'KA', ~ss1, ~ss2, ~ss3, 
+                           h(<h(<'M1', $A, $G, aenc(~ss1, pk(~dk)), nU, epk>), 'M2', $G, 
+                              aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                           $A, $G>)
+                   ) @ #vk.20 )
+              case c_h
+              solve( !KU( ~ss1 ) @ #vk.27 )
+                case UAV_1
+                solve( !KU( ~ss2 ) @ #vk.30 )
+                  case GCS_1
+                  solve( !KU( ~ss3 ) @ #vk.31 )
+                    case GCS_1
+                    solve( !KU( ~dk ) @ #vk.32 )
+                      case Reveal_Ltk
+                      solve( !KU( ~dk.1 ) @ #vk.33 )
+                        case Reveal_Ltk
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          next
+            case UAV_2
+            by contradiction /* from formulas */
+          next
+            case c_h
+            solve( !KU( h(<'KA', ~ss1, ~ss2, ~ss3, 
+                           h(<h(<'M1', $A, $G, aenc(~ss1, pk(~dk)), nU, epk>), 'M2', $G, 
+                              aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                           $A, $G>)
+                   ) @ #vk.21 )
+              case c_h
+              solve( !KU( ~ss1 ) @ #vk.38 )
+                case UAV_1
+                solve( !KU( ~ss2 ) @ #vk.41 )
+                  case GCS_1
+                  solve( !KU( ~ss3 ) @ #vk.42 )
+                    case GCS_1
+                    solve( !KU( ~dk ) @ #vk.43 )
+                      case Reveal_Ltk
+                      solve( !KU( ~dk.1 ) @ #vk.44 )
+                        case Reveal_Ltk
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      next
+        case c_aenc
+        solve( !KU( h(<'kc', 
+                       h(<'KA', z, ~ss2, ~ss3, 
+                          h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                             aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                          $A, $G>)
+                      >)
+               ) @ #vk.16 )
+          case c_h
+          solve( !KU( h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                         aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>)
+                 ) @ #vk.17 )
+            case GCS_1
+            solve( !KU( h(<'KA', z, ~ss2, ~ss3, 
+                           h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                              aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                           $A, $G>)
+                   ) @ #vk.22 )
+              case c_h
+              solve( !KU( ~ss2 ) @ #vk.30 )
+                case GCS_1
+                solve( !KU( ~ss3 ) @ #vk.32 )
+                  case GCS_1
+                  solve( !KU( ~dk.1 ) @ #vk.33 )
+                    case Reveal_Ltk
+                    by contradiction /* from formulas */
+                  qed
+                qed
+              qed
+            qed
+          next
+            case UAV_2
+            by contradiction /* from formulas */
+          next
+            case c_h
+            solve( !KU( h(<'KA', z, ~ss2, ~ss3, 
+                           h(<h(<'M1', $A, $G, aenc(z, pk(~dk)), nU, epk>), 'M2', $G, 
+                              aenc(~ss2, pk(~dk.1)), aenc(~ss3, epk), ~nG, $p>), 
+                           $A, $G>)
+                   ) @ #vk.23 )
+              case c_h
+              solve( !KU( ~ss2 ) @ #vk.41 )
+                case GCS_1
+                solve( !KU( ~ss3 ) @ #vk.43 )
+                  case GCS_1
+                  solve( !KU( ~dk.1 ) @ #vk.44 )
+                    case Reveal_Ltk
+                    by contradiction /* from formulas */
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma perfect_forward_secrecy:
+  all-traces
+  "∀ U G k #i.
+    (SecretU( U, G, k ) @ #i) ⇒
+    (((¬(∃ #j. K( k ) @ #j)) ∨ (∃ #r. (LtkReveal( U ) @ #r) ∧ (#r < #i))) ∨
+     (∃ #r. (LtkReveal( G ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k #i.
+  (SecretU( U, G, k ) @ #i)
+ ∧
+  (∃ #j. (K( k ) @ #j)) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ¬(#r < #i))"
+*/
+simplify
+solve( UAV_1( $U, $G, ~ss1, m1, dkU, edk ) ▶₁ #i )
+  case UAV_1
+  solve( !KU( senc(<'gtag', 
+                    h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                       ct3, nG, p>)
+                   >,
+                   h(<'gc', 
+                      h(<'KA', ~ss1, z, z.1, 
+                         h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                            ct3, nG, p>), 
+                         $U, $G>)
+                     >))
+         ) @ #vk.12 )
+    case GCS_1
+    solve( !KU( h(<'sk', 
+                   h(<'KA', ~ss1, ~ss2, ~ss3, 
+                      h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk.1)), ~nU, pk(~edk)>), 'M2', $G, 
+                         aenc(~ss2, pk(~dk)), aenc(~ss3, pk(~edk)), ~nG, $p>), 
+                      $U, $G>)
+                  >)
+           ) @ #vk.14 )
+      case c_h
+      solve( !KU( h(<'KA', ~ss1, ~ss2, ~ss3, 
+                     h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk.1)), ~nU, pk(~edk)>), 'M2', $G, 
+                        aenc(~ss2, pk(~dk)), aenc(~ss3, pk(~edk)), ~nG, $p>), 
+                     $U, $G>)
+             ) @ #vk.26 )
+        case c_h
+        solve( !KU( ~ss1 ) @ #vk.31 )
+          case UAV_1
+          solve( !KU( ~ss2 ) @ #vk.34 )
+            case GCS_1
+            solve( !KU( ~ss3 ) @ #vk.36 )
+              case GCS_1
+              solve( !KU( ~dk.1 ) @ #vk.38 )
+                case Reveal_Ltk
+                solve( !KU( ~dk ) @ #vk.39 )
+                  case Reveal_Ltk
+                  by solve( !KU( ~edk ) @ #vk.40 )
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case c_senc
+    solve( !KU( h(<'sk', 
+                   h(<'KA', ~ss1, z, z.1, 
+                      h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                         ct3, nG, p>), 
+                      $U, $G>)
+                  >)
+           ) @ #vk.13 )
+      case c_h
+      solve( !KU( h(<'gc', 
+                     h(<'KA', ~ss1, z, z.1, 
+                        h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                           ct3, nG, p>), 
+                        $U, $G>)
+                    >)
+             ) @ #vk.15 )
+        case c_h
+        solve( !KU( h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 
+                       'M2', $G, ct2, ct3, nG, p>)
+               ) @ #vk.17 )
+          case GCS_1
+          solve( !KU( h(<'KA', ~ss1, ~ss2, ~ss3, 
+                         h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk.1)), ~nU, pk(~edk)>), 'M2', $G, 
+                            aenc(~ss2, pk(~dk)), aenc(~ss3, pk(~edk)), ~nG, $p>), 
+                         $U, $G>)
+                 ) @ #vk.21 )
+            case c_h
+            by contradiction /* cyclic */
+          qed
+        next
+          case UAV_2
+          by contradiction /* cyclic */
+        next
+          case c_h
+          solve( !KU( h(<'KA', ~ss1, z, z.1, 
+                         h(<h(<'M1', $U, $G, aenc(~ss1, pk(~dk)), ~nU, pk(~edk)>), 'M2', $G, ct2, 
+                            ct3, nG, p>), 
+                         $U, $G>)
+                 ) @ #vk.21 )
+            case c_h
+            solve( !KU( ~ss1 ) @ #vk.30 )
+              case UAV_1
+              solve( !KU( ~dk ) @ #vk.36 )
+                case Reveal_Ltk
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: kemauth_eph.spthy
+
+  processing time: 48.24s
+  
+  executable (exists-trace): verified (12 steps)
+  secrecy_UAV (all-traces): verified (20 steps)
+  secrecy_GCS (all-traces): verified (117 steps)
+  injective_agreement_GCS_on_UAV (all-traces): verified (246 steps)
+  agreement_UAV_on_GCS_key (all-traces): verified (12 steps)
+  agreement_UAV_on_GCS_key_and_params (all-traces): verified (12 steps)
+  kci_UAV (all-traces): verified (12 steps)
+  kci_GCS (all-traces): verified (268 steps)
+  perfect_forward_secrecy (all-traces): verified (21 steps)
+
+==============================================================================
+exit 0

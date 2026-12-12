@@ -1,0 +1,20 @@
+| a                    | b        | metric           |   n_a |   n_b |   median_a |   median_b |      p |   cliffs_delta |   p_holm |
+|:---------------------|:---------|:-----------------|------:|------:|-----------:|-----------:|-------:|---------------:|---------:|
+| kem-eph-cached+tkeph | sig-full | dn_lat_p99_ms    |    12 |    12 |     9.8780 |    10.4261 | 0.0024 |        -0.7361 |   0.0100 |
+| kem-eph-cached+tkeph | sig-full | cmd_rtt_p99_ms   |    12 |    12 |    19.9016 |    27.5385 | 0.0020 |        -0.7500 |   0.0100 |
+| kem-eph-cached+tkeph | sig-full | hs_rekey_mean_ms |    12 |    12 |    62.5916 |   159.7778 | 0.0000 |        -1.0000 |   0.0007 |
+| kem-eph-cached+tkeph | sig-full | hs_first_ms      |    12 |    12 |    78.3514 |   150.7651 | 0.0000 |        -1.0000 |   0.0007 |
+| kem-eph-cached+tkeph | sig-full | up_lat_p99_ms    |    12 |    12 |    43.6275 |    42.7282 | 0.3123 |         0.2500 |   0.6246 |
+| kem-eph-cached+tkeph | sig-full | dn_lat_max_ms    |    12 |    12 |    11.3093 |    62.9040 | 0.0002 |        -0.9028 |   0.0018 |
+| kem-eph-cached+tkeph | mavsign  | cmd_rtt_p99_ms   |    12 |    12 |    19.9016 |    17.9973 | 0.0004 |         0.8611 |   0.0027 |
+| kem-eph-cached+tkeph | mavsign  | dn_lat_p99_ms    |    12 |    12 |     9.8780 |     9.5191 | 0.0003 |         0.8750 |   0.0025 |
+| kem-eph-cached+tkeph | mavsign  | up_lat_p99_ms    |    12 |    12 |    43.6275 |    39.0699 | 0.0000 |         1.0000 |   0.0007 |
+| kem-cached+tk        | sig-full | dn_lat_p99_ms    |    12 |    12 |     9.9079 |    10.4261 | 0.0009 |        -0.8056 |   0.0054 |
+| kem-cached+tk        | sig-full | cmd_rtt_p99_ms   |    12 |    12 |    18.7245 |    27.5385 | 0.0001 |        -0.9444 |   0.0013 |
+| kem-cached+tk        | sig-full | hs_rekey_mean_ms |    12 |    12 |    34.2409 |   159.7778 | 0.0000 |        -1.0000 |   0.0007 |
+| kem-cached+tk        | sig-full | hs_first_ms      |    12 |    12 |    50.3735 |   150.7651 | 0.0000 |        -1.0000 |   0.0007 |
+| kem-cached+tk        | sig-full | up_lat_p99_ms    |    12 |    12 |    43.5995 |    42.7282 | 0.4025 |         0.2083 |   0.6246 |
+| kem-cached+tk        | sig-full | dn_lat_max_ms    |    12 |    12 |    10.9948 |    62.9040 | 0.0001 |        -0.9306 |   0.0015 |
+| kem-cached+tk        | mavsign  | cmd_rtt_p99_ms   |    12 |    12 |    18.7245 |    17.9973 | 0.0226 |         0.5556 |   0.0677 |
+| kem-cached+tk        | mavsign  | dn_lat_p99_ms    |    12 |    12 |     9.9079 |     9.5191 | 0.0001 |         0.9306 |   0.0015 |
+| kem-cached+tk        | mavsign  | up_lat_p99_ms    |    12 |    12 |    43.5995 |    39.0699 | 0.0002 |         0.9167 |   0.0016 |

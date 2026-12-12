@@ -1,0 +1,60 @@
+t_ns,uav,event,detail
+27380966377299,0,m2_discarded,key confirmation mismatch
+27394217928150,0,hs_fail,deadline
+27396242157086,0,m2_discarded,key confirmation mismatch
+27405992298352,0,m2_discarded,stale timestamp
+27409480871924,0,hs_fail,deadline
+27411212522606,0,m2_discarded,stale timestamp
+27415673289079,0,m2_discarded,stale timestamp
+27422363501555,0,m2_discarded,stale timestamp
+27424731956233,0,hs_fail,deadline
+27426746060649,0,m2_discarded,key confirmation mismatch
+27439984964628,0,hs_fail,deadline
+27445371228188,0,m2_discarded,stale timestamp
+27451916880378,0,m2_discarded,stale timestamp
+27455248111248,0,hs_fail,deadline
+27458736410353,0,m2_discarded,stale timestamp
+27461774561035,0,m2_discarded,stale timestamp
+27470499827248,0,hs_fail,deadline
+27475655032297,0,m2_discarded,stale timestamp
+27481693054294,0,m2_discarded,stale timestamp
+27485762214501,0,hs_fail,deadline
+27487791465291,0,m2_discarded,key confirmation mismatch
+27501044723688,0,hs_fail,deadline
+27506437695108,0,m2_discarded,stale timestamp
+27516307435163,0,hs_fail,deadline
+27521265187113,0,m2_discarded,stale timestamp
+27528945298404,0,m2_discarded,stale timestamp
+27531574469751,0,hs_fail,deadline
+27533399694207,0,m2_discarded,stale timestamp
+27536931872775,0,m2_discarded,stale timestamp
+27539867274388,0,m2_discarded,stale timestamp
+27546842607026,0,hs_fail,deadline
+27549492608196,0,m2_discarded,key confirmation mismatch
+27558753720435,0,m2_discarded,stale timestamp
+27562104620627,0,hs_fail,deadline
+27564392066022,0,m2_discarded,key confirmation mismatch
+27565475655159,0,m2_discarded,key confirmation mismatch
+27577386616617,0,hs_fail,deadline
+27579400216413,0,m2_discarded,key confirmation mismatch
+27589499279294,0,m2_discarded,stale timestamp
+27592639130060,0,hs_fail,deadline
+27596224841205,0,m2_discarded,stale timestamp
+27597308646084,0,m2_discarded,stale timestamp
+27602129319020,0,m2_discarded,stale timestamp
+27604965910498,0,m2_discarded,stale timestamp
+27607904401865,0,hs_fail,deadline
+27609919082223,0,m2_discarded,key confirmation mismatch
+27621521982212,0,established,full
+27626608706100,0,m2_discarded,stale timestamp
+27634847078985,0,m2_discarded,stale timestamp
+27636583267164,0,hs_fail,deadline
+27641158519285,0,m2_discarded,stale timestamp
+27644578745614,0,m2_discarded,stale timestamp
+27648531500476,0,m2_discarded,stale timestamp
+27651852957867,0,hs_fail,deadline
+27657008495391,0,m2_discarded,stale timestamp
+27667115284408,0,hs_fail,deadline
+27669528551596,0,m2_discarded,key confirmation mismatch
+27678979569761,0,m2_discarded,stale timestamp
+27682378370077,0,hs_fail,deadline

@@ -1,0 +1,14 @@
+{
+ "captured": 16301,
+ "captured_down_data": 1290,
+ "captured_hs": 4,
+ "eavesdropped_mavlink_frames": 0,
+ "eavesdropped_by_type": {},
+ "replay_sent": 218,
+ "tamper_sent": 300,
+ "inject_cmd_sent": 50,
+ "inject_tlm_sent": 50,
+ "hsreplay_sent": 1,
+ "hsreplay_fast_sent": 4,
+ "uav_port": 37248
+}

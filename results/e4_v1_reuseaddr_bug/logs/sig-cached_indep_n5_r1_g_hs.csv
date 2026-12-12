@@ -1,0 +1,11 @@
+uav,kind,mode,suite,t_ns,stage,proc_ns,result,err
+2,full,sig-cached,K512-F512-ASCON,28164435384196,req,1760856,ok,0
+1,full,sig-cached,K512-F512-ASCON,28164437111784,req,1479791,ok,0
+3,full,sig-cached,K512-F512-ASCON,28164438788862,req,1466406,ok,0
+48,full,sig-cached,K512-F512-ASCON,28164449691442,req,1494448,ok,0
+0,full,sig-cached,K512-F512-ASCON,28164451501008,req,1578578,ok,0
+2,full,sig-cached,K512-F512-ASCON,28164489264222,m3,35001,ok,0
+1,full,sig-cached,K512-F512-ASCON,28164490917071,m3,18264,ok,0
+3,full,sig-cached,K512-F512-ASCON,28164492480240,m3,11995,ok,0
+48,full,sig-cached,K512-F512-ASCON,28164503439459,m3,12953,ok,0
+0,full,sig-cached,K512-F512-ASCON,28164505140248,m3,7530,ok,0

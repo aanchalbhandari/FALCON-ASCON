@@ -1,0 +1,131 @@
+t_ns,event,detail
+31724586297211,mode,AUTO.LOITER
+31724586417014,vehicle_seen,
+31724708483032,mission_uploaded,"6 items, attempt 0"
+31724729085887,cmd_ack,400:1:20.506201
+31725730644138,statustext,Preflight Fail: No connection to the ground contro
+31725730679764,statustext,l station	
+31725749603612,cmd_ack,400:0:20.329492
+31725769142419,cmd_ack,300:0:19.513983
+31725769158792,mission_started,
+31725777789223,statustext,Arming denied: Resolve system health failures firs
+31725779524314,statustext,t	
+31725825883993,statustext,Preflight Fail: No connection to the ground contro
+31725827775644,statustext,l station	
+31725877519852,statustext,Armed by external command	
+31725925394294,statustext,Executing Mission	
+31725978935068,statustext,Climb to 40.0 meters above home	
+31726586244702,armed,
+31726586319758,mode,AUTO.MISSION
+31727426494193,statustext,Takeoff detected	
+31750445081709,reached,0
+31779432337733,reached,1
+31793762637268,cmd_ack,400:0:None
+31793763825476,cmd_ack,400:0:None
+31793767092674,cmd_ack,300:0:None
+31818701137120,cmd_ack,21:0:None
+31818702885219,statustext,Landing at current position	
+31818902099001,statustext,Landing at current position	
+31818905104710,cmd_ack,21:0:None
+31819108397938,statustext,Landing at current position	
+31819110972858,cmd_ack,21:0:None
+31819309740234,statustext,Landing at current position	
+31819314352342,cmd_ack,21:0:None
+31819504224912,cmd_ack,21:0:None
+31819506074461,statustext,Landing at current position	
+31819597981642,mode,AUTO.LAND
+31819598051970,unexpected_mode,AUTO.LAND
+31819706873094,statustext,Landing at current position	
+31819708258838,cmd_ack,21:0:None
+31819914837871,cmd_ack,21:0:None
+31819916593965,statustext,Landing at current position	
+31820101937739,statustext,Landing at current position	
+31820106283436,cmd_ack,21:0:None
+31820307989308,statustext,Landing at current position	
+31820308983850,cmd_ack,21:0:None
+31820510844607,statustext,Landing at current position	
+31820512896353,cmd_ack,21:0:None
+31820716271019,statustext,Landing at current position	
+31820718980142,cmd_ack,21:0:None
+31820908497938,statustext,Landing at current position	
+31820909926858,cmd_ack,21:0:None
+31821113497739,cmd_ack,21:0:None
+31821115126989,statustext,Landing at current position	
+31821318064253,cmd_ack,21:0:None
+31821320142151,statustext,Landing at current position	
+31821508954911,cmd_ack,21:0:None
+31821511405227,statustext,Landing at current position	
+31821713058378,cmd_ack,21:0:None
+31821714691760,statustext,Landing at current position	
+31821913934467,cmd_ack,21:0:None
+31821915658812,statustext,Landing at current position	
+31822110271195,cmd_ack,21:0:None
+31822111940094,statustext,Landing at current position	
+31822311851921,cmd_ack,21:0:None
+31822313125369,statustext,Landing at current position	
+31822519487574,cmd_ack,21:0:None
+31822521175355,statustext,Landing at current position	
+31822709385305,cmd_ack,21:0:None
+31822710884708,statustext,Landing at current position	
+31822911246906,statustext,Landing at current position	
+31822912696873,cmd_ack,21:0:None
+31823116869625,cmd_ack,21:0:None
+31823118513573,statustext,Landing at current position	
+31823319022036,cmd_ack,21:0:None
+31823320668183,statustext,Landing at current position	
+31823513823865,cmd_ack,21:0:None
+31823515576591,statustext,Landing at current position	
+31823716328051,statustext,Landing at current position	
+31823717352597,cmd_ack,21:0:None
+31823918568166,cmd_ack,21:0:None
+31823920254678,statustext,Landing at current position	
+31824112296176,cmd_ack,21:0:None
+31824115774553,statustext,Landing at current position	
+31824317636832,cmd_ack,21:0:None
+31824319339357,statustext,Landing at current position	
+31824518854014,cmd_ack,21:0:None
+31824522772278,statustext,Landing at current position	
+31824712053615,cmd_ack,21:0:None
+31824716308079,statustext,Landing at current position	
+31824913509567,cmd_ack,21:0:None
+31824915743839,statustext,Landing at current position	
+31825121609149,cmd_ack,21:0:None
+31825124686373,statustext,Landing at current position	
+31825322431160,statustext,Landing at current position	
+31825325816067,cmd_ack,21:0:None
+31825517471892,cmd_ack,21:0:None
+31825519133222,statustext,Landing at current position	
+31825718755965,statustext,Landing at current position	
+31825722672834,cmd_ack,21:0:None
+31825925181667,cmd_ack,21:0:None
+31825928774711,statustext,Landing at current position	
+31826117881482,cmd_ack,21:0:None
+31826119603843,statustext,Landing at current position	
+31826320290576,statustext,Landing at current position	
+31826321302289,cmd_ack,21:0:None
+31826526037519,cmd_ack,21:0:None
+31826527671486,statustext,Landing at current position	
+31826714651548,cmd_ack,21:0:None
+31826716401323,statustext,Landing at current position	
+31826921584199,cmd_ack,21:0:None
+31826924308032,statustext,Landing at current position	
+31827122828506,statustext,Landing at current position	
+31827125471419,cmd_ack,21:0:None
+31827313833592,statustext,Landing at current position	
+31827317043478,cmd_ack,21:0:None
+31827521861132,cmd_ack,21:0:None
+31827524218136,statustext,Landing at current position	
+31827722560973,statustext,Landing at current position	
+31827725885396,cmd_ack,21:0:None
+31827932693282,cmd_ack,21:0:None
+31827934343745,statustext,Landing at current position	
+31828118166062,statustext,Landing at current position	
+31828122539987,cmd_ack,21:0:None
+31828326911725,cmd_ack,21:0:None
+31828328632456,statustext,Landing at current position	
+31828529103140,statustext,Landing at current position	
+31828530936416,cmd_ack,21:0:None
+31852803934017,statustext,Landing detected	
+31854805314802,statustext,Disarmed by landing	
+31855597947965,disarmed,
+31855598038185,mode,AUTO.MISSION

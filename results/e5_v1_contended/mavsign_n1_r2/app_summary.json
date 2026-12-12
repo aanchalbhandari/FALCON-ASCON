@@ -1,0 +1,134 @@
+{
+ "0": {
+  "rx_msgs": 34373,
+  "rx_by_type": {
+   "ATTITUDE": 9017,
+   "ATTITUDE_QUATERNION": 6013,
+   "GLOBAL_POSITION_INT": 3004,
+   "GPS_RAW_INT": 2997,
+   "VFR_HUD": 2404,
+   "ATTITUDE_TARGET": 1201,
+   "TIMESYNC": 1198,
+   "POSITION_TARGET_LOCAL_NED": 900,
+   "LOCAL_POSITION_NED": 602,
+   "ALTITUDE": 601,
+   "OPEN_DRONE_ID_LOCATION": 601,
+   "SCALED_PRESSURE": 601,
+   "SERVO_OUTPUT_RAW": 601,
+   "POSITION_TARGET_GLOBAL_INT": 600,
+   "HEARTBEAT": 599,
+   "EXTENDED_SYS_STATE": 599,
+   "OPEN_DRONE_ID_SYSTEM": 599,
+   "MISSION_CURRENT": 598,
+   "SYS_STATUS": 597,
+   "ESTIMATOR_STATUS": 301,
+   "BATTERY_STATUS": 300,
+   "HOME_POSITION": 299,
+   "PING": 60,
+   "VIBRATION": 60,
+   "STATUSTEXT": 10
+  },
+  "seq_gaps": 2791,
+  "seq_expected": 37164,
+  "hb_rx": 599,
+  "max_hb_gap_ms": 2000.976181,
+  "hb_gaps_over_1s": 5,
+  "hb_gaps_over_3s": 0,
+  "mode_changes": [
+   [
+    30599666504184,
+    "AUTO.LOITER"
+   ],
+   [
+    30601666273882,
+    "AUTO.MISSION"
+   ]
+  ],
+  "statustext": [
+   [
+    30599814925177,
+    4,
+    "Preflight Fail: No connection to the ground contro"
+   ],
+   [
+    30599816888767,
+    4,
+    "l station\t"
+   ],
+   [
+    30600818392677,
+    4,
+    "Preflight Fail: No connection to the ground contro"
+   ],
+   [
+    30600818450986,
+    4,
+    "l station\t"
+   ],
+   [
+    30600818553185,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30600818576480,
+    2,
+    "t\t"
+   ],
+   [
+    30600839399752,
+    6,
+    "Armed by external command\t"
+   ],
+   [
+    30600891134202,
+    6,
+    "Executing Mission\t"
+   ],
+   [
+    30600939166265,
+    6,
+    "Climb to 40.0 meters above home\t"
+   ],
+   [
+    30602516782116,
+    6,
+    "Takeoff detected\t"
+   ]
+  ],
+  "armed": true,
+  "ever_armed": true,
+  "mission_uploaded": true,
+  "mission_upload_s": 0.12360978126525879,
+  "arm_ack_ms": 19.253906,
+  "start_ack_ms": 25.277848,
+  "reached": [],
+  "landed_disarmed": false,
+  "t_takeoff": 30600862843345,
+  "t_end": null,
+  "timesync_sent": 1209,
+  "timesync_rx": 1198,
+  "unexpected_mode": 0,
+  "cmd_acks": [
+   [
+    400,
+    1,
+    27.917288
+   ],
+   [
+    400,
+    0,
+    19.203643
+   ],
+   [
+    300,
+    0,
+    25.225943
+   ]
+  ],
+  "first_hb_s": 0.8698599338531494,
+  "app_loss_rate": 0.07509955871273276,
+  "mission_complete": false,
+  "flight_s": null
+ }
+}

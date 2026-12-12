@@ -1,0 +1,38 @@
+== Ascon (NIST SP 800-232) known-answer tests ==
+  Ascon-AEAD128 KAT: 1089/1089 vectors match
+  Ascon-XOF128 KAT:  1025/1025 vectors match
+== Protocol tests ==
+[suite P-512     ] KEM=ML-KEM-512 SIG=Falcon-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 3832 |M2|= 3832 |M3|= 50 total= 7714 B
+  cached-cert    |M1|= 1481 |M2|= 1474 |M3|= 50 total= 3005 B
+  ephemeral(FS)  |M1|= 4637 |M2|= 3832 |M3|= 50 total= 8519 B
+[suite P-768     ] KEM=ML-KEM-768 SIG=Falcon-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 4539 |M2|= 4535 |M3|= 50 total= 9124 B
+  cached-cert    |M1|= 1801 |M2|= 1798 |M3|= 50 total= 3649 B
+  ephemeral(FS)  |M1|= 5725 |M2|= 4538 |M3|= 50 total=10313 B
+[suite P-1024    ] KEM=ML-KEM-1024 SIG=Falcon-1024 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 7534 |M2|= 7528 |M3|= 50 total=15112 B
+  cached-cert    |M1|= 2892 |M2|= 2883 |M3|= 50 total= 5825 B
+  ephemeral(FS)  |M1|= 9100 |M2|= 7533 |M3|= 50 total=16683 B
+[suite P-512-AES ] KEM=ML-KEM-512 SIG=Falcon-512 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 3832 |M2|= 3831 |M3|= 50 total= 7713 B
+  cached-cert    |M1|= 1476 |M2|= 1472 |M3|= 50 total= 2998 B
+  ephemeral(FS)  |M1|= 4635 |M2|= 3826 |M3|= 50 total= 8511 B
+[suite D-44      ] KEM=ML-KEM-512 SIG=ML-DSA-44 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 7780 |M2|= 7780 |M3|= 50 total=15610 B
+  cached-cert    |M1|= 3241 |M2|= 3241 |M3|= 50 total= 6532 B
+  ephemeral(FS)  |M1|= 8580 |M2|= 7780 |M3|= 50 total=16410 B
+[suite D-44-AES  ] KEM=ML-KEM-512 SIG=ML-DSA-44 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 7780 |M2|= 7780 |M3|= 50 total=15610 B
+  cached-cert    |M1|= 3241 |M2|= 3241 |M3|= 50 total= 6532 B
+  ephemeral(FS)  |M1|= 8580 |M2|= 7780 |M3|= 50 total=16410 B
+[suite C-X25519  ] KEM=X25519-DHKEM SIG=Ed25519 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=  284 |M2|=  284 |M3|= 50 total=  618 B
+  cached-cert    |M1|=  149 |M2|=  149 |M3|= 50 total=  348 B
+  ephemeral(FS)  |M1|=  316 |M2|=  284 |M3|= 50 total=  650 B
+[suite C-P256    ] KEM=P256-DHKEM SIG=ECDSA-P256 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=  397 |M2|=  396 |M3|= 50 total=  843 B
+  cached-cert    |M1|=  190 |M2|=  189 |M3|= 50 total=  429 B
+  ephemeral(FS)  |M1|=  461 |M2|=  395 |M3|= 50 total=  906 B
+
+220 checks passed, 0 failed

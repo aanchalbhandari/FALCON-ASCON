@@ -1,0 +1,13 @@
+uav,kind,mode,suite,t_ns,stage,proc_ns,result,err
+0,full,kem-eph-cached+tkeph,K512-F512-ASCON,32875206708965,req,403561,ok,0
+0,full,kem-eph-cached+tkeph,K512-F512-ASCON,32875246310365,m3,27956,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,32935223204755,req,33978,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,32935247857922,m3,4604,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,32975693262771,req,131264,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,32975717186034,m3,14374,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,32995234179650,req,185062,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,32995260431469,m3,9470,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,33055237693621,req,138224,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,33055263065963,m3,13351,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,33115237493938,req,176667,ok,0
+0,resume,kem-eph-cached+tkeph,K512-F512-ASCON,33115264923984,m3,13104,ok,0

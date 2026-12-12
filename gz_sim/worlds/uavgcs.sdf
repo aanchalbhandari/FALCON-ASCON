@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <world name="uavgcs">
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+    <scene>
+      <grid>false</grid>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <!-- Ground control station: shelter + 10 m antenna mast at the world origin (link-model reference point) -->
+    <model name="gcs_station">
+      <static>true</static>
+      <pose>-8 -8 0 0 0 0</pose>
+      <link name="shelter">
+        <pose>0 0 1.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>4 2.5 2.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4 2.5 2.5</size></box></geometry>
+          <material><ambient>0.8 0.8 0.75 1</ambient><diffuse>0.8 0.8 0.75 1</diffuse></material></visual>
+      </link>
+      <link name="mast">
+        <pose>3 0 5 0 0 0</pose>
+        <collision name="c"><geometry><cylinder><radius>0.08</radius><length>10</length></cylinder></geometry></collision>
+        <visual name="v"><geometry><cylinder><radius>0.08</radius><length>10</length></cylinder></geometry>
+          <material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material></visual>
+      </link>
+      <link name="antenna">
+        <pose>3 0 10.4 0 0 0</pose>
+        <visual name="v"><geometry><cylinder><radius>0.03</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="building_0">
+      <static>true</static>
+      <pose>150 -60 9.0 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>30 20 18</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>30 20 18</size></box></geometry>
+          <material><ambient>0.55 0.5 0.45 1</ambient><diffuse>0.55 0.5 0.45 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="building_1">
+      <static>true</static>
+      <pose>220 140 12.0 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>25 25 24</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>25 25 24</size></box></geometry>
+          <material><ambient>0.55 0.5 0.45 1</ambient><diffuse>0.55 0.5 0.45 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="building_2">
+      <static>true</static>
+      <pose>-120 200 7.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>40 20 15</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>40 20 15</size></box></geometry>
+          <material><ambient>0.55 0.5 0.45 1</ambient><diffuse>0.55 0.5 0.45 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="building_3">
+      <static>true</static>
+      <pose>380 320 11.0 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>20 30 22</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>20 30 22</size></box></geometry>
+          <material><ambient>0.55 0.5 0.45 1</ambient><diffuse>0.55 0.5 0.45 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="building_4">
+      <static>true</static>
+      <pose>-200 -150 6.0 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>30 30 12</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>30 30 12</size></box></geometry>
+          <material><ambient>0.55 0.5 0.45 1</ambient><diffuse>0.55 0.5 0.45 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="building_5">
+      <static>true</static>
+      <pose>450 -120 10.0 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>35 20 20</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>35 20 20</size></box></geometry>
+          <material><ambient>0.55 0.5 0.45 1</ambient><diffuse>0.55 0.5 0.45 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1 1</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>500 500</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+            <specular>0.8 0.8 0.8 1</specular>
+          </material>
+        </visual>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>0 0 0 0 -0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <light name="sunUTC" type="directional">
+      <pose>0 0 500 0 -0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1</intensity>
+      <direction>0.001 0.625 -0.78</direction>
+      <diffuse>0.904 0.904 0.904 1</diffuse>
+      <specular>0.271 0.271 0.271 1</specular>
+      <attenuation>
+        <range>2000</range>
+        <linear>0</linear>
+        <constant>1</constant>
+        <quadratic>0</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>47.397971057728974</latitude_deg>
+      <longitude_deg> 8.546163739800146</longitude_deg>
+      <elevation>0</elevation>
+    </spherical_coordinates>
+  </world>
+</sdf>

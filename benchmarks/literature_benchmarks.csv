@@ -1,0 +1,27 @@
+paper,venue,year,source_location,config,metric,value,unit,conditions,notes
+Sikeridis-Kampanakis-Devetsikiotis,NDSS,2020,Table II,Falcon-512 sign,primitive_time_mean,5.22,ms,"local VM, Intel i5-8350U, 4 cores @1.7 GHz, liboqs (Round-2 Falcon without FP optimisation)",sd 0.054
+Sikeridis-Kampanakis-Devetsikiotis,NDSS,2020,Table II,Falcon-512 verify,primitive_time_mean,0.05,ms,same as above,sd 0.004
+Sikeridis-Kampanakis-Devetsikiotis,NDSS,2020,Table II,Falcon-512 sign,primitive_time_mean,6.50,ms,"GCP n1-standard-2, Xeon 2 cores @2 GHz",sd 0.091
+Sikeridis-Kampanakis-Devetsikiotis,NDSS,2020,Table II,Falcon-1024 sign,primitive_time_mean,11.37,ms,local VM,sd 0.102
+Sikeridis-Kampanakis-Devetsikiotis,NDSS,2020,Table II,Falcon-1024 verify,primitive_time_mean,0.11,ms,local VM,sd 0.005
+Sikeridis-Kampanakis-Devetsikiotis,NDSS,2020,Table II,Dilithium-II sign,primitive_time_mean,0.82,ms,local VM,Round-2 Dilithium II (NIST L1)
+Sikeridis-Kampanakis-Devetsikiotis,NDSS,2020,Table II,Dilithium-II verify,primitive_time_mean,0.16,ms,local VM,
+Sikeridis-Kampanakis-Devetsikiotis,NDSS,2020,Table III,Falcon-512 cert chain (1 ICA),bytes,3540,B,"server-only auth, chain excl. root",3.54 KB as printed; CertificateVerify 0.69 KB
+Sikeridis-Kampanakis-Devetsikiotis,NDSS,2020,Table III,Dilithium-II cert chain (1 ICA),bytes,6900,B,same,6.90 KB; CertificateVerify 2.04 KB
+Sikeridis-Kampanakis-Devetsikiotis,NDSS,2020,Sec. V text,Falcon-512 / Dilithium-II TLS 1.3,handshake_increase_vs_RSA3072,<5,ms,"cloud, X25519 KEX, baseline RSA3072 handshake ~15 ms (N. Virginia)",read from text; exact per-config values only in figures
+Schwabe-Stebila-Wiggers (KEMTLS),ACM CCS,2020,Table 3 (Round-3 update),KDDD TLS1.3 Kyber512+Dilithium,handshake_tcp_payload_bytes,12639,B,"server-only auth; sum of TCP payloads incl. int. CA cert",pk-crypto objects excl. int. CA 7720
+Schwabe-Stebila-Wiggers (KEMTLS),ACM CCS,2020,Table 3,NFFF TLS1.3 NTRU+Falcon,handshake_tcp_payload_bytes,6524,B,same,pk-crypto objects excl. int. CA 3675
+Schwabe-Stebila-Wiggers (KEMTLS),ACM CCS,2020,Table 3,KKDD KEMTLS Kyber512 auth,handshake_tcp_payload_bytes,10471,B,same,pk-crypto objects excl. int. CA 5556
+Schwabe-Stebila-Wiggers (KEMTLS),ACM CCS,2020,Table 4,KDDD TLS1.3,server_hs_done,32.7,ms,"netem 30.9 ms RTT, 1000 Mbps, 0% loss; 2x Xeon Gold 6230; excl. int. CA",client recv resp 94.7 ms
+Schwabe-Stebila-Wiggers (KEMTLS),ACM CCS,2020,Table 4,NFFF TLS1.3,server_hs_done,33.7,ms,same,client recv resp 95.7 ms
+Schwabe-Stebila-Wiggers (KEMTLS),ACM CCS,2020,Table 4,KKDD KEMTLS,server_hs_done,32.4,ms,same,client recv resp 94.5 ms
+Schwabe-Stebila-Wiggers (KEMTLS),ACM CCS,2020,Table 4,KDDD TLS1.3,server_hs_done,210.2,ms,"195.5 ms RTT, 10 Mbps, excl. int. CA",
+Schwabe-Stebila-Wiggers (KEMTLS),ACM CCS,2020,Table 4,KDDD TLS1.3,client_crypto,0.059,ms,"asymmetric crypto only, client, excl. int CA",server 0.072 ms
+Schwabe-Stebila-Wiggers (KEMTLS),ACM CCS,2020,Table 4,NFFF TLS1.3,client_crypto,0.138,ms,same,server 0.241 ms
+Schwabe-Stebila-Wiggers (KEMTLS-PDK),ESORICS,2021,Table 1,MLWE/MSIS mutual auth TLS (cached certs),pk_bytes,10140,B,mutually authenticated,KEMTLS 9554; KEMTLS-PDK 6324
+Schwabe-Stebila-Wiggers (KEMTLS-PDK),ESORICS,2021,Table 1,NTRU/Falcon mutual auth TLS (cached certs),pk_bytes,4365,B,mutually authenticated,KEMTLS 5574; KEMTLS-PDK 4185
+Hulsing-Ning-Schwabe-Weber-Zimmermann (PQ-WireGuard),IEEE S&P,2021,Table III,PQ-WireGuard (McEliece+Dagger),traffic,2594,B,"IPv4, incl. 14-B Ethernet headers, 3 packets; Xeon Gold 6130 @2.1 GHz; 1000 runs",WireGuard 398 B
+Hulsing-Ning-Schwabe-Weber-Zimmermann (PQ-WireGuard),IEEE S&P,2021,Table III,PQ-WireGuard,client_time,0.975,ms,same,sd 0.442; server 0.745 ms (sd 0.245)
+Hulsing-Ning-Schwabe-Weber-Zimmermann (PQ-WireGuard),IEEE S&P,2021,Table III,WireGuard (classical),client_time,0.584,ms,same,server 0.494 ms
+Hulsing-Ning-Schwabe-Weber-Zimmermann (PQ-WireGuard),IEEE S&P,2021,Table III,IPsec Curve25519,client_time,5.127,ms,same,2145 B
+Allouch et al. (MAVSec),IWCMC,2019,Sec. VI,AES-CTR/CBC/RC4/ChaCha20 on MAVLink payload,numeric_results,not reported,,"ArduPilot v3 SITL, UDP 14550, VM i7 2.9 GHz",no MAC; results only in figures; no attacks tested

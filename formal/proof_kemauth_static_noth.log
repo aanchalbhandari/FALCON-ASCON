@@ -1,0 +1,777 @@
+maude tool: '/home/yatin/tools/maude/maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory PQAKE_KEMAUTH_STATIC_NOTH] Theory loaded
+[Theory PQAKE_KEMAUTH_STATIC_NOTH] Theory translated
+[Theory PQAKE_KEMAUTH_STATIC_NOTH] Derivation checks started
+[Theory PQAKE_KEMAUTH_STATIC_NOTH] Derivation checks ended
+[Theory PQAKE_KEMAUTH_STATIC_NOTH] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory PQAKE_KEMAUTH_STATIC_NOTH
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: adec/2, aenc/2, fst/1, h/1, pair/2, pk/1, sdec/2, senc/2,
+           snd/1
+equations:
+    adec(aenc(x.1, pk(x.2)), x.2) = x.1,
+    fst(<x.1, x.2>) = x.1,
+    sdec(senc(x.1, x.2), x.2) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+restriction Equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction OnlyOnce:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  */
+
+restriction Inequality:
+  "∀ x #i. (Neq( x, x ) @ #i) ⇒ (⊥)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i. (Neq( x, x ) @ #i) ⇒ (⊥)"
+  */
+
+rule (modulo E) Register:
+   [ Fr( ~dk ) ]
+  --[ OnlyOnce( <'reg', $A> ) ]->
+   [ !Ltk( $A, ~dk ), !Pk( $A, pk(~dk) ), Out( pk(~dk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Ltk:
+   [ !Ltk( $A, dk ) ] --[ LtkReveal( $A ) ]-> [ Out( dk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) UAV_1:
+   [ !Ltk( $U, dkU ), !Pk( $G, ekG ), Fr( ~ss1 ), Fr( ~nU ) ]
+  --[ StartU( $U, $G ), Neq( $U, $G ) ]->
+   [
+   Out( <'M1', $U, $G, aenc(~ss1, ekG), ~nU> ),
+   UAV_1( $U, $G, ~ss1, <'M1', $U, $G, aenc(~ss1, ekG), ~nU>, dkU, 'none' )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) GCS_1:
+   [
+   In( <'M1', U, $G, ct1, nU> ), !Ltk( $G, dkG ), !Pk( U, ekU ), Fr( ~ss2 ),
+   Fr( ~nG )
+   ]
+  --[
+  Running_G( $G, U,
+             h(<'sk', h(<'KA', adec(ct1, dkG), ~ss2, 'zero', U, $G>)>), $p
+  )
+  ]->
+   [
+   Out( <<'M2', $G, aenc(~ss2, ekU), ~nG, $p>, 
+         senc(<'gtag', 'zero'>,
+              h(<'gc', h(<'KA', adec(ct1, dkG), ~ss2, 'zero', U, $G>)>))
+        >
+   ),
+   GCS_1( $G, U, h(<'KA', adec(ct1, dkG), ~ss2, 'zero', U, $G>), 'zero' )
+   ]
+
+  /*
+  rule (modulo AC) GCS_1:
+     [
+     In( <'M1', U, $G, ct1, nU> ), !Ltk( $G, dkG ), !Pk( U, ekU ), Fr( ~ss2 ),
+     Fr( ~nG )
+     ]
+    --[ Running_G( $G, U, h(<'sk', h(<'KA', z, ~ss2, 'zero', U, $G>)>), $p )
+    ]->
+     [
+     Out( <<'M2', $G, aenc(~ss2, ekU), ~nG, $p>, 
+           senc(<'gtag', 'zero'>, h(<'gc', h(<'KA', z, ~ss2, 'zero', U, $G>)>))>
+     ),
+     GCS_1( $G, U, h(<'KA', z, ~ss2, 'zero', U, $G>), 'zero' )
+     ]
+    variants (modulo AC)
+    1. ct1   = ct1.19
+       dkG   = dkG.20
+       z     = adec(ct1.19, dkG.20)
+    
+    2. ct1   = aenc(z.36, pk(dkG.27))
+       dkG   = dkG.27
+       z     = z.36
+  */
+
+rule (modulo E) UAV_2:
+   [
+   In( <<'M2', $G, ct2, nG, p>, tag> ), UAV_1( $U, $G, ~ss1, m1, dkU, edk )
+   ]
+  --[
+  Eq( sdec(tag,
+           h(<'gc', h(<'KA', ~ss1, adec(ct2, dkU), 'zero', $U, $G>)>)),
+      <'gtag', 'zero'>
+  ),
+  Commit_U( $U, $G,
+            h(<'sk', h(<'KA', ~ss1, adec(ct2, dkU), 'zero', $U, $G>)>), p
+  ),
+  Running_U( $U, $G,
+             h(<'sk', h(<'KA', ~ss1, adec(ct2, dkU), 'zero', $U, $G>)>)
+  ),
+  SecretU( $U, $G,
+           h(<'sk', h(<'KA', ~ss1, adec(ct2, dkU), 'zero', $U, $G>)>)
+  )
+  ]->
+   [
+   Out( <'M3', $U, 
+         senc(<'M3', 'zero'>,
+              h(<'kc', h(<'KA', ~ss1, adec(ct2, dkU), 'zero', $U, $G>)>))
+        >
+   )
+   ]
+
+  /*
+  rule (modulo AC) UAV_2:
+     [
+     In( <<'M2', $G, ct2, nG, p>, tag> ), UAV_1( $U, $G, ~ss1, m1, dkU, edk )
+     ]
+    --[
+    Eq( z.1, <'gtag', 'zero'> ),
+    Commit_U( $U, $G, h(<'sk', h(<'KA', ~ss1, z, 'zero', $U, $G>)>), p ),
+    Running_U( $U, $G, h(<'sk', h(<'KA', ~ss1, z, 'zero', $U, $G>)>) ),
+    SecretU( $U, $G, h(<'sk', h(<'KA', ~ss1, z, 'zero', $U, $G>)>) )
+    ]->
+     [
+     Out( <'M3', $U, 
+           senc(<'M3', 'zero'>, h(<'kc', h(<'KA', ~ss1, z, 'zero', $U, $G>)>))>
+     )
+     ]
+    variants (modulo AC)
+    1. $G    = $G.28
+       $U    = $U.29
+       ~ss1  = ~ss1.30
+       ct2   = ct2.31
+       dkU   = dkU.32
+       tag   = tag.37
+       z     = adec(ct2.31, dkU.32)
+       z.1   = sdec(tag.37,
+                    h(<'gc', h(<'KA', ~ss1.30, adec(ct2.31, dkU.32), 'zero', $U.29, $G.28>)
+                      >))
+    
+    2. $G    = $G.34
+       $U    = $U.35
+       ~ss1  = ~ss1.36
+       ct2   = aenc(z.49, pk(dkU.38))
+       dkU   = dkU.38
+       tag   = tag.43
+       z     = z.49
+       z.1   = sdec(tag.43,
+                    h(<'gc', h(<'KA', ~ss1.36, z.49, 'zero', $U.35, $G.34>)>))
+    
+    3. $G    = $G.35
+       $U    = $U.36
+       ~ss1  = ~ss1.37
+       ct2   = ct2.38
+       dkU   = dkU.39
+       tag   = senc(z.51,
+                    h(<'gc', h(<'KA', ~ss1.37, adec(ct2.38, dkU.39), 'zero', $U.36, $G.35>)
+                      >))
+       z     = adec(ct2.38, dkU.39)
+       z.1   = z.51
+    
+    4. $G    = $G.35
+       $U    = $U.36
+       ~ss1  = ~ss1.37
+       ct2   = aenc(z.50, pk(dkU.39))
+       dkU   = dkU.39
+       tag   = senc(z.51,
+                    h(<'gc', h(<'KA', ~ss1.37, z.50, 'zero', $U.36, $G.35>)>))
+       z     = z.50
+       z.1   = z.51
+  */
+
+rule (modulo E) GCS_2:
+   [ In( <'M3', U, c3> ), GCS_1( $G, U, K, th ) ]
+  --[
+  Eq( sdec(c3, h(<'kc', K>)), <'M3', th> ),
+  Commit_G( $G, U, h(<'sk', K>) ), SecretG( $G, U, h(<'sk', K>) )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) GCS_2:
+     [ In( <'M3', U, c3> ), GCS_1( $G, U, K, th ) ]
+    --[
+    Eq( z, <'M3', th> ), Commit_G( $G, U, h(<'sk', K>) ),
+    SecretG( $G, U, h(<'sk', K>) )
+    ]->
+     [ ]
+    variants (modulo AC)
+    1. K     = K.11
+       c3    = c3.13
+       z     = sdec(c3.13, h(<'kc', K.11>))
+    
+    2. K     = K.14
+       c3    = senc(z.19, h(<'kc', K.14>))
+       z     = z.19
+  */
+
+lemma executable:
+  exists-trace
+  "∃ G U k p #i #j.
+    ((Commit_G( G, U, k ) @ #i) ∧ (Commit_U( U, G, k, p ) @ #j)) ∧
+    (¬(∃ A #r. LtkReveal( A ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ G U k p #i #j.
+  (Commit_G( G, U, k ) @ #i) ∧ (Commit_U( U, G, k, p ) @ #j)
+ ∧
+  ∀ A #r. (LtkReveal( A ) @ #r) ⇒ ⊥"
+*/
+simplify
+solve( GCS_1( $G, $U, h(<'KA', ~ss1, z, 'zero', $U, $G>), th ) ▶₁ #i )
+  case GCS_1
+  solve( UAV_1( $U, $G, ~ss1, m1, dkU, edk ) ▶₁ #j )
+    case UAV_1
+    solve( !KU( senc(<'M3', 'zero'>,
+                     h(<'kc', h(<'KA', ~ss1, ~ss2, 'zero', $U, $G>)>))
+           ) @ #vk.6 )
+      case UAV_2
+      solve( !KU( senc(<'gtag', 'zero'>,
+                       h(<'gc', h(<'KA', ~ss1, ~ss2, 'zero', $U, $G>)>))
+             ) @ #vk.18 )
+        case GCS_1
+        solve( !KU( aenc(~ss1, pk(~dk.1)) ) @ #vk.21 )
+          case UAV_1
+          solve( !KU( aenc(~ss2, pk(~dk)) ) @ #vk.16 )
+            case GCS_1
+            SOLVED // trace found
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma secrecy_UAV:
+  all-traces
+  "∀ U G k #i.
+    (SecretU( U, G, k ) @ #i) ⇒
+    (((¬(∃ #j. K( k ) @ #j)) ∨ (∃ #r. LtkReveal( U ) @ #r)) ∨
+     (∃ #r. LtkReveal( G ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k #i.
+  (SecretU( U, G, k ) @ #i)
+ ∧
+  (∃ #j. (K( k ) @ #j)) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( UAV_1( $U, $G, ~ss1, m1, dkU, edk ) ▶₁ #i )
+  case UAV_1
+  solve( splitEqs(0) )
+    case split_case_1
+    solve( !KU( h(<'sk', h(<'KA', ~ss1, adec(ct2, ~dk), 'zero', $U, $G>)>)
+           ) @ #vk.11 )
+      case c_h
+      solve( !KU( h(<'KA', ~ss1, adec(ct2, ~dk), 'zero', $U, $G>) ) @ #vk.14 )
+        case c_h
+        solve( !KU( ~ss1 ) @ #vk.19 )
+          case UAV_1
+          solve( !KU( ~dk.1 ) @ #vk.25 )
+            case Reveal_Ltk
+            by contradiction /* from formulas */
+          qed
+        qed
+      qed
+    qed
+  next
+    case split_case_2
+    solve( !KU( h(<'sk', h(<'KA', ~ss1, z, 'zero', $U, $G>)>) ) @ #vk.11 )
+      case c_h
+      solve( !KU( h(<'KA', ~ss1, z, 'zero', $U, $G>) ) @ #vk.14 )
+        case c_h
+        solve( !KU( ~ss1 ) @ #vk.19 )
+          case UAV_1
+          solve( !KU( ~dk.1 ) @ #vk.25 )
+            case Reveal_Ltk
+            by contradiction /* from formulas */
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma secrecy_GCS:
+  all-traces
+  "∀ G U k #i.
+    (SecretG( G, U, k ) @ #i) ⇒
+    (((¬(∃ #j. K( k ) @ #j)) ∨ (∃ #r. LtkReveal( U ) @ #r)) ∨
+     (∃ #r. LtkReveal( G ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ G U k #i.
+  (SecretG( G, U, k ) @ #i)
+ ∧
+  (∃ #j. (K( k ) @ #j)) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( GCS_1( $G, U, K, th ) ▶₁ #i )
+  case GCS_1
+  solve( splitEqs(1) )
+    case split_case_1
+    solve( !KU( h(<'sk', h(<'KA', adec(ct1, ~dk), ~ss2, 'zero', $A, $G>)>)
+           ) @ #vk.7 )
+      case c_h
+      solve( !KU( h(<'KA', adec(ct1, ~dk), ~ss2, 'zero', $A, $G>) ) @ #vk.16 )
+        case c_h
+        solve( !KU( ~ss2 ) @ #vk.23 )
+          case GCS_1
+          solve( !KU( ~dk.1 ) @ #vk.26 )
+            case Reveal_Ltk
+            by contradiction /* from formulas */
+          qed
+        qed
+      qed
+    qed
+  next
+    case split_case_2
+    solve( !KU( h(<'sk', h(<'KA', z, ~ss2, 'zero', $A, $G>)>) ) @ #vk.7 )
+      case c_h
+      solve( !KU( h(<'KA', z, ~ss2, 'zero', $A, $G>) ) @ #vk.16 )
+        case c_h
+        solve( !KU( ~ss2 ) @ #vk.23 )
+          case GCS_1
+          solve( !KU( ~dk.1 ) @ #vk.26 )
+            case Reveal_Ltk
+            by contradiction /* from formulas */
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma injective_agreement_GCS_on_UAV:
+  all-traces
+  "∀ G U k #i.
+    (Commit_G( G, U, k ) @ #i) ⇒
+    ((((∃ #j. (Running_U( U, G, k ) @ #j) ∧ (#j < #i)) ∧
+       (¬(∃ G2 U2 #i2. (Commit_G( G2, U2, k ) @ #i2) ∧ (¬(#i2 = #i))))) ∨
+      (∃ #r. LtkReveal( U ) @ #r)) ∨
+     (∃ #r. LtkReveal( G ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ G U k #i.
+  (Commit_G( G, U, k ) @ #i)
+ ∧
+  (((∀ #j. (Running_U( U, G, k ) @ #j) ⇒ ¬(#j < #i)) ∨
+    (∃ G2 U2 #i2. (Commit_G( G2, U2, k ) @ #i2) ∧ ¬(#i2 = #i)))) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( (∀ #j. (Running_U( U, $G, h(<'sk', K>) ) @ #j) ⇒ ¬(#j < #i))  ∥
+       (∃ G2 U2 #i2. (Commit_G( G2, U2, h(<'sk', K>) ) @ #i2) ∧ ¬(#i2 = #i)) )
+  case case_1
+  solve( GCS_1( $G, U, K, th ) ▶₁ #i )
+    case GCS_1
+    solve( splitEqs(1) )
+      case split_case_1
+      solve( !KU( senc(<'M3', 'zero'>,
+                       h(<'kc', h(<'KA', adec(ct1, ~dk), ~ss2, 'zero', $A, $G>)>))
+             ) @ #vk.6 )
+        case c_senc
+        solve( !KU( h(<'kc', h(<'KA', adec(ct1, ~dk), ~ss2, 'zero', $A, $G>)>)
+               ) @ #vk.14 )
+          case c_h
+          solve( !KU( h(<'KA', adec(ct1, ~dk), ~ss2, 'zero', $A, $G>) ) @ #vk.18 )
+            case c_h
+            solve( !KU( ~ss2 ) @ #vk.26 )
+              case GCS_1
+              solve( !KU( ~dk.1 ) @ #vk.27 )
+                case Reveal_Ltk
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    next
+      case split_case_2
+      solve( !KU( senc(<'M3', 'zero'>,
+                       h(<'kc', h(<'KA', z, ~ss2, 'zero', $A, $G>)>))
+             ) @ #vk.6 )
+        case UAV_2
+        by contradiction /* from formulas */
+      next
+        case c_senc
+        solve( !KU( h(<'kc', h(<'KA', z, ~ss2, 'zero', $A, $G>)>) ) @ #vk.14 )
+          case c_h
+          solve( !KU( h(<'KA', z, ~ss2, 'zero', $A, $G>) ) @ #vk.18 )
+            case c_h
+            solve( !KU( ~ss2 ) @ #vk.26 )
+              case GCS_1
+              solve( !KU( ~dk.1 ) @ #vk.27 )
+                case Reveal_Ltk
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+next
+  case case_2
+  solve( (#i2 < #i)  ∥ (#i < #i2) )
+    case case_1
+    solve( GCS_1( $G, U, K, th ) ▶₁ #i )
+      case GCS_1
+      solve( GCS_1( $G.1, U2, h(<'KA', z, ~ss2, 'zero', $A, $G>), th ) ▶₁ #i2 )
+        case GCS_1
+        by contradiction /* cyclic */
+      qed
+    qed
+  next
+    case case_2
+    solve( GCS_1( $G, U, K, th ) ▶₁ #i )
+      case GCS_1
+      solve( GCS_1( $G.1, U2, h(<'KA', z, ~ss2, 'zero', $A, $G>), th ) ▶₁ #i2 )
+        case GCS_1
+        by contradiction /* cyclic */
+      qed
+    qed
+  qed
+qed
+
+lemma agreement_UAV_on_GCS_key:
+  all-traces
+  "∀ U G k p #i.
+    (Commit_U( U, G, k, p ) @ #i) ⇒
+    (((∃ p2 #j. (Running_G( G, U, k, p2 ) @ #j) ∧ (#j < #i)) ∨
+      (∃ #r. LtkReveal( G ) @ #r)) ∨
+     (∃ #r. LtkReveal( U ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k p #i.
+  (Commit_U( U, G, k, p ) @ #i)
+ ∧
+  (∀ p2 #j. (Running_G( G, U, k, p2 ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( UAV_1( $U, $G, ~ss1, m1, dkU, edk ) ▶₁ #i )
+  case UAV_1
+  solve( splitEqs(0) )
+    case split_case_1
+    solve( !KU( senc(<'gtag', 'zero'>,
+                     h(<'gc', h(<'KA', ~ss1, adec(ct2, ~dk), 'zero', $U, $G>)>))
+           ) @ #vk.10 )
+      case c_senc
+      solve( !KU( h(<'gc', h(<'KA', ~ss1, adec(ct2, ~dk), 'zero', $U, $G>)>)
+             ) @ #vk.12 )
+        case c_h
+        solve( !KU( h(<'KA', ~ss1, adec(ct2, ~dk), 'zero', $U, $G>) ) @ #vk.17 )
+          case c_h
+          solve( !KU( ~ss1 ) @ #vk.23 )
+            case UAV_1
+            solve( !KU( ~dk.1 ) @ #vk.27 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case split_case_2
+    solve( !KU( senc(<'gtag', 'zero'>,
+                     h(<'gc', h(<'KA', ~ss1, z, 'zero', $U, $G>)>))
+           ) @ #vk.10 )
+      case GCS_1
+      by contradiction /* from formulas */
+    next
+      case c_senc
+      solve( !KU( h(<'gc', h(<'KA', ~ss1, z, 'zero', $U, $G>)>) ) @ #vk.12 )
+        case c_h
+        solve( !KU( h(<'KA', ~ss1, z, 'zero', $U, $G>) ) @ #vk.17 )
+          case c_h
+          solve( !KU( ~ss1 ) @ #vk.23 )
+            case UAV_1
+            solve( !KU( ~dk.1 ) @ #vk.27 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma agreement_UAV_on_GCS_key_and_params:
+  all-traces
+  "∀ U G k p #i.
+    (Commit_U( U, G, k, p ) @ #i) ⇒
+    (((∃ #j. (Running_G( G, U, k, p ) @ #j) ∧ (#j < #i)) ∨
+      (∃ #r. LtkReveal( G ) @ #r)) ∨
+     (∃ #r. LtkReveal( U ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k p #i.
+  (Commit_U( U, G, k, p ) @ #i)
+ ∧
+  (∀ #j. (Running_G( G, U, k, p ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( UAV_1( $U, $G, ~ss1, m1, dkU, edk ) ▶₁ #i )
+  case UAV_1
+  solve( splitEqs(0) )
+    case split_case_2
+    solve( !KU( senc(<'gtag', 'zero'>,
+                     h(<'gc', h(<'KA', ~ss1, z, 'zero', $U, $G>)>))
+           ) @ #vk.10 )
+      case GCS_1
+      solve( !KU( aenc(~ss2, pk(~dk)) ) @ #vk.8 )
+        case GCS_1
+        solve( !KU( aenc(~ss1, pk(~dk.1)) ) @ #vk.17 )
+          case UAV_1
+          SOLVED // trace found
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma kci_UAV:
+  all-traces
+  "∀ U G k p #i.
+    (Commit_U( U, G, k, p ) @ #i) ⇒
+    ((∃ p2 #j. (Running_G( G, U, k, p2 ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #r. LtkReveal( G ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k p #i.
+  (Commit_U( U, G, k, p ) @ #i)
+ ∧
+  (∀ p2 #j. (Running_G( G, U, k, p2 ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( UAV_1( $U, $G, ~ss1, m1, dkU, edk ) ▶₁ #i )
+  case UAV_1
+  solve( splitEqs(0) )
+    case split_case_1
+    solve( !KU( senc(<'gtag', 'zero'>,
+                     h(<'gc', h(<'KA', ~ss1, adec(ct2, ~dk), 'zero', $U, $G>)>))
+           ) @ #vk.10 )
+      case c_senc
+      solve( !KU( h(<'gc', h(<'KA', ~ss1, adec(ct2, ~dk), 'zero', $U, $G>)>)
+             ) @ #vk.12 )
+        case c_h
+        solve( !KU( h(<'KA', ~ss1, adec(ct2, ~dk), 'zero', $U, $G>) ) @ #vk.17 )
+          case c_h
+          solve( !KU( ~ss1 ) @ #vk.23 )
+            case UAV_1
+            solve( !KU( ~dk.1 ) @ #vk.27 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case split_case_2
+    solve( !KU( senc(<'gtag', 'zero'>,
+                     h(<'gc', h(<'KA', ~ss1, z, 'zero', $U, $G>)>))
+           ) @ #vk.10 )
+      case GCS_1
+      by contradiction /* from formulas */
+    next
+      case c_senc
+      solve( !KU( h(<'gc', h(<'KA', ~ss1, z, 'zero', $U, $G>)>) ) @ #vk.12 )
+        case c_h
+        solve( !KU( h(<'KA', ~ss1, z, 'zero', $U, $G>) ) @ #vk.17 )
+          case c_h
+          solve( !KU( ~ss1 ) @ #vk.23 )
+            case UAV_1
+            solve( !KU( ~dk.1 ) @ #vk.27 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma kci_GCS:
+  all-traces
+  "∀ G U k #i.
+    (Commit_G( G, U, k ) @ #i) ⇒
+    ((∃ #j. (Running_U( U, G, k ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #r. LtkReveal( U ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ G U k #i.
+  (Commit_G( G, U, k ) @ #i)
+ ∧
+  (∀ #j. (Running_U( U, G, k ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( GCS_1( $G, U, K, th ) ▶₁ #i )
+  case GCS_1
+  solve( splitEqs(1) )
+    case split_case_1
+    solve( !KU( senc(<'M3', 'zero'>,
+                     h(<'kc', h(<'KA', adec(ct1, ~dk), ~ss2, 'zero', $A, $G>)>))
+           ) @ #vk.6 )
+      case c_senc
+      solve( !KU( h(<'kc', h(<'KA', adec(ct1, ~dk), ~ss2, 'zero', $A, $G>)>)
+             ) @ #vk.14 )
+        case c_h
+        solve( !KU( h(<'KA', adec(ct1, ~dk), ~ss2, 'zero', $A, $G>) ) @ #vk.18 )
+          case c_h
+          solve( !KU( ~ss2 ) @ #vk.26 )
+            case GCS_1
+            solve( !KU( ~dk.1 ) @ #vk.27 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case split_case_2
+    solve( !KU( senc(<'M3', 'zero'>,
+                     h(<'kc', h(<'KA', z, ~ss2, 'zero', $A, $G>)>))
+           ) @ #vk.6 )
+      case UAV_2
+      by contradiction /* from formulas */
+    next
+      case c_senc
+      solve( !KU( h(<'kc', h(<'KA', z, ~ss2, 'zero', $A, $G>)>) ) @ #vk.14 )
+        case c_h
+        solve( !KU( h(<'KA', z, ~ss2, 'zero', $A, $G>) ) @ #vk.18 )
+          case c_h
+          solve( !KU( ~ss2 ) @ #vk.26 )
+            case GCS_1
+            solve( !KU( ~dk.1 ) @ #vk.27 )
+              case Reveal_Ltk
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma perfect_forward_secrecy:
+  all-traces
+  "∀ U G k #i.
+    (SecretU( U, G, k ) @ #i) ⇒
+    (((¬(∃ #j. K( k ) @ #j)) ∨ (∃ #r. (LtkReveal( U ) @ #r) ∧ (#r < #i))) ∨
+     (∃ #r. (LtkReveal( G ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k #i.
+  (SecretU( U, G, k ) @ #i)
+ ∧
+  (∃ #j. (K( k ) @ #j)) ∧
+  (∀ #r. (LtkReveal( U ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ¬(#r < #i))"
+*/
+simplify
+solve( UAV_1( $U, $G, ~ss1, m1, dkU, edk ) ▶₁ #i )
+  case UAV_1
+  solve( splitEqs(0) )
+    case split_case_2
+    solve( !KU( h(<'sk', h(<'KA', ~ss1, z, 'zero', $U, $G>)>) ) @ #vk.11 )
+      case c_h
+      solve( !KU( h(<'KA', ~ss1, z, 'zero', $U, $G>) ) @ #vk.14 )
+        case c_h
+        solve( !KU( ~ss1 ) @ #vk.19 )
+          case UAV_1
+          solve( !KU( ~dk.1 ) @ #vk.25 )
+            case Reveal_Ltk
+            solve( !KU( senc(<'gtag', 'zero'>,
+                             h(<'gc', h(<'KA', ~ss1, z, 'zero', $U, $G>)>))
+                   ) @ #vk.19 )
+              case GCS_1
+              solve( !KU( ~ss2 ) @ #vk.25 )
+                case GCS_1
+                solve( !KU( ~dk ) @ #vk.33 )
+                  case Reveal_Ltk
+                  solve( !KU( aenc(~ss2, pk(~dk)) ) @ #vk.18 )
+                    case GCS_1
+                    solve( !KU( aenc(~ss1, pk(~dk.1)) ) @ #vk.12 )
+                      case UAV_1
+                      SOLVED // trace found
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: kemauth_static_noth.spthy
+
+  processing time: 4.16s
+  
+  executable (exists-trace): verified (8 steps)
+  secrecy_UAV (all-traces): verified (13 steps)
+  secrecy_GCS (all-traces): verified (13 steps)
+  injective_agreement_GCS_on_UAV (all-traces): verified (24 steps)
+  agreement_UAV_on_GCS_key (all-traces): verified (16 steps)
+  agreement_UAV_on_GCS_key_and_params (all-traces): falsified - found trace (7 steps)
+  kci_UAV (all-traces): verified (16 steps)
+  kci_GCS (all-traces): verified (16 steps)
+  perfect_forward_secrecy (all-traces): falsified - found trace (13 steps)
+
+==============================================================================
+exit 0

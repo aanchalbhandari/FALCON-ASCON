@@ -1,0 +1,11 @@
+cfg,flight,atk_eavesdropped_mavlink_frames,atk_eavesdropped_types,atk_replay_sent,atk_tamper_sent,atk_inject_cmd_sent,atk_inject_tlm_sent,atk_hsreplay_sent,atk_hsreplay_fast_sent,uav_auth_fail,uav_replay_rejected,gcs_auth_fail,app_unexpected_mode,app_foreign_cmd_acks,app_mission_complete,app_modes
+kem-cached+tk,kem-cached+tk_n1_r0_atk_rk60,0.0,0.0,219.0,300.0,50.0,50.0,1.0,4.0,523,30,50,0,,True,AUTO.LOITER|AUTO.MISSION|AUTO.RTL|AUTO.MISSION
+kem-cached+tk,kem-cached+tk_n1_r1_atk_rk60,0.0,0.0,218.0,300.0,50.0,50.0,1.0,4.0,530,28,50,0,,True,AUTO.LOITER|AUTO.MISSION|AUTO.RTL|AUTO.MISSION
+kem-eph-cached+tkeph,kem-eph-cached+tkeph_n1_r0_atk_rk60,0.0,0.0,215.0,300.0,50.0,50.0,1.0,4.0,522,29,50,0,,True,AUTO.LOITER|AUTO.MISSION|AUTO.RTL|AUTO.MISSION
+kem-eph-cached+tkeph,kem-eph-cached+tkeph_n1_r1_atk_rk60,0.0,0.0,217.0,300.0,50.0,50.0,1.0,4.0,529,29,50,0,,True,AUTO.LOITER|AUTO.MISSION|AUTO.RTL|AUTO.MISSION
+mavsign,mavsign_n1_r0_atk,16052.0,53.0,220.0,300.0,50.0,50.0,0.0,,558,0,50,0,,True,AUTO.LOITER|AUTO.MISSION|AUTO.RTL|AUTO.MISSION
+mavsign,mavsign_n1_r1_atk,16087.0,54.0,217.0,300.0,50.0,50.0,0.0,,555,0,50,0,,True,AUTO.LOITER|AUTO.MISSION|AUTO.RTL|AUTO.MISSION
+plain,plain_n1_r0_atk,9254.0,61.0,218.0,300.0,50.0,50.0,0.0,,0,0,0,1,53.0,False,AUTO.LOITER|AUTO.MISSION|AUTO.LAND|AUTO.MISSION
+plain,plain_n1_r1_atk,9257.0,63.0,217.0,300.0,50.0,50.0,0.0,,0,0,0,1,53.0,False,AUTO.LOITER|AUTO.MISSION|AUTO.LAND|AUTO.MISSION
+sig-full,sig-full_n1_r0_atk_rk60,0.0,0.0,220.0,300.0,50.0,50.0,0.0,,534,29,50,0,,True,AUTO.LOITER|AUTO.MISSION|AUTO.RTL|AUTO.MISSION
+sig-full,sig-full_n1_r1_atk_rk60,0.0,0.0,215.0,300.0,50.0,50.0,0.0,,528,27,50,0,,True,AUTO.LOITER|AUTO.MISSION|AUTO.RTL|AUTO.MISSION

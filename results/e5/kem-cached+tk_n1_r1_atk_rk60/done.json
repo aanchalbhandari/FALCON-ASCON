@@ -1,0 +1,14 @@
+{
+ "cfg": "kem-cached+tk",
+ "n": 1,
+ "rep": 1,
+ "attack": 1,
+ "rekey_s": 60,
+ "suite": "K512-F512-ASCON",
+ "slot": 2,
+ "keymismatch_s": 0,
+ "t_start": 1796827907.9945393,
+ "t_fleet_ready": 1796827916.1601653,
+ "app_rc": 0,
+ "t_end": 1796828161.4587705
+}

@@ -1,0 +1,62 @@
+t_ns,uav,event,detail
+27074104336660,0,m2_discarded,signature invalid
+27081200817682,0,established,full
+27094084694214,0,established,full
+27097514609313,0,m2_discarded,signature invalid
+27099175848414,0,m2_discarded,stale timestamp
+27100837685053,0,m2_discarded,stale timestamp
+27106678440414,0,established,full
+27121740657855,0,hs_fail,deadline
+27125372844514,0,m2_discarded,signature invalid
+27128688287372,0,m2_discarded,stale timestamp
+27137021828324,0,hs_fail,deadline
+27140654783922,0,m2_discarded,signature invalid
+27142318162091,0,m2_discarded,stale timestamp
+27143982128688,0,m2_discarded,stale timestamp
+27152286306774,0,hs_fail,deadline
+27155918687551,0,m2_discarded,signature invalid
+27157581671903,0,m2_discarded,stale timestamp
+27159245207244,0,m2_discarded,stale timestamp
+27167553829795,0,hs_fail,deadline
+27171186941548,0,m2_discarded,signature invalid
+27173869162867,0,m2_discarded,stale timestamp
+27178952527327,0,established,full
+27192064796389,0,hs_fail,timeout_m2
+27195695644038,0,m2_discarded,signature invalid
+27197358690923,0,m2_discarded,stale timestamp
+27199021817838,0,m2_discarded,stale timestamp
+27205378452852,0,hs_fail,timeout_m2
+27209008235639,0,m2_discarded,signature invalid
+27210668859869,0,m2_discarded,stale timestamp
+27212578933389,0,m2_discarded,stale timestamp
+27218694178670,0,hs_fail,timeout_m2
+27222327125821,0,m2_discarded,signature invalid
+27223989654260,0,m2_discarded,stale timestamp
+27225652692795,0,m2_discarded,stale timestamp
+27232009722856,0,hs_fail,timeout_m2
+27235642270218,0,m2_discarded,signature invalid
+27237304880316,0,m2_discarded,stale timestamp
+27238968107717,0,m2_discarded,stale timestamp
+27245324097552,0,hs_fail,timeout_m2
+27248957418981,0,m2_discarded,signature invalid
+27250619907912,0,m2_discarded,stale timestamp
+27252283092790,0,m2_discarded,stale timestamp
+27258639092097,0,hs_fail,timeout_m2
+27262270669778,0,m2_discarded,signature invalid
+27263934823044,0,m2_discarded,stale timestamp
+27265599771310,0,m2_discarded,stale timestamp
+27271953621039,0,hs_fail,timeout_m2
+27285268909740,0,hs_fail,timeout_m2
+27288901091616,0,m2_discarded,signature invalid
+27292220453043,0,m2_discarded,stale timestamp
+27298584189424,0,hs_fail,timeout_m2
+27302217480392,0,m2_discarded,signature invalid
+27303880700347,0,m2_discarded,stale timestamp
+27305793265810,0,m2_discarded,stale timestamp
+27311899570059,0,hs_fail,timeout_m2
+27315535075023,0,m2_discarded,signature invalid
+27325214821818,0,hs_fail,timeout_m2
+27328845126746,0,m2_discarded,signature invalid
+27330505866402,0,m2_discarded,stale timestamp
+27332167515751,0,m2_discarded,stale timestamp
+27338529498447,0,hs_fail,timeout_m2

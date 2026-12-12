@@ -1,0 +1,84 @@
+INFO  [px4] instance: 4
+
+______  __   __    ___ 
+| ___ \ \ \ / /   /   |
+| |_/ /  \ V /   / /| |
+|  __/   /   \  / /_| |
+| |     / /^\ \ \___  |
+\_|     \/   \/     |_/
+
+px4 starting.
+
+INFO  [px4] startup script: /bin/sh etc/init.d-posix/rcS 4
+INFO  [init] found model autostart file as SYS_AUTOSTART=4001
+INFO  [param] selected parameter default file parameters.bson
+INFO  [param] selected parameter backup file parameters_backup.bson
+  SYS_AUTOCONFIG: curr: 0 -> new: 1
+  COM_RC_IN_MODE: curr: 3 -> new: 4
+  SDLOG_MODE: curr: 0 -> new: -1
+  MIS_TAKEOFF_ALT: curr: 2.5000 -> new: 40.0000
+  NAV_DLL_ACT: curr: 0 -> new: 2
+  MPC_XY_CRUISE: curr: 5.0000 -> new: 10.0000
+  NAV_RCL_ACT: curr: 2 -> new: 0
+  COM_DL_LOSS_T: curr: 10 -> new: 5
+  RTL_RETURN_ALT: curr: 60.0000 -> new: 40.0000
+  MAV_SYS_ID: curr: 1 -> new: 5
+  UXRCE_DDS_KEY: curr: 1 -> new: 5
+  SYS_AUTOSTART: curr: 0 -> new: 4001
+  CAL_ACC0_ID: curr: 0 -> new: 1310988
+  CAL_GYRO0_ID: curr: 0 -> new: 1310988
+  CAL_ACC1_ID: curr: 0 -> new: 1310996
+  CAL_GYRO1_ID: curr: 0 -> new: 1310996
+  CAL_ACC2_ID: curr: 0 -> new: 1311004
+  CAL_GYRO2_ID: curr: 0 -> new: 1311004
+  CAL_MAG0_ID: curr: 0 -> new: 197388
+  CAL_MAG0_PRIO: curr: -1 -> new: 50
+  CAL_MAG1_ID: curr: 0 -> new: 197644
+  CAL_MAG1_PRIO: curr: -1 -> new: 50
+  SENS_BOARD_X_OFF: curr: 0.0000 -> new: 0.0000
+  SENS_DPRES_OFF: curr: 0.0000 -> new: 0.0010
+INFO  [dataman] data manager file './dataman' size is 1208528 bytes
+INFO  [init] Gazebo simulator
+INFO  [init] Standalone PX4 launch, waiting for Gazebo
+INFO  [init] Gazebo world is ready
+INFO  [init] Spawning model at position: 6.0 0 0.2
+INFO  [init] Spawning model
+INFO  [gz_bridge] world: uavgcs, model: x500_4
+INFO  [lockstep_scheduler] setting initial absolute time to 4752000 us
+INFO  [commander] LED: open /dev/led0 failed (22)
+WARN  [health_and_arming_checks] Preflight Fail: ekf2 missing data
+WARN  [health_and_arming_checks] Preflight Fail: No connection to the ground control station	
+INFO  [tone_alarm] home set
+INFO  [uxrce_dds_client] init UDP agent IP:127.0.0.1, port:8888
+ERROR [sensors] Accel #0 fail:  TIMEOUT!	
+INFO  [mavlink] mode: Normal, data rate: 4000000 B/s on udp port 18574 remote port 14550
+INFO  [mavlink] mode: Onboard, data rate: 4000000 B/s on udp port 14584 remote port 14544
+INFO  [mavlink] mode: Onboard, data rate: 4000 B/s on udp port 14284 remote port 14034
+INFO  [mavlink] mode: Gimbal, data rate: 400000 B/s on udp port 13034 remote port 13284
+INFO  [mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)
+INFO  [mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)
+INFO  [px4] Startup script returned successfully
+INFO  [mavlink] mode: Normal, data rate: 12000 B/s on udp port 19004 remote port 19104
+WARN  [health_and_arming_checks] Preflight Fail: No connection to the ground control station	
+INFO  [tone_alarm] notify positive
+WARN  [commander] Arming denied: Resolve system health failures first	
+INFO  [tone_alarm] notify negative
+INFO  [commander] [32mReady for takeoff![0m
+INFO  [commander] Armed by external command	
+INFO  [tone_alarm] arming warning
+INFO  [navigator] Executing Mission	
+INFO  [navigator] Climb to 40.0 meters above home	
+INFO  [commander] Takeoff detected	
+WARN  [health_and_arming_checks] Preflight Fail: Battery unhealthy
+WARN  [failsafe] Failsafe activated	
+INFO  [commander] Returning to launch	
+INFO  [navigator] RTL: start return at 41 m (41 m above destination)	
+INFO  [navigator] RTL: land at destination	
+INFO  [commander] Landing detected	
+INFO  [commander] Disarmed by landing	
+INFO  [tone_alarm] notify neutral
+INFO  [vehicle_imu] ACC 0 (1310988) offset committed: [0.000 0.000 0.000]->[-0.017 0.050 0.007])
+INFO  [vehicle_magnetometer] 0 (197388) EST:0 offset: [0.000, 0.000, 0.000]->[-0.005, 0.025, 0.012] (full [-0.009, 0.036, 0.36
+
+PX4 Exiting...
+Exiting NOW.

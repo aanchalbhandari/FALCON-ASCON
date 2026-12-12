@@ -1,0 +1,2 @@
+role,idx,mode,suite,utime_s,stime_s,maxrss_kb,link_tx_bytes,link_rx_bytes,link_tx_pkts,link_rx_pkts,data_tx,data_rx,auth_fail,replay_rejected,drop_nosession,fwd_local,hs_done,hs_ok,hs_discarded
+gcs,0,kem-full,K512-F512-ASCON,0.043197,0.107992,14432,91919,93190,79,79,0,0,0,0,0,0,0,0,0

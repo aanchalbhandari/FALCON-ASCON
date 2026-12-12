@@ -1,0 +1,206 @@
+== Ascon (NIST SP 800-232) known-answer tests ==
+  Ascon-AEAD128 KAT: 1089/1089 vectors match
+  Ascon-XOF128 KAT:  1025/1025 vectors match
+== Protocol tests ==
+[suite P-512     ] KEM=ML-KEM-512 SIG=Falcon-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 3834 |M2|= 3835 |M3|= 50 total= 7719 B
+  cached-cert    |M1|= 1477 |M2|= 1472 |M3|= 50 total= 2999 B
+  ephemeral(FS)  |M1|= 4634 |M2|= 3836 |M3|= 50 total= 8520 B
+[suite P-768     ] KEM=ML-KEM-768 SIG=Falcon-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 4541 |M2|= 4538 |M3|= 50 total= 9129 B
+  cached-cert    |M1|= 1797 |M2|= 1796 |M3|= 50 total= 3643 B
+  ephemeral(FS)  |M1|= 5725 |M2|= 4540 |M3|= 50 total=10315 B
+[suite P-1024    ] KEM=ML-KEM-1024 SIG=Falcon-1024 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 7530 |M2|= 7530 |M3|= 50 total=15110 B
+  cached-cert    |M1|= 2889 |M2|= 2893 |M3|= 50 total= 5832 B
+  ephemeral(FS)  |M1|= 9088 |M2|= 7536 |M3|= 50 total=16674 B
+[suite P-512-AES ] KEM=ML-KEM-512 SIG=Falcon-512 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 3833 |M2|= 3836 |M3|= 50 total= 7719 B
+  cached-cert    |M1|= 1477 |M2|= 1475 |M3|= 50 total= 3002 B
+  ephemeral(FS)  |M1|= 4633 |M2|= 3841 |M3|= 50 total= 8524 B
+[suite D-44      ] KEM=ML-KEM-512 SIG=ML-DSA-44 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 7780 |M2|= 7780 |M3|= 50 total=15610 B
+  cached-cert    |M1|= 3241 |M2|= 3241 |M3|= 50 total= 6532 B
+  ephemeral(FS)  |M1|= 8580 |M2|= 7780 |M3|= 50 total=16410 B
+[suite D-44-AES  ] KEM=ML-KEM-512 SIG=ML-DSA-44 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 7780 |M2|= 7780 |M3|= 50 total=15610 B
+  cached-cert    |M1|= 3241 |M2|= 3241 |M3|= 50 total= 6532 B
+  ephemeral(FS)  |M1|= 8580 |M2|= 7780 |M3|= 50 total=16410 B
+[suite C-X25519  ] KEM=X25519-DHKEM SIG=Ed25519 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=  284 |M2|=  284 |M3|= 50 total=  618 B
+  cached-cert    |M1|=  149 |M2|=  149 |M3|= 50 total=  348 B
+  ephemeral(FS)  |M1|=  316 |M2|=  284 |M3|= 50 total=  650 B
+[suite C-P256    ] KEM=P256-DHKEM SIG=ECDSA-P256 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=  396 |M2|=  398 |M3|= 50 total=  844 B
+  cached-cert    |M1|=  190 |M2|=  188 |M3|= 50 total=  428 B
+  ephemeral(FS)  |M1|=  462 |M2|=  399 |M3|= 50 total=  911 B
+[suite K512-F512-ASCON] KEM=ML-KEM-512 SIG=Falcon-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 3833 |M2|= 3838 |M3|= 50 total= 7721 B
+  cached-cert    |M1|= 1474 |M2|= 1475 |M3|= 50 total= 2999 B
+  ephemeral(FS)  |M1|= 4632 |M2|= 3835 |M3|= 50 total= 8517 B
+[suite K512-F512-AES] KEM=ML-KEM-512 SIG=Falcon-512 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 3837 |M2|= 3832 |M3|= 50 total= 7719 B
+  cached-cert    |M1|= 1475 |M2|= 1479 |M3|= 50 total= 3004 B
+  ephemeral(FS)  |M1|= 4636 |M2|= 3835 |M3|= 50 total= 8521 B
+[suite K512-F1024-ASCON] KEM=ML-KEM-512 SIG=Falcon-1024 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 5963 |M2|= 5962 |M3|= 50 total=11975 B
+  cached-cert    |M1|= 2089 |M2|= 2089 |M3|= 50 total= 4228 B
+  ephemeral(FS)  |M1|= 6766 |M2|= 5968 |M3|= 50 total=12784 B
+[suite K512-F1024-AES] KEM=ML-KEM-512 SIG=Falcon-1024 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 5953 |M2|= 5963 |M3|= 50 total=11966 B
+  cached-cert    |M1|= 2088 |M2|= 2088 |M3|= 50 total= 4226 B
+  ephemeral(FS)  |M1|= 6749 |M2|= 5965 |M3|= 50 total=12764 B
+[suite K512-F512P-ASCON] KEM=ML-KEM-512 SIG=Falcon-padded-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 3857 |M2|= 3857 |M3|= 50 total= 7764 B
+  cached-cert    |M1|= 1487 |M2|= 1487 |M3|= 50 total= 3024 B
+  ephemeral(FS)  |M1|= 4657 |M2|= 3857 |M3|= 50 total= 8564 B
+[suite K512-F512P-AES] KEM=ML-KEM-512 SIG=Falcon-padded-512 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 3857 |M2|= 3857 |M3|= 50 total= 7764 B
+  cached-cert    |M1|= 1487 |M2|= 1487 |M3|= 50 total= 3024 B
+  ephemeral(FS)  |M1|= 4657 |M2|= 3857 |M3|= 50 total= 8564 B
+[suite K512-F1024P-ASCON] KEM=ML-KEM-512 SIG=Falcon-padded-1024 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 5981 |M2|= 5981 |M3|= 50 total=12012 B
+  cached-cert    |M1|= 2101 |M2|= 2101 |M3|= 50 total= 4252 B
+  ephemeral(FS)  |M1|= 6781 |M2|= 5981 |M3|= 50 total=12812 B
+[suite K512-F1024P-AES] KEM=ML-KEM-512 SIG=Falcon-padded-1024 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 5981 |M2|= 5981 |M3|= 50 total=12012 B
+  cached-cert    |M1|= 2101 |M2|= 2101 |M3|= 50 total= 4252 B
+  ephemeral(FS)  |M1|= 6781 |M2|= 5981 |M3|= 50 total=12812 B
+[suite K512-D44-ASCON] KEM=ML-KEM-512 SIG=ML-DSA-44 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 7780 |M2|= 7780 |M3|= 50 total=15610 B
+  cached-cert    |M1|= 3241 |M2|= 3241 |M3|= 50 total= 6532 B
+  ephemeral(FS)  |M1|= 8580 |M2|= 7780 |M3|= 50 total=16410 B
+[suite K512-D44-AES] KEM=ML-KEM-512 SIG=ML-DSA-44 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 7780 |M2|= 7780 |M3|= 50 total=15610 B
+  cached-cert    |M1|= 3241 |M2|= 3241 |M3|= 50 total= 6532 B
+  ephemeral(FS)  |M1|= 8580 |M2|= 7780 |M3|= 50 total=16410 B
+[suite K512-D65-ASCON] KEM=ML-KEM-512 SIG=ML-DSA-65 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|=10198 |M2|=10198 |M3|= 50 total=20446 B
+  cached-cert    |M1|= 4130 |M2|= 4130 |M3|= 50 total= 8310 B
+  ephemeral(FS)  |M1|=10998 |M2|=10198 |M3|= 50 total=21246 B
+[suite K512-D65-AES] KEM=ML-KEM-512 SIG=ML-DSA-65 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=10198 |M2|=10198 |M3|= 50 total=20446 B
+  cached-cert    |M1|= 4130 |M2|= 4130 |M3|= 50 total= 8310 B
+  ephemeral(FS)  |M1|=10998 |M2|=10198 |M3|= 50 total=21246 B
+[suite K512-D87-ASCON] KEM=ML-KEM-512 SIG=ML-DSA-87 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|=13474 |M2|=13474 |M3|= 50 total=26998 B
+  cached-cert    |M1|= 5448 |M2|= 5448 |M3|= 50 total=10946 B
+  ephemeral(FS)  |M1|=14274 |M2|=13474 |M3|= 50 total=27798 B
+[suite K512-D87-AES] KEM=ML-KEM-512 SIG=ML-DSA-87 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=13474 |M2|=13474 |M3|= 50 total=26998 B
+  cached-cert    |M1|= 5448 |M2|= 5448 |M3|= 50 total=10946 B
+  ephemeral(FS)  |M1|=14274 |M2|=13474 |M3|= 50 total=27798 B
+[suite K768-F512-ASCON] KEM=ML-KEM-768 SIG=Falcon-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 4539 |M2|= 4542 |M3|= 50 total= 9131 B
+  cached-cert    |M1|= 1793 |M2|= 1797 |M3|= 50 total= 3640 B
+  ephemeral(FS)  |M1|= 5724 |M2|= 4542 |M3|= 50 total=10316 B
+[suite K768-F512-AES] KEM=ML-KEM-768 SIG=Falcon-512 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 4536 |M2|= 4544 |M3|= 50 total= 9130 B
+  cached-cert    |M1|= 1797 |M2|= 1795 |M3|= 50 total= 3642 B
+  ephemeral(FS)  |M1|= 5720 |M2|= 4541 |M3|= 50 total=10311 B
+[suite K768-F1024-ASCON] KEM=ML-KEM-768 SIG=Falcon-1024 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 6661 |M2|= 6667 |M3|= 50 total=13378 B
+  cached-cert    |M1|= 2412 |M2|= 2411 |M3|= 50 total= 4873 B
+  ephemeral(FS)  |M1|= 7854 |M2|= 6671 |M3|= 50 total=14575 B
+[suite K768-F1024-AES] KEM=ML-KEM-768 SIG=Falcon-1024 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 6666 |M2|= 6665 |M3|= 50 total=13381 B
+  cached-cert    |M1|= 2412 |M2|= 2415 |M3|= 50 total= 4877 B
+  ephemeral(FS)  |M1|= 7857 |M2|= 6656 |M3|= 50 total=14563 B
+[suite K768-F512P-ASCON] KEM=ML-KEM-768 SIG=Falcon-padded-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 4561 |M2|= 4561 |M3|= 50 total= 9172 B
+  cached-cert    |M1|= 1807 |M2|= 1807 |M3|= 50 total= 3664 B
+  ephemeral(FS)  |M1|= 5745 |M2|= 4561 |M3|= 50 total=10356 B
+[suite K768-F512P-AES] KEM=ML-KEM-768 SIG=Falcon-padded-512 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 4561 |M2|= 4561 |M3|= 50 total= 9172 B
+  cached-cert    |M1|= 1807 |M2|= 1807 |M3|= 50 total= 3664 B
+  ephemeral(FS)  |M1|= 5745 |M2|= 4561 |M3|= 50 total=10356 B
+[suite K768-F1024P-ASCON] KEM=ML-KEM-768 SIG=Falcon-padded-1024 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 6685 |M2|= 6685 |M3|= 50 total=13420 B
+  cached-cert    |M1|= 2421 |M2|= 2421 |M3|= 50 total= 4892 B
+  ephemeral(FS)  |M1|= 7869 |M2|= 6685 |M3|= 50 total=14604 B
+[suite K768-F1024P-AES] KEM=ML-KEM-768 SIG=Falcon-padded-1024 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 6685 |M2|= 6685 |M3|= 50 total=13420 B
+  cached-cert    |M1|= 2421 |M2|= 2421 |M3|= 50 total= 4892 B
+  ephemeral(FS)  |M1|= 7869 |M2|= 6685 |M3|= 50 total=14604 B
+[suite K768-D44-ASCON] KEM=ML-KEM-768 SIG=ML-DSA-44 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 8484 |M2|= 8484 |M3|= 50 total=17018 B
+  cached-cert    |M1|= 3561 |M2|= 3561 |M3|= 50 total= 7172 B
+  ephemeral(FS)  |M1|= 9668 |M2|= 8484 |M3|= 50 total=18202 B
+[suite K768-D44-AES] KEM=ML-KEM-768 SIG=ML-DSA-44 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 8484 |M2|= 8484 |M3|= 50 total=17018 B
+  cached-cert    |M1|= 3561 |M2|= 3561 |M3|= 50 total= 7172 B
+  ephemeral(FS)  |M1|= 9668 |M2|= 8484 |M3|= 50 total=18202 B
+[suite K768-D65-ASCON] KEM=ML-KEM-768 SIG=ML-DSA-65 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|=10902 |M2|=10902 |M3|= 50 total=21854 B
+  cached-cert    |M1|= 4450 |M2|= 4450 |M3|= 50 total= 8950 B
+  ephemeral(FS)  |M1|=12086 |M2|=10902 |M3|= 50 total=23038 B
+[suite K768-D65-AES] KEM=ML-KEM-768 SIG=ML-DSA-65 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=10902 |M2|=10902 |M3|= 50 total=21854 B
+  cached-cert    |M1|= 4450 |M2|= 4450 |M3|= 50 total= 8950 B
+  ephemeral(FS)  |M1|=12086 |M2|=10902 |M3|= 50 total=23038 B
+[suite K768-D87-ASCON] KEM=ML-KEM-768 SIG=ML-DSA-87 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|=14178 |M2|=14178 |M3|= 50 total=28406 B
+  cached-cert    |M1|= 5768 |M2|= 5768 |M3|= 50 total=11586 B
+  ephemeral(FS)  |M1|=15362 |M2|=14178 |M3|= 50 total=29590 B
+[suite K768-D87-AES] KEM=ML-KEM-768 SIG=ML-DSA-87 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=14178 |M2|=14178 |M3|= 50 total=28406 B
+  cached-cert    |M1|= 5768 |M2|= 5768 |M3|= 50 total=11586 B
+  ephemeral(FS)  |M1|=15362 |M2|=14178 |M3|= 50 total=29590 B
+[suite K1024-F512-ASCON] KEM=ML-KEM-1024 SIG=Falcon-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 5399 |M2|= 5407 |M3|= 50 total=10856 B
+  cached-cert    |M1|= 2276 |M2|= 2274 |M3|= 50 total= 4600 B
+  ephemeral(FS)  |M1|= 6966 |M2|= 5407 |M3|= 50 total=12423 B
+[suite K1024-F512-AES] KEM=ML-KEM-1024 SIG=Falcon-512 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 5407 |M2|= 5405 |M3|= 50 total=10862 B
+  cached-cert    |M1|= 2276 |M2|= 2275 |M3|= 50 total= 4601 B
+  ephemeral(FS)  |M1|= 6976 |M2|= 5400 |M3|= 50 total=12426 B
+[suite K1024-F1024-ASCON] KEM=ML-KEM-1024 SIG=Falcon-1024 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 7530 |M2|= 7526 |M3|= 50 total=15106 B
+  cached-cert    |M1|= 2892 |M2|= 2889 |M3|= 50 total= 5831 B
+  ephemeral(FS)  |M1|= 9093 |M2|= 7522 |M3|= 50 total=16665 B
+[suite K1024-F1024-AES] KEM=ML-KEM-1024 SIG=Falcon-1024 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 7525 |M2|= 7535 |M3|= 50 total=15110 B
+  cached-cert    |M1|= 2889 |M2|= 2895 |M3|= 50 total= 5834 B
+  ephemeral(FS)  |M1|= 9095 |M2|= 7540 |M3|= 50 total=16685 B
+[suite K1024-F512P-ASCON] KEM=ML-KEM-1024 SIG=Falcon-padded-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 5425 |M2|= 5425 |M3|= 50 total=10900 B
+  cached-cert    |M1|= 2287 |M2|= 2287 |M3|= 50 total= 4624 B
+  ephemeral(FS)  |M1|= 6993 |M2|= 5425 |M3|= 50 total=12468 B
+[suite K1024-F512P-AES] KEM=ML-KEM-1024 SIG=Falcon-padded-512 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 5425 |M2|= 5425 |M3|= 50 total=10900 B
+  cached-cert    |M1|= 2287 |M2|= 2287 |M3|= 50 total= 4624 B
+  ephemeral(FS)  |M1|= 6993 |M2|= 5425 |M3|= 50 total=12468 B
+[suite K1024-F1024P-ASCON] KEM=ML-KEM-1024 SIG=Falcon-padded-1024 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 7549 |M2|= 7549 |M3|= 50 total=15148 B
+  cached-cert    |M1|= 2901 |M2|= 2901 |M3|= 50 total= 5852 B
+  ephemeral(FS)  |M1|= 9117 |M2|= 7549 |M3|= 50 total=16716 B
+[suite K1024-F1024P-AES] KEM=ML-KEM-1024 SIG=Falcon-padded-1024 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 7549 |M2|= 7549 |M3|= 50 total=15148 B
+  cached-cert    |M1|= 2901 |M2|= 2901 |M3|= 50 total= 5852 B
+  ephemeral(FS)  |M1|= 9117 |M2|= 7549 |M3|= 50 total=16716 B
+[suite K1024-D44-ASCON] KEM=ML-KEM-1024 SIG=ML-DSA-44 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 9348 |M2|= 9348 |M3|= 50 total=18746 B
+  cached-cert    |M1|= 4041 |M2|= 4041 |M3|= 50 total= 8132 B
+  ephemeral(FS)  |M1|=10916 |M2|= 9348 |M3|= 50 total=20314 B
+[suite K1024-D44-AES] KEM=ML-KEM-1024 SIG=ML-DSA-44 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 9348 |M2|= 9348 |M3|= 50 total=18746 B
+  cached-cert    |M1|= 4041 |M2|= 4041 |M3|= 50 total= 8132 B
+  ephemeral(FS)  |M1|=10916 |M2|= 9348 |M3|= 50 total=20314 B
+[suite K1024-D65-ASCON] KEM=ML-KEM-1024 SIG=ML-DSA-65 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|=11766 |M2|=11766 |M3|= 50 total=23582 B
+  cached-cert    |M1|= 4930 |M2|= 4930 |M3|= 50 total= 9910 B
+  ephemeral(FS)  |M1|=13334 |M2|=11766 |M3|= 50 total=25150 B
+[suite K1024-D65-AES] KEM=ML-KEM-1024 SIG=ML-DSA-65 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=11766 |M2|=11766 |M3|= 50 total=23582 B
+  cached-cert    |M1|= 4930 |M2|= 4930 |M3|= 50 total= 9910 B
+  ephemeral(FS)  |M1|=13334 |M2|=11766 |M3|= 50 total=25150 B
+[suite K1024-D87-ASCON] KEM=ML-KEM-1024 SIG=ML-DSA-87 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|=15042 |M2|=15042 |M3|= 50 total=30134 B
+  cached-cert    |M1|= 6248 |M2|= 6248 |M3|= 50 total=12546 B
+  ephemeral(FS)  |M1|=16610 |M2|=15042 |M3|= 50 total=31702 B
+[suite K1024-D87-AES] KEM=ML-KEM-1024 SIG=ML-DSA-87 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=15042 |M2|=15042 |M3|= 50 total=30134 B
+  cached-cert    |M1|= 6248 |M2|= 6248 |M3|= 50 total=12546 B
+  ephemeral(FS)  |M1|=16610 |M2|=15042 |M3|= 50 total=31702 B
+
+1354 checks passed, 0 failed

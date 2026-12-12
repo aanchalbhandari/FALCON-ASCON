@@ -1,0 +1,33 @@
+t_ns,uav,event,detail
+29529048825138,0,m2_discarded,signature invalid
+29540542798650,0,hs_fail,deadline
+29546898982811,0,established,full
+29551604058941,0,established,full
+29555447449422,0,m2_discarded,signature invalid
+29561754248981,0,m2_discarded,stale timestamp
+29566674483650,0,hs_fail,deadline
+29581937681184,0,hs_fail,deadline
+29588023737296,0,established,full
+29594229360712,0,established,full
+29598951687682,0,m2_discarded,signature invalid
+29607379964912,0,established,full
+29611574915027,0,m2_discarded,signature invalid
+29615744106549,0,m2_discarded,signature invalid
+29620815847238,0,established,full
+29627235677585,0,established,full
+29632371615468,0,established,full
+29637937908867,0,established,full
+29641563715416,0,m2_discarded,signature invalid
+29651095616975,0,established,full
+29657868914060,0,established,full
+29663110370669,0,established,full
+29668770623197,0,established,full
+29674227536387,0,established,full
+29678465895531,0,m2_discarded,signature invalid
+29683533312203,0,m2_discarded,signature invalid
+29689290288088,0,hs_fail,deadline
+29694392095331,0,m2_discarded,stale timestamp
+29703059689011,0,established,full
+29706786779842,0,m2_discarded,signature invalid
+29711774992865,0,m2_discarded,stale timestamp
+29716225934316,0,established,full

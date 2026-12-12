@@ -1,0 +1,60 @@
+t_ns,uav,event,detail
+27113820042150,0,m2_discarded,key confirmation mismatch
+27114886220873,0,m2_discarded,key confirmation mismatch
+27116912325353,0,established,full
+27119731614751,0,established,full
+27123837677394,0,established,full
+27127971322383,0,established,full
+27130352832546,0,m2_discarded,key confirmation mismatch
+27131351037321,0,m2_discarded,stale timestamp
+27132447696044,0,established,full
+27135531628462,0,m2_discarded,stale timestamp
+27136878804371,0,m2_discarded,key confirmation mismatch
+27138291353412,0,established,full
+27141375089371,0,m2_discarded,stale timestamp
+27142403357243,0,m2_discarded,stale timestamp
+27144449517410,0,established,full
+27146542700447,0,m2_discarded,key confirmation mismatch
+27147541075535,0,m2_discarded,stale timestamp
+27148539825390,0,m2_discarded,stale timestamp
+27152840764729,0,established,full
+27154934223781,0,m2_discarded,key confirmation mismatch
+27158030976108,0,established,full
+27160124328663,0,m2_discarded,key confirmation mismatch
+27161122397213,0,m2_discarded,stale timestamp
+27162121112339,0,m2_discarded,stale timestamp
+27164189719828,0,established,full
+27166282941972,0,m2_discarded,key confirmation mismatch
+27167281210614,0,m2_discarded,stale timestamp
+27168279800523,0,m2_discarded,stale timestamp
+27172580725601,0,established,full
+27175664590251,0,m2_discarded,stale timestamp
+27176663275867,0,m2_discarded,stale timestamp
+27180973712517,0,established,full
+27184057155899,0,m2_discarded,stale timestamp
+27185055858701,0,m2_discarded,stale timestamp
+27187131300138,0,established,full
+27189862246755,0,m2_discarded,key confirmation mismatch
+27190860312012,0,m2_discarded,stale timestamp
+27192780971734,0,established,full
+27195511515736,0,m2_discarded,key confirmation mismatch
+27196509956451,0,m2_discarded,stale timestamp
+27198785196810,0,established,full
+27200878467415,0,m2_discarded,key confirmation mismatch
+27202861210312,0,m2_discarded,stale timestamp
+27204943162348,0,established,full
+27207036440913,0,m2_discarded,key confirmation mismatch
+27208034665397,0,m2_discarded,stale timestamp
+27209033425068,0,m2_discarded,stale timestamp
+27211101605278,0,established,full
+27213195168073,0,m2_discarded,key confirmation mismatch
+27214193334965,0,m2_discarded,stale timestamp
+27215191978667,0,m2_discarded,stale timestamp
+27219492531929,0,established,full
+27221831997824,0,m2_discarded,key confirmation mismatch
+27222830300887,0,m2_discarded,stale timestamp
+27223828856643,0,m2_discarded,stale timestamp
+27225651247741,0,established,full
+27227744352089,0,m2_discarded,key confirmation mismatch
+27229727141118,0,m2_discarded,stale timestamp
+27231809965924,0,established,full

@@ -1,0 +1,63 @@
+t_ns,uav,event,detail
+27193268405474,0,m2_discarded,key confirmation mismatch
+27205811438578,0,hs_fail,deadline
+27221067725672,0,hs_fail,deadline
+27236330895668,0,hs_fail,deadline
+27251593453161,0,hs_fail,deadline
+27266855487065,0,hs_fail,deadline
+27282117742706,0,hs_fail,deadline
+27285285649785,0,m2_discarded,key confirmation mismatch
+27296558845021,0,m2_discarded,stale timestamp
+27297379494772,0,hs_fail,deadline
+27308899906519,0,m2_discarded,stale timestamp
+27312641663111,0,hs_fail,deadline
+27323685499952,0,m2_discarded,stale timestamp
+27325218976033,0,m2_discarded,stale timestamp
+27326752403323,0,m2_discarded,stale timestamp
+27327898140825,0,hs_fail,deadline
+27339753112915,0,m2_discarded,stale timestamp
+27343161455212,0,hs_fail,deadline
+27358424754024,0,hs_fail,deadline
+27373680139367,0,hs_fail,deadline
+27388936686973,0,hs_fail,deadline
+27396723020446,0,m2_discarded,stale timestamp
+27398256571573,0,m2_discarded,stale timestamp
+27399790125450,0,m2_discarded,stale timestamp
+27401323520464,0,m2_discarded,stale timestamp
+27402857128253,0,m2_discarded,stale timestamp
+27404202539294,0,hs_fail,deadline
+27405923875998,0,m2_discarded,stale timestamp
+27407457344181,0,m2_discarded,stale timestamp
+27408990938842,0,m2_discarded,stale timestamp
+27410524505883,0,m2_discarded,stale timestamp
+27412057953637,0,m2_discarded,stale timestamp
+27413591437433,0,m2_discarded,stale timestamp
+27415124784838,0,m2_discarded,stale timestamp
+27416658201969,0,m2_discarded,stale timestamp
+27418191834657,0,m2_discarded,stale timestamp
+27419455255392,0,hs_fail,deadline
+27421258668224,0,m2_discarded,stale timestamp
+27422792296341,0,m2_discarded,stale timestamp
+27424325741670,0,m2_discarded,stale timestamp
+27425859105511,0,m2_discarded,stale timestamp
+27427392643070,0,m2_discarded,stale timestamp
+27428926125727,0,m2_discarded,stale timestamp
+27430459621450,0,m2_discarded,stale timestamp
+27431993109081,0,m2_discarded,stale timestamp
+27434724216800,0,hs_fail,deadline
+27444009955412,0,m2_discarded,stale timestamp
+27449987430901,0,hs_fail,deadline
+27456394048046,0,m2_discarded,stale timestamp
+27457927310445,0,m2_discarded,stale timestamp
+27459460785815,0,m2_discarded,stale timestamp
+27460994255593,0,m2_discarded,stale timestamp
+27462527708897,0,m2_discarded,stale timestamp
+27465254729019,0,hs_fail,deadline
+27474544618225,0,m2_discarded,stale timestamp
+27480517077470,0,hs_fail,deadline
+27486928600413,0,m2_discarded,stale timestamp
+27488462136911,0,m2_discarded,stale timestamp
+27489995604317,0,m2_discarded,stale timestamp
+27491529267781,0,m2_discarded,stale timestamp
+27493062588858,0,m2_discarded,stale timestamp
+27495769470995,0,hs_fail,deadline

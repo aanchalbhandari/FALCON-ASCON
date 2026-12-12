@@ -1,0 +1,9 @@
+t_ns,uav,event,detail
+32877223285603,0,established,full
+32937266099843,0,established,full
+32977076580089,0,inject_keymismatch,
+32977156039427,0,hint_authfail,rekey
+32977310410629,0,established,full
+32997281968239,0,established,full
+33057289923897,0,established,full
+33117292520609,0,established,full

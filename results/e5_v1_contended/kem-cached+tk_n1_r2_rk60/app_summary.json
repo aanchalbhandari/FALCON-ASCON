@@ -1,0 +1,129 @@
+{
+ "0": {
+  "rx_msgs": 34402,
+  "rx_by_type": {
+   "ATTITUDE": 9033,
+   "ATTITUDE_QUATERNION": 6013,
+   "GPS_RAW_INT": 3009,
+   "GLOBAL_POSITION_INT": 3002,
+   "VFR_HUD": 2402,
+   "ATTITUDE_TARGET": 1200,
+   "TIMESYNC": 1196,
+   "POSITION_TARGET_LOCAL_NED": 903,
+   "EXTENDED_SYS_STATE": 604,
+   "OPEN_DRONE_ID_LOCATION": 602,
+   "SERVO_OUTPUT_RAW": 602,
+   "SCALED_PRESSURE": 601,
+   "SYS_STATUS": 601,
+   "ALTITUDE": 600,
+   "POSITION_TARGET_GLOBAL_INT": 600,
+   "OPEN_DRONE_ID_SYSTEM": 599,
+   "HEARTBEAT": 598,
+   "LOCAL_POSITION_NED": 598,
+   "MISSION_CURRENT": 598,
+   "BATTERY_STATUS": 301,
+   "ESTIMATOR_STATUS": 301,
+   "HOME_POSITION": 301,
+   "VIBRATION": 60,
+   "PING": 58,
+   "STATUSTEXT": 9
+  },
+  "seq_gaps": 2762,
+  "seq_expected": 37164,
+  "hb_rx": 598,
+  "max_hb_gap_ms": 2002.098839,
+  "hb_gaps_over_1s": 6,
+  "hb_gaps_over_3s": 0,
+  "mode_changes": [
+   [
+    29758413183143,
+    "AUTO.LOITER"
+   ],
+   [
+    29760411070997,
+    "AUTO.MISSION"
+   ]
+  ],
+  "statustext": [
+   [
+    29758552827876,
+    0,
+    "Accel #0 fail:  TIMEOUT!\t"
+   ],
+   [
+    29759576141373,
+    4,
+    "Preflight Fail: No connection to the ground contro"
+   ],
+   [
+    29759576181495,
+    4,
+    "l station\t"
+   ],
+   [
+    29759576253904,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    29759576268690,
+    2,
+    "t\t"
+   ],
+   [
+    29759596583709,
+    6,
+    "Armed by external command\t"
+   ],
+   [
+    29759647610500,
+    6,
+    "Executing Mission\t"
+   ],
+   [
+    29759695121819,
+    6,
+    "Climb to 40.0 meters above home\t"
+   ],
+   [
+    29760965149918,
+    6,
+    "Takeoff detected\t"
+   ]
+  ],
+  "armed": true,
+  "ever_armed": true,
+  "mission_uploaded": true,
+  "mission_upload_s": 0.1336679458618164,
+  "arm_ack_ms": 16.121089,
+  "start_ack_ms": 26.876578,
+  "reached": [],
+  "landed_disarmed": false,
+  "t_takeoff": 29759619076332,
+  "t_end": null,
+  "timesync_sent": 1209,
+  "timesync_rx": 1196,
+  "unexpected_mode": 0,
+  "cmd_acks": [
+   [
+    400,
+    1,
+    28.795855
+   ],
+   [
+    400,
+    0,
+    16.086398
+   ],
+   [
+    300,
+    0,
+    26.847973
+   ]
+  ],
+  "first_hb_s": 0.8809726238250732,
+  "app_loss_rate": 0.07431923366698956,
+  "mission_complete": false,
+  "flight_s": null
+ }
+}

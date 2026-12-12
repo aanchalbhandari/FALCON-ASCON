@@ -1,0 +1,14 @@
+{
+ "cfg": "plain",
+ "n": 1,
+ "rep": 1,
+ "attack": 0,
+ "rekey_s": 0,
+ "suite": null,
+ "slot": 1,
+ "keymismatch_s": 0,
+ "t_start": 1796882234.3663394,
+ "t_fleet_ready": 1796882240.9251826,
+ "app_rc": 0,
+ "t_end": 1796882486.9994264
+}

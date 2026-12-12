@@ -1,0 +1,29 @@
+t_ns,event,detail
+87966632834843,mode,AUTO.LOITER
+87966632870195,vehicle_seen,
+87966770948803,mission_uploaded,"6 items, attempt 0"
+87966780351422,statustext,Preflight Fail: No connection to the ground contro
+87966782485861,statustext,l station	
+87966800690096,cmd_ack,400:0:29.71382
+87966825045573,cmd_ack,300:0:24.326523
+87966825066823,mission_started,
+87966834945793,statustext,Armed by external command	
+87966880686539,statustext,Executing Mission	
+87966932265737,statustext,Climb to 40.0 meters above home	
+87967633139259,armed,
+87967633164390,mode,AUTO.MISSION
+87968561901490,statustext,Takeoff detected	
+87991740808598,reached,0
+88020668144328,reached,1
+88060185991275,reached,2
+88100208458904,reached,3
+88140429942623,statustext,Returning to launch	
+88140431401376,reached,4
+88140480781926,statustext,RTL: start return at 41 m (41 m above destination)
+88140482958863,statustext,	
+88140632659019,mode,AUTO.RTL
+88170690274148,statustext,RTL: land at destination	
+88204714094694,statustext,Landing detected	
+88206716252378,statustext,Disarmed by landing	
+88207632524367,disarmed,
+88207632550642,mode,AUTO.MISSION

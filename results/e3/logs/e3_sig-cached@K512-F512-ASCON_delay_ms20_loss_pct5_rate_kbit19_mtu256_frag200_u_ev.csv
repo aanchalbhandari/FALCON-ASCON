@@ -1,0 +1,51 @@
+t_ns,uav,event,detail
+27292638787873,0,m2_discarded,signature invalid
+27300685658423,0,established,full
+27302356464728,0,m2_discarded,signature invalid
+27315746229390,0,hs_fail,deadline
+27317932299118,0,m2_discarded,signature invalid
+27323438839247,0,m2_discarded,stale timestamp
+27331010150661,0,hs_fail,deadline
+27335883881087,0,m2_discarded,stale timestamp
+27341287232992,0,m2_discarded,stale timestamp
+27346273493377,0,hs_fail,deadline
+27351006027672,0,m2_discarded,stale timestamp
+27357441221489,0,m2_discarded,stale timestamp
+27361537517698,0,hs_fail,deadline
+27365729499088,0,m2_discarded,stale timestamp
+27372190193967,0,m2_discarded,stale timestamp
+27376800628303,0,hs_fail,deadline
+27378672819972,0,m2_discarded,signature invalid
+27385671207221,0,m2_discarded,stale timestamp
+27392063907366,0,hs_fail,deadline
+27393936270330,0,m2_discarded,signature invalid
+27401357262007,0,m2_discarded,stale timestamp
+27407326811819,0,hs_fail,deadline
+27410798774144,0,m2_discarded,stale timestamp
+27422590499503,0,hs_fail,deadline
+27425089682149,0,m2_discarded,signature invalid
+27431665815260,0,m2_discarded,stale timestamp
+27437854769845,0,hs_fail,deadline
+27442211526798,0,m2_discarded,stale timestamp
+27451799304304,0,established,full
+27453469465726,0,m2_discarded,signature invalid
+27466860271822,0,hs_fail,deadline
+27470952278303,0,m2_discarded,stale timestamp
+27482124477565,0,hs_fail,deadline
+27484311931066,0,m2_discarded,signature invalid
+27497387921835,0,hs_fail,deadline
+27499259752492,0,m2_discarded,signature invalid
+27507021299056,0,established,full
+27508690134019,0,m2_discarded,signature invalid
+27514764970801,0,m2_discarded,stale timestamp
+27519618328991,0,m2_discarded,stale timestamp
+27522081755030,0,hs_fail,deadline
+27523959094062,0,m2_discarded,signature invalid
+27534729063510,0,established,full
+27536397759808,0,m2_discarded,signature invalid
+27543562730043,0,m2_discarded,stale timestamp
+27549790266661,0,hs_fail,deadline
+27554407598640,0,m2_discarded,stale timestamp
+27565052502972,0,hs_fail,deadline
+27566926038273,0,m2_discarded,signature invalid
+27580316890839,0,hs_fail,deadline

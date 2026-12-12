@@ -1,0 +1,32 @@
+t_ns,uav,event,detail
+27460709624058,0,established,full
+27462726334122,0,established,resume
+27464847240673,0,established,resume
+27466968539359,0,established,resume
+27469145863624,0,established,resume
+27471162234624,0,established,resume
+27473095658590,0,established,resume
+27474571593500,0,m2_discarded,key confirmation mismatch
+27475560233175,0,hint_ticket_rejected,
+27475560260027,0,hs_fail,ticket_rejected
+27477139531880,0,m2_discarded,key confirmation mismatch
+27479846749837,0,established,full
+27481967675533,0,established,resume
+27484088461480,0,established,resume
+27486174342515,0,established,resume
+27487863943672,0,established,resume
+27489845900982,0,established,resume
+27491217681290,0,m2_discarded,key confirmation mismatch
+27492029681251,0,hint_ticket_rejected,
+27492029786956,0,hs_fail,ticket_rejected
+27493480688319,0,m2_discarded,malformed message
+27495601914420,0,m2_discarded,stale timestamp
+27499316865106,0,established,full
+27501086680828,0,established,resume
+27502806756307,0,m2_discarded,key confirmation mismatch
+27503480237057,0,hint_ticket_rejected,
+27503480347223,0,hs_fail,ticket_rejected
+27505114965211,0,m2_discarded,key confirmation mismatch
+27507535975906,0,established,full
+27509065348031,0,established,resume
+27511081948238,0,established,resume

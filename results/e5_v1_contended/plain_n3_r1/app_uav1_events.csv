@@ -1,0 +1,360 @@
+t_ns,event,detail
+29254205352875,mode,AUTO.LOITER
+29254205386348,vehicle_seen,
+29254312495115,mission_uploaded,"6 items, attempt 0"
+29254329919971,cmd_ack,400:1:17.398272
+29255331216107,statustext,Accel #0 fail:  TIMEOUT!	
+29255331374579,statustext,Preflight Fail: No connection to the ground contro
+29255331418860,statustext,l station	
+29255331532632,statustext,Arming denied: Resolve system health failures firs
+29255331568349,statustext,t	
+29255350278919,cmd_ack,400:1:19.177747
+29256351128363,statustext,Arming denied: Resolve system health failures firs
+29256351256532,statustext,t	
+29256369056987,cmd_ack,400:1:17.866987
+29257369224801,statustext,Arming denied: Resolve system health failures firs
+29257369352074,statustext,t	
+29257393602911,cmd_ack,400:1:24.326314
+29258393768712,statustext,Arming denied: Resolve system health failures firs
+29258393870785,statustext,t	
+29258413983772,cmd_ack,400:1:20.174411
+29259414141743,statustext,Arming denied: Resolve system health failures firs
+29259414253844,statustext,t	
+29259431793723,cmd_ack,400:1:17.609644
+29260431960737,statustext,Arming denied: Resolve system health failures firs
+29260432078195,statustext,t	
+29260453142324,cmd_ack,400:1:21.136197
+29261453308916,statustext,Arming denied: Resolve system health failures firs
+29261453412671,statustext,t	
+29261471218345,cmd_ack,400:1:17.864751
+29262472239052,statustext,Arming denied: Resolve system health failures firs
+29262472351859,statustext,t	
+29262492094991,cmd_ack,400:1:19.811223
+29263492272788,statustext,Arming denied: Resolve system health failures firs
+29263492394482,statustext,t	
+29263513624783,cmd_ack,400:1:21.307867
+29264513796584,statustext,Arming denied: Resolve system health failures firs
+29264513915244,statustext,t	
+29264534290693,cmd_ack,400:1:20.452482
+29265534420691,statustext,Arming denied: Resolve system health failures firs
+29265534489583,statustext,t	
+29265551954855,cmd_ack,400:1:17.501499
+29266552189612,statustext,Arming denied: Resolve system health failures firs
+29266552309693,statustext,t	
+29266573544964,cmd_ack,400:1:21.309336
+29267573771227,statustext,Arming denied: Resolve system health failures firs
+29267573894378,statustext,t	
+29267593756590,cmd_ack,400:1:19.933198
+29268593901938,statustext,Arming denied: Resolve system health failures firs
+29268612653760,cmd_ack,400:1:18.717929
+29269612812877,statustext,Arming denied: Resolve system health failures firs
+29269612917056,statustext,t	
+29269633139987,cmd_ack,400:1:20.289885
+29270633311673,statustext,Arming denied: Resolve system health failures firs
+29270633436893,statustext,t	
+29270653470802,cmd_ack,400:1:20.107156
+29271653891336,statustext,Arming denied: Resolve system health failures firs
+29271654031101,statustext,t	
+29271674956595,cmd_ack,400:1:21.019578
+29272675143428,statustext,Arming denied: Resolve system health failures firs
+29272675256207,statustext,t	
+29272694955562,cmd_ack,400:1:19.768418
+29273695100178,statustext,Arming denied: Resolve system health failures firs
+29273695215261,statustext,t	
+29273712201737,cmd_ack,400:1:17.055816
+29274712335050,statustext,Arming denied: Resolve system health failures firs
+29274712407265,statustext,t	
+29274732997016,cmd_ack,400:1:20.62496
+29275733200921,statustext,Arming denied: Resolve system health failures firs
+29275733327241,statustext,t	
+29275752622487,cmd_ack,400:1:19.373854
+29276752777550,statustext,Arming denied: Resolve system health failures firs
+29276752877630,statustext,t	
+29276772529842,cmd_ack,400:1:19.71096
+29277772711503,statustext,Arming denied: Resolve system health failures firs
+29277772811915,statustext,t	
+29277792564354,cmd_ack,400:1:19.806306
+29278792751664,statustext,Arming denied: Resolve system health failures firs
+29278792868085,statustext,t	
+29278812796002,cmd_ack,400:1:19.998192
+29279812943001,statustext,Arming denied: Resolve system health failures firs
+29279813057834,statustext,t	
+29279836851788,cmd_ack,400:1:23.873086
+29280836983695,statustext,Arming denied: Resolve system health failures firs
+29280837074571,statustext,t	
+29280858833859,cmd_ack,400:1:21.808253
+29281858994875,statustext,Arming denied: Resolve system health failures firs
+29281859111060,statustext,t	
+29281875604098,cmd_ack,400:1:16.55879
+29282875760800,statustext,Arming denied: Resolve system health failures firs
+29282875877740,statustext,t	
+29282898103052,cmd_ack,400:1:22.289637
+29283898281238,statustext,Arming denied: Resolve system health failures firs
+29283898394077,statustext,t	
+29283919428350,cmd_ack,400:1:21.103467
+29284919596322,statustext,Arming denied: Resolve system health failures firs
+29284919711825,statustext,t	
+29284936128272,cmd_ack,400:1:16.485076
+29285936293213,statustext,Arming denied: Resolve system health failures firs
+29285936383722,statustext,t	
+29285958703993,cmd_ack,400:1:22.372071
+29286958845339,statustext,Arming denied: Resolve system health failures firs
+29286958929490,statustext,t	
+29286976964712,cmd_ack,400:1:18.085785
+29287977084757,statustext,Arming denied: Resolve system health failures firs
+29287977196612,statustext,t	
+29287994482011,cmd_ack,400:1:17.350633
+29288994647136,statustext,Arming denied: Resolve system health failures firs
+29288994745555,statustext,t	
+29289016928005,cmd_ack,400:1:22.238795
+29290017102983,statustext,Arming denied: Resolve system health failures firs
+29290017221561,statustext,t	
+29290037174927,cmd_ack,400:1:20.027519
+29291037322500,statustext,Arming denied: Resolve system health failures firs
+29291037411185,statustext,t	
+29291057209614,cmd_ack,400:1:19.846333
+29292057365848,statustext,Arming denied: Resolve system health failures firs
+29292057464825,statustext,t	
+29292077854148,cmd_ack,400:1:20.447042
+29293078013330,statustext,Arming denied: Resolve system health failures firs
+29293078104067,statustext,t	
+29293098540481,cmd_ack,400:1:20.489544
+29294098698988,statustext,Arming denied: Resolve system health failures firs
+29294098803015,statustext,t	
+29294117332231,cmd_ack,400:1:18.591993
+29295117495771,statustext,Arming denied: Resolve system health failures firs
+29295117613406,statustext,t	
+29295137245429,cmd_ack,400:1:19.702731
+29296137395140,statustext,Arming denied: Resolve system health failures firs
+29296137500897,statustext,t	
+29296156481408,cmd_ack,400:1:19.044409
+29297156645615,statustext,Arming denied: Resolve system health failures firs
+29297156758518,statustext,t	
+29297174822986,statustext,Arming denied: Resolve system health failures firs
+29297176553038,statustext,t	
+29297177597071,cmd_ack,400:1:20.907048
+29298197310936,cmd_ack,400:1:19.543431
+29299197482109,statustext,Arming denied: Resolve system health failures firs
+29299197607907,statustext,t	
+29299236188892,cmd_ack,400:1:38.665857
+29300236339218,statustext,Arming denied: Resolve system health failures firs
+29300236449650,statustext,t	
+29300264549546,cmd_ack,400:1:28.164825
+29301264715497,statustext,Arming denied: Resolve system health failures firs
+29301264813566,statustext,t	
+29301281159092,cmd_ack,400:1:16.396878
+29302281327842,statustext,Arming denied: Resolve system health failures firs
+29302281421023,statustext,t	
+29302301744551,cmd_ack,400:1:20.373863
+29303302045046,statustext,Arming denied: Resolve system health failures firs
+29303302165356,statustext,t	
+29303321696407,cmd_ack,400:1:19.601365
+29304322042484,statustext,Arming denied: Resolve system health failures firs
+29304322141083,statustext,t	
+29304343301312,cmd_ack,400:1:21.205329
+29305343470947,statustext,Arming denied: Resolve system health failures firs
+29305343565442,statustext,t	
+29305357813437,cmd_ack,400:1:14.305714
+29306357987566,statustext,Arming denied: Resolve system health failures firs
+29306358108750,statustext,t	
+29306382356996,cmd_ack,400:1:24.320496
+29307382508857,statustext,Arming denied: Resolve system health failures firs
+29307382606328,statustext,t	
+29307401436136,cmd_ack,400:1:18.889463
+29308401597589,statustext,Arming denied: Resolve system health failures firs
+29308401692831,statustext,t	
+29308420682586,cmd_ack,400:1:19.042722
+29309420804764,statustext,Arming denied: Resolve system health failures firs
+29309420917110,statustext,t	
+29309442086854,cmd_ack,400:1:21.20971
+29310442241020,statustext,Arming denied: Resolve system health failures firs
+29310442333741,statustext,t	
+29310458952213,cmd_ack,400:1:16.670768
+29311459078665,statustext,Arming denied: Resolve system health failures firs
+29311459171784,statustext,t	
+29311477301240,statustext,Arming denied: Resolve system health failures firs
+29311479055711,statustext,t	
+29311481398058,cmd_ack,400:1:22.277305
+29312498542233,cmd_ack,400:1:16.99895
+29313498682565,statustext,Arming denied: Resolve system health failures firs
+29313498754833,statustext,t	
+29313521153665,cmd_ack,400:1:22.440609
+29314521305077,statustext,Arming denied: Resolve system health failures firs
+29314521398864,statustext,t	
+29314538679714,cmd_ack,400:1:17.338159
+29315538839542,statustext,Arming denied: Resolve system health failures firs
+29315538939250,statustext,t	
+29315563310926,cmd_ack,400:1:24.432296
+29316563487561,statustext,Arming denied: Resolve system health failures firs
+29316563599508,statustext,t	
+29316580811351,cmd_ack,400:1:17.279384
+29317580960449,statustext,Arming denied: Resolve system health failures firs
+29317581058161,statustext,t	
+29317601396726,cmd_ack,400:1:20.397008
+29318601790483,statustext,Arming denied: Resolve system health failures firs
+29318601914135,statustext,t	
+29318620825786,statustext,Arming denied: Resolve system health failures firs
+29318622565804,statustext,t	
+29318623625128,cmd_ack,400:1:21.796489
+29319652097152,cmd_ack,400:1:28.217669
+29320652283641,statustext,Arming denied: Resolve system health failures firs
+29320652402769,statustext,t	
+29320677479166,cmd_ack,400:1:25.149312
+29321677637525,statustext,Arming denied: Resolve system health failures firs
+29321677745075,statustext,t	
+29321706441339,statustext,Arming denied: Resolve system health failures firs
+29321708206007,statustext,t	
+29322738914117,cmd_ack,400:1:29.288261
+29323739097778,statustext,Arming denied: Resolve system health failures firs
+29323739206495,statustext,t	
+29323758917581,cmd_ack,400:1:19.780012
+29324759081450,statustext,Arming denied: Resolve system health failures firs
+29324759191465,statustext,t	
+29324777959755,cmd_ack,400:1:18.830875
+29325778104289,statustext,Arming denied: Resolve system health failures firs
+29325778225912,statustext,t	
+29325797315752,cmd_ack,400:1:19.161273
+29326797496297,statustext,Arming denied: Resolve system health failures firs
+29326797626194,statustext,t	
+29326816855956,cmd_ack,400:1:19.309104
+29327817017840,statustext,Arming denied: Resolve system health failures firs
+29327817161420,statustext,t	
+29327838640620,cmd_ack,400:1:21.585232
+29328838797309,statustext,Arming denied: Resolve system health failures firs
+29328838990197,statustext,t	
+29328855219880,cmd_ack,400:1:16.316501
+29329855854376,statustext,Arming denied: Resolve system health failures firs
+29329855994213,statustext,t	
+29329878882397,cmd_ack,400:1:22.973394
+29330879068905,statustext,Arming denied: Resolve system health failures firs
+29330879190515,statustext,t	
+29330897252948,cmd_ack,400:1:18.138141
+29331897422933,statustext,Arming denied: Resolve system health failures firs
+29331897560505,statustext,t	
+29331913956957,cmd_ack,400:1:16.472371
+29332914094646,statustext,Arming denied: Resolve system health failures firs
+29332914210465,statustext,t	
+29332938597744,cmd_ack,400:1:24.459478
+29333938762954,statustext,Arming denied: Resolve system health failures firs
+29333938860382,statustext,t	
+29333952685996,cmd_ack,400:1:13.879502
+29334952921987,statustext,Arming denied: Resolve system health failures firs
+29334953011941,statustext,t	
+29334977678714,cmd_ack,400:1:24.707911
+29335977840057,statustext,Arming denied: Resolve system health failures firs
+29335977957772,statustext,t	
+29335996240562,cmd_ack,400:1:18.351625
+29336996414590,statustext,Arming denied: Resolve system health failures firs
+29336996502835,statustext,t	
+29337018820462,cmd_ack,400:1:22.368356
+29338018975056,statustext,Arming denied: Resolve system health failures firs
+29338019096358,statustext,t	
+29338038635861,cmd_ack,400:1:19.605195
+29339038795814,statustext,Arming denied: Resolve system health failures firs
+29339038893322,statustext,t	
+29339057894345,cmd_ack,400:1:19.057844
+29340058060568,statustext,Arming denied: Resolve system health failures firs
+29340058157907,statustext,t	
+29340077839275,cmd_ack,400:1:19.736981
+29341078640548,statustext,Arming denied: Resolve system health failures firs
+29341078733013,statustext,t	
+29341100015401,cmd_ack,400:1:21.330735
+29342100187504,statustext,Arming denied: Resolve system health failures firs
+29342100303224,statustext,t	
+29342130374768,cmd_ack,400:1:30.141328
+29343130518753,statustext,Arming denied: Resolve system health failures firs
+29343130607351,statustext,t	
+29343151103421,cmd_ack,400:1:20.538767
+29344151288915,statustext,Arming denied: Resolve system health failures firs
+29344151408013,statustext,t	
+29344164011677,cmd_ack,400:1:12.671242
+29345164165239,statustext,Arming denied: Resolve system health failures firs
+29345164269873,statustext,t	
+29345189262705,cmd_ack,400:1:25.056179
+29346189411126,statustext,Arming denied: Resolve system health failures firs
+29346189502592,statustext,t	
+29346210600317,cmd_ack,400:1:21.140801
+29347210886109,statustext,Arming denied: Resolve system health failures firs
+29347210927412,statustext,t	
+29347237338975,cmd_ack,400:1:26.515042
+29348237483507,statustext,Arming denied: Resolve system health failures firs
+29348237583627,statustext,t	
+29348263270409,cmd_ack,400:1:25.741942
+29349263818788,statustext,Arming denied: Resolve system health failures firs
+29349263936211,statustext,t	
+29349280977755,cmd_ack,400:1:17.120974
+29350281145595,statustext,Arming denied: Resolve system health failures firs
+29350281258858,statustext,t	
+29350301764362,cmd_ack,400:1:20.573657
+29351301934012,statustext,Arming denied: Resolve system health failures firs
+29351302056646,statustext,t	
+29351322128983,cmd_ack,400:1:20.147016
+29352322279234,statustext,Arming denied: Resolve system health failures firs
+29352322348542,statustext,t	
+29352344050705,cmd_ack,400:1:21.725682
+29353344213349,statustext,Arming denied: Resolve system health failures firs
+29353344298711,statustext,t	
+29353360204677,cmd_ack,400:1:15.952075
+29354360381295,statustext,Arming denied: Resolve system health failures firs
+29354360504686,statustext,t	
+29354383283158,cmd_ack,400:1:22.856701
+29355383584898,statustext,Arming denied: Resolve system health failures firs
+29355383692032,statustext,t	
+29355402765909,cmd_ack,400:1:19.138391
+29356402894243,statustext,Arming denied: Resolve system health failures firs
+29356402987134,statustext,t	
+29356422095452,cmd_ack,400:1:19.163505
+29357422312072,statustext,Arming denied: Resolve system health failures firs
+29357422404102,statustext,t	
+29357441984858,cmd_ack,400:1:19.634385
+29358442129564,statustext,Arming denied: Resolve system health failures firs
+29358442228999,statustext,t	
+29358462135609,cmd_ack,400:1:19.973707
+29359462294990,statustext,Arming denied: Resolve system health failures firs
+29359462395249,statustext,t	
+29359480786096,cmd_ack,400:1:18.451
+29360480938741,statustext,Arming denied: Resolve system health failures firs
+29360481048683,statustext,t	
+29360501480639,cmd_ack,400:1:20.504844
+29361501624265,statustext,Arming denied: Resolve system health failures firs
+29361501708774,statustext,t	
+29361518266807,cmd_ack,400:1:16.605591
+29362518414341,statustext,Arming denied: Resolve system health failures firs
+29362518526073,statustext,t	
+29362540273154,cmd_ack,400:1:21.810384
+29363540462629,statustext,Arming denied: Resolve system health failures firs
+29363540599868,statustext,t	
+29363562710260,cmd_ack,400:1:22.183772
+29364562854205,statustext,Arming denied: Resolve system health failures firs
+29364562938651,statustext,t	
+29364582334417,cmd_ack,400:1:19.446529
+29365582480369,statustext,Arming denied: Resolve system health failures firs
+29365582584252,statustext,t	
+29365603893579,cmd_ack,400:1:21.372925
+29366604145181,statustext,Arming denied: Resolve system health failures firs
+29366604240949,statustext,t	
+29366620913797,cmd_ack,400:1:16.727723
+29367621068631,statustext,Arming denied: Resolve system health failures firs
+29367621162837,statustext,t	
+29367639120984,cmd_ack,400:1:18.013272
+29368639286333,statustext,Arming denied: Resolve system health failures firs
+29368639394995,statustext,t	
+29368666814593,cmd_ack,400:1:27.484439
+29369666961484,statustext,Arming denied: Resolve system health failures firs
+29369667090839,statustext,t	
+29369699550324,cmd_ack,400:1:32.544733
+29370699710184,statustext,Arming denied: Resolve system health failures firs
+29370699801854,statustext,t	
+29370714690825,cmd_ack,400:1:14.950297
+29371714840164,statustext,Arming denied: Resolve system health failures firs
+29371714934360,statustext,t	
+29371739021153,cmd_ack,400:1:24.1305
+29372739178398,statustext,Arming denied: Resolve system health failures firs
+29372739359873,statustext,t	
+29372757404346,cmd_ack,400:1:18.185512
+29373757590485,statustext,Arming denied: Resolve system health failures firs
+29373757704491,statustext,t	
+29373778256208,cmd_ack,400:1:20.620876
+29374778410619,statustext,Arming denied: Resolve system health failures firs
+29374778432039,arm_failed,
+29374778464402,statustext,t	

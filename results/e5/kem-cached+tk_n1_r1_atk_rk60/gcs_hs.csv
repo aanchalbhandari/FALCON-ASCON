@@ -1,0 +1,16 @@
+uav,kind,mode,suite,t_ns,stage,proc_ns,result,err
+0,full,kem-cached+tk,K512-F512-ASCON,32117690167058,req,248760,ok,0
+0,full,kem-cached+tk,K512-F512-ASCON,32117713512511,m3,21258,ok,0
+0,resume,kem-cached+tk,K512-F512-ASCON,32177708791586,req,27861,ok,0
+0,resume,kem-cached+tk,K512-F512-ASCON,32177723132293,m3,9918,ok,0
+0,resume,kem-cached+tk,K512-F512-ASCON,32178009675970,req,1354,reject,-4
+0,resume,kem-cached+tk,K512-F512-ASCON,32227775304521,req,1306,reject,-3
+0,resume,kem-cached+tk,K512-F512-ASCON,32237694399651,req,44770,ok,0
+0,resume,kem-cached+tk,K512-F512-ASCON,32237707165336,m3,9602,ok,0
+0,resume,kem-cached+tk,K512-F512-ASCON,32237994876948,req,1360,reject,-4
+0,resume,kem-cached+tk,K512-F512-ASCON,32297698316836,req,35524,ok,0
+0,resume,kem-cached+tk,K512-F512-ASCON,32297711093003,m3,13047,ok,0
+0,resume,kem-cached+tk,K512-F512-ASCON,32297998780598,req,1766,reject,-4
+0,resume,kem-cached+tk,K512-F512-ASCON,32357699285989,req,38334,ok,0
+0,resume,kem-cached+tk,K512-F512-ASCON,32357710673425,m3,14440,ok,0
+0,resume,kem-cached+tk,K512-F512-ASCON,32357999736233,req,1826,reject,-4

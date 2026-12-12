@@ -1,0 +1,7 @@
+cfg,flight,keymismatch_s,km_detect_ms,km_recover_ms,km_recovered_by,km_up_lost_pkts,gcs_auth_fail,hs_ok,hs_total,app_mission_complete,app_max_hb_gap_ms
+kem-cached+tk,kem-cached+tk_n1_r0_rk60_km100,100.0,492.679788,521.491134,hint,24.0,23,6,6,True,2000.936402
+kem-cached+tk,kem-cached+tk_n1_r1_rk60_km100,100.0,493.665965,518.892837,hint,25.0,22,6,6,True,2008.972222
+kem-eph-cached+tkeph,kem-eph-cached+tkeph_n1_r0_rk60_km100,100.0,509.015461,562.918546,hint,25.0,23,6,6,True,2002.855167
+kem-eph-cached+tkeph,kem-eph-cached+tkeph_n1_r1_rk60_km100,100.0,492.531449,540.197746,hint,25.0,23,6,6,True,2002.699038
+sig-full,sig-full_n1_r0_rk60_km100,100.0,433.561433,1467.575067,hint,80.0,77,6,6,True,2999.896842
+sig-full,sig-full_n1_r1_rk60_km100,100.0,79.459338,233.83054,hint,29.0,28,6,6,True,2005.140809

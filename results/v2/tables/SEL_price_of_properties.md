@@ -1,0 +1,5 @@
+| policy   | best                                   | vs                          |   lat_clean_ratio |   lat_tail_ratio |   fail_rate_ratio |   l2_bytes_ratio |   uav_cpu_ratio |   gcs_cpu_ratio |   uav_cpu_avx2_ratio |
+|:---------|:---------------------------------------|:----------------------------|------------------:|-----------------:|------------------:|-----------------:|----------------:|----------------:|---------------------:|
+| P1       | kem-eph-cached + PSK+ML-KEM resumption | kem-cached + PSK resumption |              1.16 |             1.33 |             0.879 |             3.22 |            4.99 |            3.22 |                 3.71 |
+| P2       | sig-cached                             | kem-cached + PSK resumption |              1.31 |             1.96 |             0.972 |             4.59 |          253    |          234    |                25.8  |
+| P3       | sig-eph-cached                         | kem-cached + PSK resumption |              1.37 |             1.93 |             0.822 |             5.74 |          255    |          235    |                27.4  |

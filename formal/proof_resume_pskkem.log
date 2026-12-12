@@ -1,0 +1,1517 @@
+maude tool: '/home/yatin/tools/maude/maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory PQAKE_RESUME_PSKKEM] Theory loaded
+[Theory PQAKE_RESUME_PSKKEM] Theory translated
+[Theory PQAKE_RESUME_PSKKEM] Derivation checks started
+[Theory PQAKE_RESUME_PSKKEM] Derivation checks ended
+[Theory PQAKE_RESUME_PSKKEM] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory PQAKE_RESUME_PSKKEM
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: adec/2, aenc/2, fst/1, h/1, pair/2, pk/1, sdec/2, senc/2,
+           snd/1
+equations:
+    adec(aenc(x.1, pk(x.2)), x.2) = x.1,
+    fst(<x.1, x.2>) = x.1,
+    sdec(senc(x.1, x.2), x.2) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+restriction Equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction Inequality:
+  "∀ x #i. (Neq( x, x ) @ #i) ⇒ (⊥)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i. (Neq( x, x ) @ #i) ⇒ (⊥)"
+  */
+
+rule (modulo E) Issue:
+   [ Fr( ~tid ), Fr( ~rms ) ]
+  --[ Issued( $U, $G, ~tid, ~rms ), Neq( $U, $G ) ]->
+   [
+   UTicket( $U, $G, ~tid, ~rms ), GTicket( $G, $U, ~tid, ~rms ),
+   !Store( $G, ~tid, ~rms ), Out( ~tid )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) RevealTicketStore:
+   [ !Store( $G, tid, rms ) ] --[ RmsReveal( tid ) ]-> [ Out( rms ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) UAV_R1:
+   [ UTicket( $U, $G, tid, rms ), Fr( ~nU ), Fr( ~edk ) ]
+  --[ StartU( $U, $G, tid ) ]->
+   [
+   Out( <<'R1', $U, tid, ~nU, pk(~edk)>, 
+         senc(<'tag1', 'R1', $U, tid, ~nU, pk(~edk)>, h(<'k1', rms, tid>))>
+   ),
+   UAV_R1( $U, $G, tid, rms, ~nU,
+           <<'R1', $U, tid, ~nU, pk(~edk)>, 
+            senc(<'tag1', 'R1', $U, tid, ~nU, pk(~edk)>, h(<'k1', rms, tid>))>,
+           ~edk
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) GCS_R1:
+   [
+   In( <<'R1', U, tid, nU, epk>, tag1> ), GTicket( $G, U, tid, rms ),
+   Fr( ~ss ), Fr( ~nG )
+   ]
+  --[
+  Eq( sdec(tag1, h(<'k1', rms, tid>)), <'tag1', 'R1', U, tid, nU, epk> ),
+  Running_G( $G, U,
+             h(<'sk', 
+                h(<'RES', rms, nU, ~nG, ~ss, 
+                   h(<h(<<'R1', U, tid, nU, epk>, tag1>), 'R2', $G, ~nG, aenc(~ss, epk), $p
+                     >), 
+                   U, $G>)
+               >),
+             $p
+  ),
+  UseTicket( tid )
+  ]->
+   [
+   Out( <<'R2', $G, ~nG, aenc(~ss, epk), $p>, 
+         senc(<'gtag', 
+               h(<h(<<'R1', U, tid, nU, epk>, tag1>), 'R2', $G, ~nG, aenc(~ss, epk), $p
+                 >)
+              >,
+              h(<'gc', 
+                 h(<'RES', rms, nU, ~nG, ~ss, 
+                    h(<h(<<'R1', U, tid, nU, epk>, tag1>), 'R2', $G, ~nG, aenc(~ss, epk), $p
+                      >), 
+                    U, $G>)
+                >))
+        >
+   ),
+   GCS_R1( $G, U, tid,
+           h(<'RES', rms, nU, ~nG, ~ss, 
+              h(<h(<<'R1', U, tid, nU, epk>, tag1>), 'R2', $G, ~nG, aenc(~ss, epk), $p
+                >), 
+              U, $G>),
+           h(<h(<<'R1', U, tid, nU, epk>, tag1>), 'R2', $G, ~nG, aenc(~ss, epk), $p
+             >)
+   )
+   ]
+
+  /*
+  rule (modulo AC) GCS_R1:
+     [
+     In( <<'R1', U, tid, nU, epk>, tag1> ), GTicket( $G, U, tid, rms ),
+     Fr( ~ss ), Fr( ~nG )
+     ]
+    --[
+    Eq( z, <'tag1', 'R1', U, tid, nU, epk> ),
+    Running_G( $G, U,
+               h(<'sk', 
+                  h(<'RES', rms, nU, ~nG, ~ss, 
+                     h(<h(<<'R1', U, tid, nU, epk>, tag1>), 'R2', $G, ~nG, aenc(~ss, epk), $p
+                       >), 
+                     U, $G>)
+                 >),
+               $p
+    ),
+    UseTicket( tid )
+    ]->
+     [
+     Out( <<'R2', $G, ~nG, aenc(~ss, epk), $p>, 
+           senc(<'gtag', 
+                 h(<h(<<'R1', U, tid, nU, epk>, tag1>), 'R2', $G, ~nG, aenc(~ss, epk), $p
+                   >)
+                >,
+                h(<'gc', 
+                   h(<'RES', rms, nU, ~nG, ~ss, 
+                      h(<h(<<'R1', U, tid, nU, epk>, tag1>), 'R2', $G, ~nG, aenc(~ss, epk), $p
+                        >), 
+                      U, $G>)
+                  >))
+          >
+     ),
+     GCS_R1( $G, U, tid,
+             h(<'RES', rms, nU, ~nG, ~ss, 
+                h(<h(<<'R1', U, tid, nU, epk>, tag1>), 'R2', $G, ~nG, aenc(~ss, epk), $p
+                  >), 
+                U, $G>),
+             h(<h(<<'R1', U, tid, nU, epk>, tag1>), 'R2', $G, ~nG, aenc(~ss, epk), $p
+               >)
+     )
+     ]
+    variants (modulo AC)
+    1. rms   = rms.20
+       tag1  = tag1.21
+       tid   = tid.22
+       z     = sdec(tag1.21, h(<'k1', rms.20, tid.22>))
+    
+    2. rms   = rms.26
+       tag1  = senc(z.34, h(<'k1', rms.26, tid.28>))
+       tid   = tid.28
+       z     = z.34
+  */
+
+rule (modulo E) UAV_R2:
+   [
+   In( <<'R2', $G, nG, ct, p>, tag> ),
+   UAV_R1( $U, $G, tid, rms, ~nU, r1, edk )
+   ]
+  --[
+  Eq( sdec(tag,
+           h(<'gc', 
+              h(<'RES', rms, ~nU, nG, adec(ct, edk), h(<h(r1), 'R2', $G, nG, ct, p>), 
+                 $U, $G>)
+             >)),
+      <'gtag', h(<h(r1), 'R2', $G, nG, ct, p>)>
+  ),
+  Commit_U( $U, $G,
+            h(<'sk', 
+               h(<'RES', rms, ~nU, nG, adec(ct, edk), h(<h(r1), 'R2', $G, nG, ct, p>), 
+                  $U, $G>)
+              >),
+            p, tid
+  ),
+  Running_U( $U, $G,
+             h(<'sk', 
+                h(<'RES', rms, ~nU, nG, adec(ct, edk), h(<h(r1), 'R2', $G, nG, ct, p>), 
+                   $U, $G>)
+               >)
+  ),
+  SecretU( $U, $G,
+           h(<'sk', 
+              h(<'RES', rms, ~nU, nG, adec(ct, edk), h(<h(r1), 'R2', $G, nG, ct, p>), 
+                 $U, $G>)
+             >),
+           tid
+  )
+  ]->
+   [
+   Out( <'M3', $U, 
+         senc(<'M3', h(<h(r1), 'R2', $G, nG, ct, p>)>,
+              h(<'kc', 
+                 h(<'RES', rms, ~nU, nG, adec(ct, edk), h(<h(r1), 'R2', $G, nG, ct, p>), 
+                    $U, $G>)
+                >))
+        >
+   )
+   ]
+
+  /*
+  rule (modulo AC) UAV_R2:
+     [
+     In( <<'R2', $G, nG, ct, p>, tag> ),
+     UAV_R1( $U, $G, tid, rms, ~nU, r1, edk )
+     ]
+    --[
+    Eq( z.1, <'gtag', h(<h(r1), 'R2', $G, nG, ct, p>)> ),
+    Commit_U( $U, $G,
+              h(<'sk', 
+                 h(<'RES', rms, ~nU, nG, z, h(<h(r1), 'R2', $G, nG, ct, p>), $U, $G>)>),
+              p, tid
+    ),
+    Running_U( $U, $G,
+               h(<'sk', 
+                  h(<'RES', rms, ~nU, nG, z, h(<h(r1), 'R2', $G, nG, ct, p>), $U, $G>)>)
+    ),
+    SecretU( $U, $G,
+             h(<'sk', 
+                h(<'RES', rms, ~nU, nG, z, h(<h(r1), 'R2', $G, nG, ct, p>), $U, $G>)>),
+             tid
+    )
+    ]->
+     [
+     Out( <'M3', $U, 
+           senc(<'M3', h(<h(r1), 'R2', $G, nG, ct, p>)>,
+                h(<'kc', 
+                   h(<'RES', rms, ~nU, nG, z, h(<h(r1), 'R2', $G, nG, ct, p>), $U, $G>)>))
+          >
+     )
+     ]
+    variants (modulo AC)
+    1. $G    = $G.28
+       $U    = $U.29
+       ~nU   = ~nU.30
+       ct    = ct.31
+       edk   = edk.32
+       nG    = nG.33
+       p     = p.34
+       r1    = r1.35
+       rms   = rms.36
+       tag   = tag.37
+       z     = adec(ct.31, edk.32)
+       z.1   = sdec(tag.37,
+                    h(<'gc', 
+                       h(<'RES', rms.36, ~nU.30, nG.33, adec(ct.31, edk.32), 
+                          h(<h(r1.35), 'R2', $G.28, nG.33, ct.31, p.34>), $U.29, $G.28>)
+                      >))
+    
+    2. $G    = $G.34
+       $U    = $U.35
+       ~nU   = ~nU.36
+       ct    = aenc(z.49, pk(edk.38))
+       edk   = edk.38
+       nG    = nG.39
+       p     = p.40
+       r1    = r1.41
+       rms   = rms.42
+       tag   = tag.43
+       z     = z.49
+       z.1   = sdec(tag.43,
+                    h(<'gc', 
+                       h(<'RES', rms.42, ~nU.36, nG.39, z.49, 
+                          h(<h(r1.41), 'R2', $G.34, nG.39, aenc(z.49, pk(edk.38)), p.40>), $U.35, 
+                          $G.34>)
+                      >))
+    
+    3. $G    = $G.35
+       $U    = $U.36
+       ~nU   = ~nU.37
+       ct    = ct.38
+       edk   = edk.39
+       nG    = nG.40
+       p     = p.41
+       r1    = r1.42
+       rms   = rms.43
+       tag   = senc(z.51,
+                    h(<'gc', 
+                       h(<'RES', rms.43, ~nU.37, nG.40, adec(ct.38, edk.39), 
+                          h(<h(r1.42), 'R2', $G.35, nG.40, ct.38, p.41>), $U.36, $G.35>)
+                      >))
+       z     = adec(ct.38, edk.39)
+       z.1   = z.51
+    
+    4. $G    = $G.35
+       $U    = $U.36
+       ~nU   = ~nU.37
+       ct    = aenc(z.50, pk(edk.39))
+       edk   = edk.39
+       nG    = nG.40
+       p     = p.41
+       r1    = r1.42
+       rms   = rms.43
+       tag   = senc(z.51,
+                    h(<'gc', 
+                       h(<'RES', rms.43, ~nU.37, nG.40, z.50, 
+                          h(<h(r1.42), 'R2', $G.35, nG.40, aenc(z.50, pk(edk.39)), p.41>), $U.36, 
+                          $G.35>)
+                      >))
+       z     = z.50
+       z.1   = z.51
+  */
+
+rule (modulo E) GCS_M3:
+   [ In( <'M3', U, c3> ), GCS_R1( $G, U, tid, K, th ) ]
+  --[
+  Eq( sdec(c3, h(<'kc', K>)), <'M3', th> ),
+  Commit_G( $G, U, h(<'sk', K>), tid ), SecretG( $G, U, h(<'sk', K>), tid )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) GCS_M3:
+     [ In( <'M3', U, c3> ), GCS_R1( $G, U, tid, K, th ) ]
+    --[
+    Eq( z, <'M3', th> ), Commit_G( $G, U, h(<'sk', K>), tid ),
+    SecretG( $G, U, h(<'sk', K>), tid )
+    ]->
+     [ ]
+    variants (modulo AC)
+    1. K     = K.12
+       c3    = c3.14
+       z     = sdec(c3.14, h(<'kc', K.12>))
+    
+    2. K     = K.16
+       c3    = senc(z.22, h(<'kc', K.16>))
+       z     = z.22
+  */
+
+lemma executable:
+  exists-trace
+  "∃ G U k p t #i #j.
+    ((Commit_G( G, U, k, t ) @ #i) ∧ (Commit_U( U, G, k, p, t ) @ #j)) ∧
+    (¬(∃ x #r. RmsReveal( x ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ G U k p t #i #j.
+  (Commit_G( G, U, k, t ) @ #i) ∧ (Commit_U( U, G, k, p, t ) @ #j)
+ ∧
+  ∀ x #r. (RmsReveal( x ) @ #r) ⇒ ⊥"
+*/
+simplify
+solve( GCS_R1( $G, $U, t,
+               h(<'RES', rms, ~nU, nG, z, h(<h(r1), 'R2', $G, nG, ct, p>), $U, $G>), th
+       ) ▶₁ #i )
+  case GCS_R1
+  solve( UAV_R1( $U, $G, ~tid, ~rms, ~nU,
+                 <<'R1', $U, ~tid, ~nU, pk(edk)>, 
+                  senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(edk)>, h(<'k1', ~rms, ~tid>))>,
+                 edk
+         ) ▶₁ #j )
+    case UAV_R1
+    solve( !KU( ~tid ) @ #vk.21 )
+      case Issue
+      solve( !KU( ~nU ) @ #vk.23 )
+        case UAV_R1_case_1
+        solve( !KU( ~nG ) @ #vk.17 )
+          case GCS_R1
+          solve( !KU( senc(<'M3', 
+                            h(<
+                               h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                  senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                               'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>)
+                           >,
+                           h(<'kc', 
+                              h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                                 h(<
+                                    h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                       senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))
+                                      >), 
+                                    'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                                 $U, $G>)
+                             >))
+                 ) @ #vk.12 )
+            case UAV_R2
+            solve( !KU( senc(<'gtag', 
+                              h(<
+                                 h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                    senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                                 'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>)
+                             >,
+                             h(<'gc', 
+                                h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                                   h(<
+                                      h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                         senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))
+                                        >), 
+                                      'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                                   $U, $G>)
+                               >))
+                   ) @ #vk.22 )
+              case GCS_R1
+              solve( !KU( senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>,
+                               h(<'k1', ~rms, ~tid>))
+                     ) @ #vk.25 )
+                case UAV_R1
+                solve( !KU( aenc(~ss, pk(~edk)) ) @ #vk.22 )
+                  case GCS_R1
+                  solve( !KU( pk(~edk) ) @ #vk.25 )
+                    case UAV_R1
+                    SOLVED // trace found
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma secrecy_UAV:
+  all-traces
+  "∀ U G k t #i.
+    (SecretU( U, G, k, t ) @ #i) ⇒
+    ((¬(∃ #j. K( k ) @ #j)) ∨ (∃ #r. RmsReveal( t ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k t #i.
+  (SecretU( U, G, k, t ) @ #i)
+ ∧
+  (∃ #j. (K( k ) @ #j)) ∧ (∀ #r. (RmsReveal( t ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( UAV_R1( $U, $G, t, rms, ~nU, r1, edk ) ▶₁ #i )
+  case UAV_R1
+  solve( splitEqs(0) )
+    case split_case_1
+    solve( !KU( senc(<'gtag', 
+                      h(<
+                         h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                            senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, nG, ct, p>)
+                     >,
+                     h(<'gc', 
+                        h(<'RES', ~rms, ~nU, nG, adec(ct, ~edk), 
+                           h(<
+                              h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, nG, ct, p>), 
+                           $U, $G>)
+                       >))
+           ) @ #vk.10 )
+      case c_senc
+      solve( !KU( h(<'sk', 
+                     h(<'RES', ~rms, ~nU, nG, adec(ct, ~edk), 
+                        h(<
+                           h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                              senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                           'R2', $G, nG, ct, p>), 
+                        $U, $G>)
+                    >)
+             ) @ #vk.11 )
+        case c_h
+        solve( !KU( h(<'gc', 
+                       h(<'RES', ~rms, ~nU, nG, adec(ct, ~edk), 
+                          h(<
+                             h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                             'R2', $G, nG, ct, p>), 
+                          $U, $G>)
+                      >)
+               ) @ #vk.13 )
+          case c_h
+          solve( !KU( h(<
+                         h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                            senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, nG, ct, p>)
+                 ) @ #vk.15 )
+            case GCS_R1
+            by contradiction /* non-normal terms */
+          next
+            case UAV_R2
+            by contradiction /* cyclic */
+          next
+            case c_h
+            solve( !KU( h(<'RES', ~rms, ~nU, nG, adec(ct, ~edk), 
+                           h(<
+                              h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, nG, ct, p>), 
+                           $U, $G>)
+                   ) @ #vk.19 )
+              case c_h
+              solve( !KU( ~rms ) @ #vk.29 )
+                case RevealTicketStore
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case split_case_2
+    solve( !KU( senc(<'gtag', 
+                      h(<
+                         h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                            senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, nG, aenc(z, pk(~edk)), p>)
+                     >,
+                     h(<'gc', 
+                        h(<'RES', ~rms, ~nU, nG, z, 
+                           h(<
+                              h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, nG, aenc(z, pk(~edk)), p>), 
+                           $U, $G>)
+                       >))
+           ) @ #vk.10 )
+      case GCS_R1
+      solve( !KU( h(<'sk', 
+                     h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                        h(<
+                           h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                              senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                           'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                        $U, $G>)
+                    >)
+             ) @ #vk.11 )
+        case c_h
+        solve( !KU( h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                       h(<
+                          h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                             senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                          'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                       $U, $G>)
+               ) @ #vk.25 )
+          case c_h
+          solve( !KU( ~rms ) @ #vk.32 )
+            case RevealTicketStore
+            by contradiction /* from formulas */
+          qed
+        qed
+      qed
+    next
+      case c_senc
+      solve( !KU( h(<'sk', 
+                     h(<'RES', ~rms, ~nU, nG, z, 
+                        h(<
+                           h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                              senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                           'R2', $G, nG, aenc(z, pk(~edk)), p>), 
+                        $U, $G>)
+                    >)
+             ) @ #vk.11 )
+        case c_h
+        solve( !KU( aenc(z, pk(~edk)) ) @ #vk.10 )
+          case GCS_R1
+          solve( !KU( h(<'gc', 
+                         h(<'RES', ~rms, ~nU, nG, ~ss, 
+                            h(<
+                               h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                  senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                               'R2', $G, nG, aenc(~ss, pk(~edk)), p>), 
+                            $U, $G>)
+                        >)
+                 ) @ #vk.13 )
+            case c_h
+            solve( !KU( h(<
+                           h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                              senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                           'R2', $G, nG, aenc(~ss, pk(~edk)), p>)
+                   ) @ #vk.15 )
+              case GCS_R1
+              solve( !KU( h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                             h(<
+                                h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                   senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                                'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                             $U, $G>)
+                     ) @ #vk.18 )
+                case c_h
+                by contradiction /* cyclic */
+              qed
+            next
+              case UAV_R2
+              by contradiction /* cyclic */
+            next
+              case c_h
+              solve( !KU( h(<'RES', ~rms, ~nU, nG, ~ss, 
+                             h(<
+                                h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                   senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                                'R2', $G, nG, aenc(~ss, pk(~edk)), p>), 
+                             $U, $G>)
+                     ) @ #vk.19 )
+                case c_h
+                solve( !KU( ~rms ) @ #vk.40 )
+                  case RevealTicketStore
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          qed
+        next
+          case c_aenc
+          solve( !KU( h(<'gc', 
+                         h(<'RES', ~rms, ~nU, nG, z, 
+                            h(<
+                               h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                  senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                               'R2', $G, nG, aenc(z, pk(~edk)), p>), 
+                            $U, $G>)
+                        >)
+                 ) @ #vk.13 )
+            case c_h
+            solve( !KU( h(<
+                           h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                              senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                           'R2', $G, nG, aenc(z, pk(~edk)), p>)
+                   ) @ #vk.15 )
+              case GCS_R1
+              solve( !KU( ~ss ) @ #vk.20 )
+                case GCS_R1
+                by solve( !KU( ~edk ) @ #vk.33 )
+              qed
+            next
+              case UAV_R2
+              by contradiction /* cyclic */
+            next
+              case c_h
+              solve( !KU( h(<'RES', ~rms, ~nU, nG, z, 
+                             h(<
+                                h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                   senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                                'R2', $G, nG, aenc(z, pk(~edk)), p>), 
+                             $U, $G>)
+                     ) @ #vk.19 )
+                case c_h
+                solve( !KU( ~rms ) @ #vk.32 )
+                  case RevealTicketStore
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma secrecy_GCS:
+  all-traces
+  "∀ G U k t #i.
+    (SecretG( G, U, k, t ) @ #i) ⇒
+    ((¬(∃ #j. K( k ) @ #j)) ∨ (∃ #r. RmsReveal( t ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ G U k t #i.
+  (SecretG( G, U, k, t ) @ #i)
+ ∧
+  (∃ #j. (K( k ) @ #j)) ∧ (∀ #r. (RmsReveal( t ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( GCS_R1( $G, U, t, K, th ) ▶₁ #i )
+  case GCS_R1
+  solve( !KU( senc(<'M3', 
+                    h(<
+                       h(<<'R1', $U, ~tid, nU, epk>, 
+                          senc(<'tag1', 'R1', $U, ~tid, nU, epk>, h(<'k1', ~rms, ~tid>))>), 
+                       'R2', $G, ~nG, aenc(~ss, epk), $p>)
+                   >,
+                   h(<'kc', 
+                      h(<'RES', ~rms, nU, ~nG, ~ss, 
+                         h(<
+                            h(<<'R1', $U, ~tid, nU, epk>, 
+                               senc(<'tag1', 'R1', $U, ~tid, nU, epk>, h(<'k1', ~rms, ~tid>))>), 
+                            'R2', $G, ~nG, aenc(~ss, epk), $p>), 
+                         $U, $G>)
+                     >))
+         ) @ #vk.5 )
+    case UAV_R2
+    solve( !KU( h(<'sk', 
+                   h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                      h(<
+                         h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                            senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                      $U, $G>)
+                  >)
+           ) @ #vk.7 )
+      case c_h
+      solve( !KU( h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                     h(<
+                        h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                           senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                        'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                     $U, $G>)
+             ) @ #vk.29 )
+        case c_h
+        solve( !KU( ~rms ) @ #vk.36 )
+          case RevealTicketStore
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  next
+    case c_senc
+    solve( !KU( h(<'sk', 
+                   h(<'RES', ~rms, nU, ~nG, ~ss, 
+                      h(<
+                         h(<<'R1', $U, ~tid, nU, epk>, 
+                            senc(<'tag1', 'R1', $U, ~tid, nU, epk>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, ~nG, aenc(~ss, epk), $p>), 
+                      $U, $G>)
+                  >)
+           ) @ #vk.8 )
+      case c_h
+      solve( !KU( senc(<'tag1', 'R1', $U, ~tid, nU, epk>,
+                       h(<'k1', ~rms, ~tid>))
+             ) @ #vk.16 )
+        case UAV_R1
+        solve( !KU( h(<'kc', 
+                       h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                          h(<
+                             h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                             'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                          $U, $G>)
+                      >)
+               ) @ #vk.17 )
+          case c_h
+          solve( !KU( h(<
+                         h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                            senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>)
+                 ) @ #vk.18 )
+            case GCS_R1
+            solve( !KU( h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                           h(<
+                              h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                           $U, $G>)
+                   ) @ #vk.21 )
+              case c_h
+              solve( !KU( ~rms ) @ #vk.31 )
+                case RevealTicketStore
+                by contradiction /* from formulas */
+              qed
+            qed
+          next
+            case UAV_R2
+            solve( !KU( h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                           h(<
+                              h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                           $U, $G>)
+                   ) @ #vk.21 )
+              case c_h
+              by contradiction /* cyclic */
+            qed
+          next
+            case c_h
+            solve( !KU( h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                           h(<
+                              h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                           $U, $G>)
+                   ) @ #vk.21 )
+              case c_h
+              solve( !KU( ~rms ) @ #vk.42 )
+                case RevealTicketStore
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      next
+        case c_senc
+        solve( !KU( h(<'kc', 
+                       h(<'RES', ~rms, nU, ~nG, ~ss, 
+                          h(<
+                             h(<<'R1', $U, ~tid, nU, epk>, 
+                                senc(<'tag1', 'R1', $U, ~tid, nU, epk>, h(<'k1', ~rms, ~tid>))>), 
+                             'R2', $G, ~nG, aenc(~ss, epk), $p>), 
+                          $U, $G>)
+                      >)
+               ) @ #vk.18 )
+          case c_h
+          solve( !KU( h(<
+                         h(<<'R1', $U, ~tid, nU, epk>, 
+                            senc(<'tag1', 'R1', $U, ~tid, nU, epk>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, ~nG, aenc(~ss, epk), $p>)
+                 ) @ #vk.19 )
+            case GCS_R1
+            solve( !KU( h(<'RES', ~rms, nU, ~nG, ~ss, 
+                           h(<
+                              h(<<'R1', $U, ~tid, nU, epk>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, nU, epk>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, ~nG, aenc(~ss, epk), $p>), 
+                           $U, $G>)
+                   ) @ #vk.22 )
+              case c_h
+              solve( !KU( ~rms ) @ #vk.34 )
+                case RevealTicketStore
+                by contradiction /* from formulas */
+              qed
+            qed
+          next
+            case UAV_R2
+            solve( !KU( h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                           h(<
+                              h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                           $U, $G>)
+                   ) @ #vk.22 )
+              case c_h
+              by contradiction /* cyclic */
+            qed
+          next
+            case c_h
+            solve( !KU( h(<'RES', ~rms, nU, ~nG, ~ss, 
+                           h(<
+                              h(<<'R1', $U, ~tid, nU, epk>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, nU, epk>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, ~nG, aenc(~ss, epk), $p>), 
+                           $U, $G>)
+                   ) @ #vk.22 )
+              case c_h
+              solve( !KU( ~rms ) @ #vk.45 )
+                case RevealTicketStore
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma injective_agreement_GCS_on_UAV:
+  all-traces
+  "∀ G U k t #i.
+    (Commit_G( G, U, k, t ) @ #i) ⇒
+    (((∃ #j. (Running_U( U, G, k ) @ #j) ∧ (#j < #i)) ∧
+      (¬(∃ G2 U2 t2 #i2. (Commit_G( G2, U2, k, t2 ) @ #i2) ∧ (¬(#i2 = #i))))) ∨
+     (∃ #r. RmsReveal( t ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ G U k t #i.
+  (Commit_G( G, U, k, t ) @ #i)
+ ∧
+  (((∀ #j. (Running_U( U, G, k ) @ #j) ⇒ ¬(#j < #i)) ∨
+    (∃ G2 U2 t2 #i2. (Commit_G( G2, U2, k, t2 ) @ #i2) ∧ ¬(#i2 = #i)))) ∧
+  (∀ #r. (RmsReveal( t ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( (∀ #j. (Running_U( U, $G, h(<'sk', K>) ) @ #j) ⇒ ¬(#j < #i))  ∥
+       (∃ G2 U2 t2 #i2.
+         (Commit_G( G2, U2, h(<'sk', K>), t2 ) @ #i2) ∧ ¬(#i2 = #i)) )
+  case case_1
+  solve( GCS_R1( $G, U, t, K, th ) ▶₁ #i )
+    case GCS_R1
+    solve( !KU( senc(<'M3', 
+                      h(<
+                         h(<<'R1', $U, ~tid, nU, epk>, 
+                            senc(<'tag1', 'R1', $U, ~tid, nU, epk>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, ~nG, aenc(~ss, epk), $p>)
+                     >,
+                     h(<'kc', 
+                        h(<'RES', ~rms, nU, ~nG, ~ss, 
+                           h(<
+                              h(<<'R1', $U, ~tid, nU, epk>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, nU, epk>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, ~nG, aenc(~ss, epk), $p>), 
+                           $U, $G>)
+                       >))
+           ) @ #vk.5 )
+      case UAV_R2
+      by contradiction /* from formulas */
+    next
+      case c_senc
+      solve( !KU( senc(<'tag1', 'R1', $U, ~tid, nU, epk>,
+                       h(<'k1', ~rms, ~tid>))
+             ) @ #vk.15 )
+        case UAV_R1
+        solve( !KU( h(<'kc', 
+                       h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                          h(<
+                             h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                             'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                          $U, $G>)
+                      >)
+               ) @ #vk.16 )
+          case c_h
+          solve( !KU( h(<
+                         h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                            senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>)
+                 ) @ #vk.17 )
+            case GCS_R1
+            solve( !KU( h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                           h(<
+                              h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                           $U, $G>)
+                   ) @ #vk.20 )
+              case c_h
+              solve( !KU( ~rms ) @ #vk.28 )
+                case RevealTicketStore
+                by contradiction /* from formulas */
+              qed
+            qed
+          next
+            case UAV_R2
+            by contradiction /* from formulas */
+          next
+            case c_h
+            solve( !KU( h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                           h(<
+                              h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                           $U, $G>)
+                   ) @ #vk.20 )
+              case c_h
+              solve( !KU( ~rms ) @ #vk.39 )
+                case RevealTicketStore
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      next
+        case c_senc
+        solve( !KU( h(<'kc', 
+                       h(<'RES', ~rms, nU, ~nG, ~ss, 
+                          h(<
+                             h(<<'R1', $U, ~tid, nU, epk>, 
+                                senc(<'tag1', 'R1', $U, ~tid, nU, epk>, h(<'k1', ~rms, ~tid>))>), 
+                             'R2', $G, ~nG, aenc(~ss, epk), $p>), 
+                          $U, $G>)
+                      >)
+               ) @ #vk.17 )
+          case c_h
+          solve( !KU( h(<
+                         h(<<'R1', $U, ~tid, nU, epk>, 
+                            senc(<'tag1', 'R1', $U, ~tid, nU, epk>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, ~nG, aenc(~ss, epk), $p>)
+                 ) @ #vk.18 )
+            case GCS_R1
+            solve( !KU( h(<'k1', ~rms, ~tid>) ) @ #vk.19 )
+              case c_h
+              solve( !KU( ~rms ) @ #vk.28 )
+                case RevealTicketStore
+                by contradiction /* from formulas */
+              qed
+            qed
+          next
+            case UAV_R2
+            by contradiction /* from formulas */
+          next
+            case c_h
+            solve( !KU( h(<'k1', ~rms, ~tid>) ) @ #vk.19 )
+              case c_h
+              solve( !KU( ~rms ) @ #vk.38 )
+                case RevealTicketStore
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+next
+  case case_2
+  solve( (#i2 < #i)  ∥ (#i < #i2) )
+    case case_1
+    solve( GCS_R1( $G, U, t, K, th ) ▶₁ #i )
+      case GCS_R1
+      solve( GCS_R1( $G.1, U2, t2,
+                     h(<'RES', ~rms, nU, ~nG, ~ss, 
+                        h(<
+                           h(<<'R1', $U, ~tid, nU, epk>, 
+                              senc(<'tag1', 'R1', $U, ~tid, nU, epk>, h(<'k1', ~rms, ~tid>))>), 
+                           'R2', $G, ~nG, aenc(~ss, epk), $p>), 
+                        $U, $G>),
+                     th
+             ) ▶₁ #i2 )
+        case GCS_R1
+        by contradiction /* cyclic */
+      qed
+    qed
+  next
+    case case_2
+    solve( GCS_R1( $G, U, t, K, th ) ▶₁ #i )
+      case GCS_R1
+      solve( GCS_R1( $G.1, U2, t2,
+                     h(<'RES', ~rms, nU, ~nG, ~ss, 
+                        h(<
+                           h(<<'R1', $U, ~tid, nU, epk>, 
+                              senc(<'tag1', 'R1', $U, ~tid, nU, epk>, h(<'k1', ~rms, ~tid>))>), 
+                           'R2', $G, ~nG, aenc(~ss, epk), $p>), 
+                        $U, $G>),
+                     th
+             ) ▶₁ #i2 )
+        case GCS_R1
+        by contradiction /* cyclic */
+      qed
+    qed
+  qed
+qed
+
+lemma ticket_single_use:
+  all-traces
+  "∀ t #i #j. ((UseTicket( t ) @ #i) ∧ (UseTicket( t ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ t #i #j. (UseTicket( t ) @ #i) ∧ (UseTicket( t ) @ #j) ∧ ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( GTicket( $G, U, t, rms ) ▶₁ #i )
+    case Issue
+    solve( GTicket( $G.1, U.1, ~tid, rms.1 ) ▶₁ #j )
+      case Issue
+      by contradiction /* cyclic */
+    qed
+  qed
+next
+  case case_2
+  solve( GTicket( $G, U, t, rms ) ▶₁ #i )
+    case Issue
+    solve( GTicket( $G.1, U.1, ~tid, rms.1 ) ▶₁ #j )
+      case Issue
+      by contradiction /* cyclic */
+    qed
+  qed
+qed
+
+lemma agreement_UAV_on_GCS_key_and_params:
+  all-traces
+  "∀ U G k p t #i.
+    (Commit_U( U, G, k, p, t ) @ #i) ⇒
+    ((∃ #j. (Running_G( G, U, k, p ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #r. RmsReveal( t ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k p t #i.
+  (Commit_U( U, G, k, p, t ) @ #i)
+ ∧
+  (∀ #j. (Running_G( G, U, k, p ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (RmsReveal( t ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( UAV_R1( $U, $G, t, rms, ~nU, r1, edk ) ▶₁ #i )
+  case UAV_R1
+  solve( splitEqs(0) )
+    case split_case_1
+    solve( !KU( senc(<'gtag', 
+                      h(<
+                         h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                            senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, nG, ct, p>)
+                     >,
+                     h(<'gc', 
+                        h(<'RES', ~rms, ~nU, nG, adec(ct, ~edk), 
+                           h(<
+                              h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, nG, ct, p>), 
+                           $U, $G>)
+                       >))
+           ) @ #vk.10 )
+      case c_senc
+      solve( !KU( h(<'gc', 
+                     h(<'RES', ~rms, ~nU, nG, adec(ct, ~edk), 
+                        h(<
+                           h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                              senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                           'R2', $G, nG, ct, p>), 
+                        $U, $G>)
+                    >)
+             ) @ #vk.12 )
+        case c_h
+        solve( !KU( h(<
+                       h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                          senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                       'R2', $G, nG, ct, p>)
+               ) @ #vk.14 )
+          case GCS_R1
+          by contradiction /* non-normal terms */
+        next
+          case UAV_R2
+          by contradiction /* cyclic */
+        next
+          case c_h
+          solve( !KU( h(<'RES', ~rms, ~nU, nG, adec(ct, ~edk), 
+                         h(<
+                            h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                               senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                            'R2', $G, nG, ct, p>), 
+                         $U, $G>)
+                 ) @ #vk.18 )
+            case c_h
+            solve( !KU( ~rms ) @ #vk.26 )
+              case RevealTicketStore
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case split_case_2
+    solve( !KU( senc(<'gtag', 
+                      h(<
+                         h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                            senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, nG, aenc(z, pk(~edk)), p>)
+                     >,
+                     h(<'gc', 
+                        h(<'RES', ~rms, ~nU, nG, z, 
+                           h(<
+                              h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, nG, aenc(z, pk(~edk)), p>), 
+                           $U, $G>)
+                       >))
+           ) @ #vk.10 )
+      case GCS_R1
+      by contradiction /* from formulas */
+    next
+      case c_senc
+      solve( !KU( aenc(z, pk(~edk)) ) @ #vk.9 )
+        case GCS_R1
+        solve( !KU( h(<'gc', 
+                       h(<'RES', ~rms, ~nU, nG, ~ss, 
+                          h(<
+                             h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                             'R2', $G, nG, aenc(~ss, pk(~edk)), p>), 
+                          $U, $G>)
+                      >)
+               ) @ #vk.12 )
+          case c_h
+          solve( !KU( h(<
+                         h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                            senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, nG, aenc(~ss, pk(~edk)), p>)
+                 ) @ #vk.14 )
+            case GCS_R1
+            by contradiction /* from formulas */
+          next
+            case UAV_R2
+            by contradiction /* cyclic */
+          next
+            case c_h
+            solve( !KU( senc(<'tag1', 'R1', $U.1, ~tid.1, nU.1, pk(~edk)>,
+                             h(<'k1', ~rms.1, ~tid.1>))
+                   ) @ #vk.26 )
+              case UAV_R1
+              solve( !KU( h(<'RES', ~rms, ~nU, nG, ~ss, 
+                             h(<
+                                h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                   senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                                'R2', $G, nG, aenc(~ss, pk(~edk)), p>), 
+                             $U, $G>)
+                     ) @ #vk.29 )
+                case c_h
+                solve( !KU( ~rms ) @ #vk.38 )
+                  case RevealTicketStore
+                  by contradiction /* from formulas */
+                qed
+              qed
+            next
+              case c_senc
+              solve( !KU( h(<'RES', ~rms, ~nU, nG, ~ss, 
+                             h(<
+                                h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                   senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                                'R2', $G, nG, aenc(~ss, pk(~edk)), p>), 
+                             $U, $G>)
+                     ) @ #vk.30 )
+                case c_h
+                solve( !KU( ~rms ) @ #vk.40 )
+                  case RevealTicketStore
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          qed
+        qed
+      next
+        case c_aenc
+        solve( !KU( h(<'gc', 
+                       h(<'RES', ~rms, ~nU, nG, z, 
+                          h(<
+                             h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                             'R2', $G, nG, aenc(z, pk(~edk)), p>), 
+                          $U, $G>)
+                      >)
+               ) @ #vk.12 )
+          case c_h
+          solve( !KU( h(<
+                         h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                            senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, nG, aenc(z, pk(~edk)), p>)
+                 ) @ #vk.14 )
+            case GCS_R1
+            by contradiction /* from formulas */
+          next
+            case UAV_R2
+            by contradiction /* cyclic */
+          next
+            case c_h
+            solve( !KU( h(<'RES', ~rms, ~nU, nG, z, 
+                           h(<
+                              h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, nG, aenc(z, pk(~edk)), p>), 
+                           $U, $G>)
+                   ) @ #vk.20 )
+              case c_h
+              solve( !KU( ~rms ) @ #vk.29 )
+                case RevealTicketStore
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma forward_secrecy_vs_ticket_store:
+  all-traces
+  "∀ U G k t #i.
+    (SecretU( U, G, k, t ) @ #i) ⇒
+    ((¬(∃ #j. K( k ) @ #j)) ∨ (∃ #r. (RmsReveal( t ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U G k t #i.
+  (SecretU( U, G, k, t ) @ #i)
+ ∧
+  (∃ #j. (K( k ) @ #j)) ∧ (∀ #r. (RmsReveal( t ) @ #r) ⇒ ¬(#r < #i))"
+*/
+simplify
+solve( UAV_R1( $U, $G, t, rms, ~nU, r1, edk ) ▶₁ #i )
+  case UAV_R1
+  solve( splitEqs(0) )
+    case split_case_1
+    solve( !KU( senc(<'gtag', 
+                      h(<
+                         h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                            senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, nG, ct, p>)
+                     >,
+                     h(<'gc', 
+                        h(<'RES', ~rms, ~nU, nG, adec(ct, ~edk), 
+                           h(<
+                              h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, nG, ct, p>), 
+                           $U, $G>)
+                       >))
+           ) @ #vk.10 )
+      case c_senc
+      solve( !KU( h(<'sk', 
+                     h(<'RES', ~rms, ~nU, nG, adec(ct, ~edk), 
+                        h(<
+                           h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                              senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                           'R2', $G, nG, ct, p>), 
+                        $U, $G>)
+                    >)
+             ) @ #vk.11 )
+        case c_h
+        solve( !KU( h(<'gc', 
+                       h(<'RES', ~rms, ~nU, nG, adec(ct, ~edk), 
+                          h(<
+                             h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                             'R2', $G, nG, ct, p>), 
+                          $U, $G>)
+                      >)
+               ) @ #vk.13 )
+          case c_h
+          solve( !KU( h(<
+                         h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                            senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, nG, ct, p>)
+                 ) @ #vk.15 )
+            case GCS_R1
+            by contradiction /* non-normal terms */
+          next
+            case UAV_R2
+            by contradiction /* cyclic */
+          next
+            case c_h
+            solve( !KU( h(<'RES', ~rms, ~nU, nG, adec(ct, ~edk), 
+                           h(<
+                              h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, nG, ct, p>), 
+                           $U, $G>)
+                   ) @ #vk.19 )
+              case c_h
+              solve( !KU( ~rms ) @ #vk.29 )
+                case RevealTicketStore
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case split_case_2
+    solve( !KU( senc(<'gtag', 
+                      h(<
+                         h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                            senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                         'R2', $G, nG, aenc(z, pk(~edk)), p>)
+                     >,
+                     h(<'gc', 
+                        h(<'RES', ~rms, ~nU, nG, z, 
+                           h(<
+                              h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                 senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                              'R2', $G, nG, aenc(z, pk(~edk)), p>), 
+                           $U, $G>)
+                       >))
+           ) @ #vk.10 )
+      case GCS_R1
+      solve( !KU( h(<'sk', 
+                     h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                        h(<
+                           h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                              senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                           'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                        $U, $G>)
+                    >)
+             ) @ #vk.11 )
+        case c_h
+        solve( !KU( h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                       h(<
+                          h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                             senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                          'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                       $U, $G>)
+               ) @ #vk.25 )
+          case c_h
+          solve( !KU( ~rms ) @ #vk.32 )
+            case RevealTicketStore
+            solve( !KU( ~ss ) @ #vk.35 )
+              case GCS_R1
+              by solve( !KU( ~edk ) @ #vk.37 )
+            qed
+          qed
+        qed
+      qed
+    next
+      case c_senc
+      solve( !KU( h(<'sk', 
+                     h(<'RES', ~rms, ~nU, nG, z, 
+                        h(<
+                           h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                              senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                           'R2', $G, nG, aenc(z, pk(~edk)), p>), 
+                        $U, $G>)
+                    >)
+             ) @ #vk.11 )
+        case c_h
+        solve( !KU( aenc(z, pk(~edk)) ) @ #vk.10 )
+          case GCS_R1
+          solve( !KU( h(<'gc', 
+                         h(<'RES', ~rms, ~nU, nG, ~ss, 
+                            h(<
+                               h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                  senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                               'R2', $G, nG, aenc(~ss, pk(~edk)), p>), 
+                            $U, $G>)
+                        >)
+                 ) @ #vk.13 )
+            case c_h
+            solve( !KU( h(<
+                           h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                              senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                           'R2', $G, nG, aenc(~ss, pk(~edk)), p>)
+                   ) @ #vk.15 )
+              case GCS_R1
+              solve( !KU( h(<'RES', ~rms, ~nU, ~nG, ~ss, 
+                             h(<
+                                h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                   senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                                'R2', $G, ~nG, aenc(~ss, pk(~edk)), $p>), 
+                             $U, $G>)
+                     ) @ #vk.18 )
+                case c_h
+                by contradiction /* cyclic */
+              qed
+            next
+              case UAV_R2
+              by contradiction /* cyclic */
+            next
+              case c_h
+              solve( !KU( h(<'RES', ~rms, ~nU, nG, ~ss, 
+                             h(<
+                                h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                   senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                                'R2', $G, nG, aenc(~ss, pk(~edk)), p>), 
+                             $U, $G>)
+                     ) @ #vk.19 )
+                case c_h
+                solve( !KU( ~rms ) @ #vk.40 )
+                  case RevealTicketStore
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          qed
+        next
+          case c_aenc
+          solve( !KU( h(<'gc', 
+                         h(<'RES', ~rms, ~nU, nG, z, 
+                            h(<
+                               h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                  senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                               'R2', $G, nG, aenc(z, pk(~edk)), p>), 
+                            $U, $G>)
+                        >)
+                 ) @ #vk.13 )
+            case c_h
+            solve( !KU( h(<
+                           h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                              senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                           'R2', $G, nG, aenc(z, pk(~edk)), p>)
+                   ) @ #vk.15 )
+              case GCS_R1
+              solve( !KU( ~ss ) @ #vk.20 )
+                case GCS_R1
+                by solve( !KU( ~edk ) @ #vk.33 )
+              qed
+            next
+              case UAV_R2
+              by contradiction /* cyclic */
+            next
+              case c_h
+              solve( !KU( h(<'RES', ~rms, ~nU, nG, z, 
+                             h(<
+                                h(<<'R1', $U, ~tid, ~nU, pk(~edk)>, 
+                                   senc(<'tag1', 'R1', $U, ~tid, ~nU, pk(~edk)>, h(<'k1', ~rms, ~tid>))>), 
+                                'R2', $G, nG, aenc(z, pk(~edk)), p>), 
+                             $U, $G>)
+                     ) @ #vk.19 )
+                case c_h
+                solve( !KU( ~rms ) @ #vk.32 )
+                  case RevealTicketStore
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: resume_pskkem.spthy
+
+  processing time: 10.12s
+  
+  executable (exists-trace): verified (12 steps)
+  secrecy_UAV (all-traces): verified (35 steps)
+  secrecy_GCS (all-traces): verified (29 steps)
+  injective_agreement_GCS_on_UAV (all-traces): verified (31 steps)
+  ticket_single_use (all-traces): verified (8 steps)
+  agreement_UAV_on_GCS_key_and_params (all-traces): verified (32 steps)
+  forward_secrecy_vs_ticket_store (all-traces): verified (36 steps)
+
+==============================================================================
+exit 0

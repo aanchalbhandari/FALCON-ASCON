@@ -1,0 +1,33 @@
+t_ns,event,detail
+87206414346624,mode,AUTO.LOITER
+87206414373221,vehicle_seen,
+87206526500916,statustext,Accel #0 fail:  TIMEOUT!	
+87206532154107,mission_uploaded,"6 items, attempt 0"
+87206561310681,cmd_ack,400:1:29.128844
+87207561569728,statustext,Preflight Fail: No connection to the ground contro
+87207561642027,statustext,l station	
+87207561821166,statustext,Arming denied: Resolve system health failures firs
+87207561868609,statustext,t	
+87207577852777,cmd_ack,400:0:16.384789
+87207579932540,statustext,Armed by external command	
+87207601529702,cmd_ack,300:0:23.639061
+87207601555206,mission_started,
+87207631135538,statustext,Executing Mission	
+87207680702691,statustext,Climb to 40.0 meters above home	
+87208413444307,armed,
+87208413469183,mode,AUTO.MISSION
+87208923823087,statustext,Takeoff detected	
+87231560092917,reached,0
+87260300167480,reached,1
+87299757284254,reached,2
+87340186204221,reached,3
+87380903327860,statustext,Returning to launch	
+87380906993468,reached,4
+87380956358332,statustext,RTL: start return at 41 m (41 m above destination)
+87380958454043,statustext,	
+87381420511019,mode,AUTO.RTL
+87410411058314,statustext,RTL: land at destination	
+87444111356579,statustext,Landing detected	
+87446117215389,statustext,Disarmed by landing	
+87446423407800,disarmed,
+87446423436564,mode,AUTO.MISSION

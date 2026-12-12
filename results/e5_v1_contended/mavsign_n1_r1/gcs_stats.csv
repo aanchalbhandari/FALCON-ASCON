@@ -1,0 +1,2 @@
+role,idx,mode,suite,utime_s,stime_s,maxrss_kb,link_tx_bytes,link_rx_bytes,link_tx_pkts,link_rx_pkts,data_tx,data_rx,auth_fail,replay_rejected,drop_nosession,fwd_local,hs_done,hs_ok,hs_discarded
+gcs,0,mavsign,K512-F512-ASCON,0.202660,0.458424,29296,28682,829031,743,14949,743,14949,0,0,0,14949,0,0,0

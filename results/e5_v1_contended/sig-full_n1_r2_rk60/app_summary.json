@@ -1,0 +1,173 @@
+{
+ "0": {
+  "rx_msgs": 13781,
+  "rx_by_type": {
+   "ATTITUDE": 3579,
+   "ATTITUDE_QUATERNION": 2396,
+   "GPS_RAW_INT": 1199,
+   "GLOBAL_POSITION_INT": 1198,
+   "VFR_HUD": 964,
+   "ATTITUDE_TARGET": 472,
+   "TIMESYNC": 470,
+   "POSITION_TARGET_LOCAL_NED": 359,
+   "HEARTBEAT": 241,
+   "SERVO_OUTPUT_RAW": 240,
+   "SCALED_PRESSURE": 239,
+   "ALTITUDE": 238,
+   "OPEN_DRONE_ID_LOCATION": 238,
+   "OPEN_DRONE_ID_SYSTEM": 238,
+   "SYS_STATUS": 237,
+   "EXTENDED_SYS_STATE": 236,
+   "LOCAL_POSITION_NED": 235,
+   "MISSION_CURRENT": 235,
+   "POSITION_TARGET_GLOBAL_INT": 234,
+   "BATTERY_STATUS": 120,
+   "HOME_POSITION": 120,
+   "ESTIMATOR_STATUS": 118,
+   "MISSION_ITEM_REACHED": 55,
+   "PARAM_VALUE": 29,
+   "PING": 24
+  },
+  "seq_gaps": 1282,
+  "seq_expected": 15063,
+  "hb_rx": 241,
+  "max_hb_gap_ms": 2001.915167,
+  "hb_gaps_over_1s": 2,
+  "hb_gaps_over_3s": 0,
+  "mode_changes": [
+   [
+    29758579030867,
+    "AUTO.LOITER"
+   ],
+   [
+    29760579814102,
+    "AUTO.MISSION"
+   ],
+   [
+    29932577896157,
+    "AUTO.RTL"
+   ],
+   [
+    29998674455693,
+    "AUTO.MISSION"
+   ]
+  ],
+  "statustext": [
+   [
+    29759719702107,
+    0,
+    "Accel #0 fail:  TIMEOUT!\t"
+   ],
+   [
+    29759719817573,
+    4,
+    "Preflight Fail: No connection to the ground contro"
+   ],
+   [
+    29759719842574,
+    4,
+    "l station\t"
+   ],
+   [
+    29759719899026,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    29759719919767,
+    2,
+    "t\t"
+   ],
+   [
+    29759740663166,
+    6,
+    "Armed by external command\t"
+   ],
+   [
+    29759790959806,
+    6,
+    "Executing Mission\t"
+   ],
+   [
+    29759839697584,
+    6,
+    "Climb to 40.0 meters above home\t"
+   ],
+   [
+    29761085684228,
+    6,
+    "Takeoff detected\t"
+   ],
+   [
+    29932459021516,
+    6,
+    "Returning to launch\t"
+   ],
+   [
+    29932511081494,
+    6,
+    "RTL: start return at 41 m (41 m above destination)"
+   ],
+   [
+    29932513166374,
+    6,
+    "\t"
+   ],
+   [
+    29962720891854,
+    6,
+    "RTL: land at destination\t"
+   ],
+   [
+    29996491024487,
+    6,
+    "Landing detected\t"
+   ],
+   [
+    29998490717962,
+    6,
+    "Disarmed by landing\t"
+   ]
+  ],
+  "armed": false,
+  "ever_armed": true,
+  "mission_uploaded": true,
+  "mission_upload_s": 0.11560511589050293,
+  "arm_ack_ms": 18.989654,
+  "start_ack_ms": 25.963095,
+  "reached": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "landed_disarmed": true,
+  "t_takeoff": 29759764552264,
+  "t_end": 29998674455693,
+  "timesync_sent": 486,
+  "timesync_rx": 470,
+  "unexpected_mode": 0,
+  "cmd_acks": [
+   [
+    400,
+    1,
+    24.624005
+   ],
+   [
+    400,
+    0,
+    18.957972
+   ],
+   [
+    300,
+    0,
+    25.908077
+   ]
+  ],
+  "first_hb_s": 0.8267245292663574,
+  "app_loss_rate": 0.08510920799309567,
+  "mission_complete": true,
+  "flight_s": 238.909903429
+ }
+}

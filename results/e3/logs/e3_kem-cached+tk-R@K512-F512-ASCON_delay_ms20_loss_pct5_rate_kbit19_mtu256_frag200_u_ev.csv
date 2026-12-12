@@ -1,0 +1,25 @@
+t_ns,uav,event,detail
+27426325847441,0,m2_discarded,key confirmation mismatch
+27427974592037,0,established,full
+27430450672729,0,hint_ticket_rejected,
+27430450764270,0,hs_fail,ticket_rejected
+27432630690783,0,established,full
+27432928021483,0,established,resume
+27448001152735,0,hs_fail,deadline
+27448371348108,0,hint_ticket_rejected,
+27448371452831,0,hs_fail,ticket_rejected
+27450343045390,0,established,full
+27450640255499,0,established,resume
+27450938072653,0,established,resume
+27451236416445,0,established,resume
+27451534419824,0,established,resume
+27466608397524,0,hs_fail,deadline
+27467108807018,0,established,resume
+27482169504356,0,hs_fail,deadline
+27482669457169,0,established,resume
+27482967429517,0,established,resume
+27483265428897,0,established,resume
+27484075869701,0,established,resume
+27484373249162,0,established,resume
+27484670556438,0,established,resume
+27484968566567,0,established,resume

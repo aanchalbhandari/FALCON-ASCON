@@ -1,0 +1,2 @@
+role,idx,mode,suite,utime_s,stime_s,maxrss_kb,link_tx_bytes,link_rx_bytes,link_tx_pkts,link_rx_pkts,data_tx,data_rx,auth_fail,replay_rejected,drop_nosession,fwd_local,hs_done,hs_ok,hs_discarded
+gcs,0,kem-cached+tkeph,K768-D65-ASCON,0.006614,0.007716,14904,12732,14199,22,22,0,0,0,0,0,0,0,0,0

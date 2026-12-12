@@ -1,0 +1,40 @@
+t_ns,uav,event,detail
+29420505656518,0,established,full
+29425346055719,0,m2_discarded,stale timestamp
+29435586077485,0,hs_fail,deadline
+29438300946138,0,m2_discarded,key confirmation mismatch
+29443003316586,0,established,full
+29445516723749,0,m2_discarded,key confirmation mismatch
+29453661560759,0,established,full
+29456175155231,0,m2_discarded,key confirmation mismatch
+29463163044288,0,established,full
+29466094635819,0,m2_discarded,key confirmation mismatch
+29472176630859,0,established,full
+29475316636964,0,m2_discarded,key confirmation mismatch
+29481992556137,0,established,full
+29486580948042,0,m2_discarded,stale timestamp
+29494653234115,0,hs_fail,timeout_m2
+29499902792282,0,m2_discarded,stale timestamp
+29504535965250,0,established,full
+29507258498373,0,m2_discarded,key confirmation mismatch
+29513349733425,0,established,full
+29519529846513,0,m2_discarded,stale timestamp
+29522496405732,0,established,full
+29525531970448,0,m2_discarded,key confirmation mismatch
+29532065480411,0,m2_discarded,stale timestamp
+29535156703455,0,hs_fail,timeout_m2
+29537872033261,0,m2_discarded,key confirmation mismatch
+29544508822545,0,established,full
+29547022853313,0,m2_discarded,key confirmation mismatch
+29553322525095,0,established,full
+29555836206588,0,m2_discarded,key confirmation mismatch
+29563007528587,0,established,full
+29572490608052,0,established,full
+29578479784364,0,m2_discarded,stale timestamp
+29581504217209,0,established,full
+29586866861796,0,m2_discarded,stale timestamp
+29590988351286,0,established,full
+29593502207064,0,m2_discarded,key confirmation mismatch
+29600135830892,0,established,full
+29602649542833,0,m2_discarded,key confirmation mismatch
+29609618373536,0,established,full

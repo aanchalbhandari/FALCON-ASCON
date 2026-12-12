@@ -1,0 +1,194 @@
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/cc
+-- OQS Testing: Pytest parallel workers set to 'auto'
+-- CMAKE_BUILD_TYPE=Release
+-- Performing Test CC_SUPPORTS_WA_NOEXECSTACK
+-- Performing Test CC_SUPPORTS_WA_NOEXECSTACK - Success
+-- Performing Test LD_SUPPORTS_WL_Z_NOEXECSTACK
+-- Performing Test LD_SUPPORTS_WL_Z_NOEXECSTACK - Success
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Algorithms filtered for KEM_ml_kem_512;KEM_ml_kem_768;KEM_ml_kem_1024;SIG_falcon_512;SIG_falcon_1024;SIG_falcon_padded_512;SIG_falcon_padded_1024;SIG_ml_dsa_44;SIG_ml_dsa_65;SIG_ml_dsa_87
+-- Looking for aligned_alloc
+-- Looking for aligned_alloc - found
+-- Looking for posix_memalign
+-- Looking for posix_memalign - found
+-- Looking for memalign
+-- Looking for memalign - found
+-- Looking for explicit_bzero
+-- Looking for explicit_bzero - found
+-- Looking for explicit_memset
+-- Looking for explicit_memset - not found
+-- Looking for memset_s
+-- Looking for memset_s - not found
+-- Configuring done (2.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/yatin/Desktop/CODE2NN/third_party/liboqs/build_ref
+ninja: Entering directory `build_ref'
+[1/136] Building C object src/common/CMakeFiles/common.dir/pqclean_shims/fips202.c.o
+[2/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/debug.c.o
+[3/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/kem_ml_kem_512.c.o
+[4/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/integration/liboqs/kem_glue.c.o
+[5/136] Building C object src/common/CMakeFiles/common.dir/aes/aes.c.o
+[6/136] Building C object src/common/CMakeFiles/common.dir/sha2/sha2.c.o
+[7/136] Building C object src/common/CMakeFiles/common.dir/sha3/sha3x4.c.o
+[8/136] Building C object src/common/CMakeFiles/internal.dir/aes/aes.c.o
+[9/136] Building C object src/common/sha3/xkcp_low/CMakeFiles/xkcp_low_keccakp_1600times4_serial.dir/KeccakP-1600times4/serial/KeccakP-1600-times4-on1.c.o
+[10/136] Building C object src/common/CMakeFiles/internal.dir/sha3/sha3x4.c.o
+[11/136] Building C object src/common/CMakeFiles/internal.dir/sha3/sha3.c.o
+[12/136] Building C object src/CMakeFiles/oqs.dir/sig_stfl/sig_stfl.c.o
+[13/136] Building C object src/common/CMakeFiles/common.dir/sha3/sha3.c.o
+[14/136] Building C object src/CMakeFiles/oqs.dir/kem/kem.c.o
+[15/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/verify.c.o
+[16/136] Building C object src/common/CMakeFiles/common.dir/rand/rand.c.o
+[17/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/debug.c.o
+[18/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/kem_ml_kem_768.c.o
+[19/136] Building C object src/CMakeFiles/oqs.dir/sig/sig.c.o
+[20/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/integration/liboqs/kem_glue.c.o
+[21/136] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2.c.o
+[22/136] Building C object src/common/CMakeFiles/common.dir/sha3/xkcp_sha3x4.c.o
+[23/136] Building C object src/common/CMakeFiles/common.dir/common.c.o
+[24/136] Building C object src/common/CMakeFiles/internal.dir/ossl_helpers.c.o
+[25/136] Building C object src/common/CMakeFiles/common.dir/ossl_helpers.c.o
+[26/136] Building C object src/common/CMakeFiles/internal.dir/sha3/xkcp_sha3x4.c.o
+[27/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/verify.c.o
+[28/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/kem_ml_kem_1024.c.o
+[29/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/debug.c.o
+[30/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/integration/liboqs/kem_glue.c.o
+[31/136] Building C object src/common/CMakeFiles/internal.dir/rand/rand_nist.c.o
+[32/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/verify.c.o
+[33/136] Building C object src/common/CMakeFiles/internal.dir/common.c.o
+[34/136] Building C object src/common/CMakeFiles/internal.dir/sha3/xkcp_sha3.c.o
+[35/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/ct.c.o
+[36/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/debug.c.o
+[37/136] Building C object src/common/CMakeFiles/common.dir/sha2/sha2_ossl.c.o
+[38/136] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2_ossl.c.o
+[39/136] Building C object src/common/CMakeFiles/common.dir/sha3/xkcp_sha3.c.o
+[40/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/integration/liboqs/sig_glue.c.o
+[41/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/sig_ml_dsa_44.c.o
+[42/136] Building C object src/common/CMakeFiles/internal.dir/aes/aes_ossl.c.o
+[43/136] Building C object src/common/CMakeFiles/common.dir/aes/aes_ossl.c.o
+[44/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/compress.c.o
+[45/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/sig_ml_dsa_65.c.o
+[46/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/debug.c.o
+[47/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/packing.c.o
+[48/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/ct.c.o
+[49/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/polyvec_lazy.c.o
+[50/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/integration/liboqs/sig_glue.c.o
+[51/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/polyvec.c.o
+[52/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/ct.c.o
+[53/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/sig_ml_dsa_87.c.o
+[54/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/integration/liboqs/sig_glue.c.o
+[55/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/debug.c.o
+[56/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/compress.c.o
+[57/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/polyvec_lazy.c.o
+[58/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/packing.c.o
+[59/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_extmu.dir/sig_ml_dsa_44_extmu.c.o
+[60/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_extmu.dir/sig_ml_dsa_65_extmu.c.o
+[61/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/compress.c.o
+[62/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/polyvec_lazy.c.o
+[63/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/polyvec.c.o
+[64/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/polyvec.c.o
+[65/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_extmu.dir/sig_ml_dsa_87_extmu.c.o
+[66/136] Building C object src/sig/falcon/CMakeFiles/falcon_512_clean.dir/sig_falcon_512.c.o
+[67/136] Building C object src/common/CMakeFiles/common.dir/pqclean_shims/fips202x4.c.o
+[68/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/packing.c.o
+[69/136] Building C object src/sig/falcon/CMakeFiles/falcon_512_clean.dir/pqclean_falcon-512_clean/common.c.o
+[70/136] Building C object src/sig/falcon/CMakeFiles/falcon_512_clean.dir/pqclean_falcon-512_clean/pqclean.c.o
+[71/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/indcpa.c.o
+[72/136] Building C object src/sig/falcon/CMakeFiles/falcon_512_clean.dir/pqclean_falcon-512_clean/codec.c.o
+[73/136] Building C object src/sig/falcon/CMakeFiles/falcon_512_clean.dir/pqclean_falcon-512_clean/fpr.c.o
+[74/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/poly_k.c.o
+[75/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/indcpa.c.o
+[76/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/kem.c.o
+[77/136] Building C object src/sig/falcon/CMakeFiles/falcon_512_clean.dir/pqclean_falcon-512_clean/rng.c.o
+[78/136] Building C object src/sig/falcon/CMakeFiles/falcon_1024_clean.dir/sig_falcon_1024.c.o
+[79/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/poly_k.c.o
+[80/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/kem.c.o
+[81/136] Building C object src/sig/falcon/CMakeFiles/falcon_512_clean.dir/pqclean_falcon-512_clean/fft.c.o
+[82/136] Building C object src/sig/falcon/CMakeFiles/falcon_1024_clean.dir/pqclean_falcon-1024_clean/common.c.o
+[83/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/poly_k.c.o
+[84/136] Building C object src/sig/falcon/CMakeFiles/falcon_1024_clean.dir/pqclean_falcon-1024_clean/pqclean.c.o
+[85/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_512_clean.dir/sig_falcon_padded_512.c.o
+[86/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/kem.c.o
+[87/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/indcpa.c.o
+[88/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/poly.c.o
+[89/136] Building C object src/sig/falcon/CMakeFiles/falcon_1024_clean.dir/pqclean_falcon-1024_clean/codec.c.o
+[90/136] Building C object src/sig/falcon/CMakeFiles/falcon_1024_clean.dir/pqclean_falcon-1024_clean/rng.c.o
+[91/136] Building C object src/sig/falcon/CMakeFiles/falcon_1024_clean.dir/pqclean_falcon-1024_clean/fpr.c.o
+[92/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/sampling.c.o
+[93/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_512_clean.dir/pqclean_falcon-padded-512_clean/common.c.o
+[94/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/sampling.c.o
+[95/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/sampling.c.o
+[96/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_512_clean.dir/pqclean_falcon-padded-512_clean/codec.c.o
+[97/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/poly.c.o
+[98/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_1024_clean.dir/sig_falcon_padded_1024.c.o
+[99/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_512_clean.dir/pqclean_falcon-padded-512_clean/pqclean.c.o
+[100/136] Building C object src/sig/falcon/CMakeFiles/falcon_1024_clean.dir/pqclean_falcon-1024_clean/fft.c.o
+[101/136] Building C object src/sig/falcon/CMakeFiles/falcon_512_clean.dir/pqclean_falcon-512_clean/sign.c.o
+[102/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/poly.c.o
+[103/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_512_clean.dir/pqclean_falcon-padded-512_clean/rng.c.o
+[104/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_512_clean.dir/pqclean_falcon-padded-512_clean/fpr.c.o
+[105/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_1024_clean.dir/pqclean_falcon-padded-1024_clean/common.c.o
+[106/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_1024_clean.dir/pqclean_falcon-padded-1024_clean/pqclean.c.o
+[107/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/sign.c.o
+[108/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_1024_clean.dir/pqclean_falcon-padded-1024_clean/codec.c.o
+[109/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_1024_clean.dir/pqclean_falcon-padded-1024_clean/fpr.c.o
+[110/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_1024_clean.dir/pqclean_falcon-padded-1024_clean/rng.c.o
+[111/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_512_clean.dir/pqclean_falcon-padded-512_clean/fft.c.o
+[112/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/poly_kl.c.o
+[113/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/sign.c.o
+[114/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/poly_kl.c.o
+[115/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_1024_clean.dir/pqclean_falcon-padded-1024_clean/fft.c.o
+[116/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/sign.c.o
+[117/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/poly.c.o
+[118/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/poly_kl.c.o
+[119/136] Building C object src/sig/falcon/CMakeFiles/falcon_1024_clean.dir/pqclean_falcon-1024_clean/sign.c.o
+[120/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_512_clean.dir/pqclean_falcon-padded-512_clean/sign.c.o
+[121/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_1024_clean.dir/pqclean_falcon-padded-1024_clean/sign.c.o
+[122/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/poly.c.o
+[123/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/poly.c.o
+[124/136] Building C object src/sig/falcon/CMakeFiles/falcon_512_clean.dir/pqclean_falcon-512_clean/vrfy.c.o
+[125/136] Building C object src/sig/falcon/CMakeFiles/falcon_1024_clean.dir/pqclean_falcon-1024_clean/vrfy.c.o
+[126/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_512_clean.dir/pqclean_falcon-padded-512_clean/vrfy.c.o
+[127/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_1024_clean.dir/pqclean_falcon-padded-1024_clean/vrfy.c.o
+[128/136] Building C object src/sig/falcon/CMakeFiles/falcon_512_clean.dir/pqclean_falcon-512_clean/keygen.c.o
+[129/136] Building C object src/sig/falcon/CMakeFiles/falcon_1024_clean.dir/pqclean_falcon-1024_clean/keygen.c.o
+[130/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_512_clean.dir/pqclean_falcon-padded-512_clean/keygen.c.o
+[131/136] Building C object src/sig/falcon/CMakeFiles/falcon_padded_1024_clean.dir/pqclean_falcon-padded-1024_clean/keygen.c.o
+[132/136] Building C object src/common/sha3/xkcp_low/CMakeFiles/xkcp_low_keccakp_1600_plain64.dir/KeccakP-1600/plain-64bits/KeccakP-1600-opt64.c.o
+[133/136] Linking C static library lib/liboqs-internal.a
+[134/136] Linking C shared library lib/liboqs.so.0.18.0-dev
+[135/136] Creating library symlink lib/liboqs.so.9 lib/liboqs.so
+[135/136] Install the project...
+-- Install configuration: "Release"
+-- Installing: /home/yatin/Desktop/CODE2NN/third_party/install_ref/lib/cmake/liboqs/liboqsConfig.cmake
+-- Installing: /home/yatin/Desktop/CODE2NN/third_party/install_ref/lib/cmake/liboqs/liboqsConfigVersion.cmake
+-- Installing: /home/yatin/Desktop/CODE2NN/third_party/install_ref/lib/pkgconfig/liboqs.pc
+-- Installing: /home/yatin/Desktop/CODE2NN/third_party/install_ref/lib/liboqs.so.0.18.0-dev
+-- Up-to-date: /home/yatin/Desktop/CODE2NN/third_party/install_ref/lib/liboqs.so.9
+-- Up-to-date: /home/yatin/Desktop/CODE2NN/third_party/install_ref/lib/liboqs.so
+-- Installing: /home/yatin/Desktop/CODE2NN/third_party/install_ref/lib/cmake/liboqs/liboqsTargets.cmake
+-- Installing: /home/yatin/Desktop/CODE2NN/third_party/install_ref/lib/cmake/liboqs/liboqsTargets-release.cmake
+-- Up-to-date: /home/yatin/Desktop/CODE2NN/third_party/install_ref/include/oqs/oqs.h
+-- Up-to-date: /home/yatin/Desktop/CODE2NN/third_party/install_ref/include/oqs/aes_ops.h
+-- Up-to-date: /home/yatin/Desktop/CODE2NN/third_party/install_ref/include/oqs/common.h
+-- Up-to-date: /home/yatin/Desktop/CODE2NN/third_party/install_ref/include/oqs/rand.h
+-- Up-to-date: /home/yatin/Desktop/CODE2NN/third_party/install_ref/include/oqs/sha2_ops.h
+-- Up-to-date: /home/yatin/Desktop/CODE2NN/third_party/install_ref/include/oqs/sha3_ops.h
+-- Up-to-date: /home/yatin/Desktop/CODE2NN/third_party/install_ref/include/oqs/sha3x4_ops.h
+-- Up-to-date: /home/yatin/Desktop/CODE2NN/third_party/install_ref/include/oqs/kem.h
+-- Up-to-date: /home/yatin/Desktop/CODE2NN/third_party/install_ref/include/oqs/sig.h
+-- Up-to-date: /home/yatin/Desktop/CODE2NN/third_party/install_ref/include/oqs/sig_stfl.h
+-- Up-to-date: /home/yatin/Desktop/CODE2NN/third_party/install_ref/include/oqs/kem_ml_kem.h
+-- Up-to-date: /home/yatin/Desktop/CODE2NN/third_party/install_ref/include/oqs/sig_ml_dsa.h
+-- Up-to-date: /home/yatin/Desktop/CODE2NN/third_party/install_ref/include/oqs/sig_falcon.h
+-- Installing: /home/yatin/Desktop/CODE2NN/third_party/install_ref/include/oqs/oqsconfig.h
+REF-OK

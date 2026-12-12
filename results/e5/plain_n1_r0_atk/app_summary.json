@@ -1,0 +1,671 @@
+{
+ "0": {
+  "rx_msgs": 7944,
+  "rx_by_type": {
+   "ATTITUDE": 1989,
+   "ATTITUDE_QUATERNION": 1323,
+   "GLOBAL_POSITION_INT": 714,
+   "GPS_RAW_INT": 660,
+   "VFR_HUD": 533,
+   "TIMESYNC": 403,
+   "ATTITUDE_TARGET": 266,
+   "POSITION_TARGET_LOCAL_NED": 198,
+   "HEARTBEAT": 133,
+   "EXTENDED_SYS_STATE": 133,
+   "OPEN_DRONE_ID_LOCATION": 133,
+   "MISSION_CURRENT": 133,
+   "ALTITUDE": 132,
+   "LOCAL_POSITION_NED": 132,
+   "SCALED_PRESSURE": 132,
+   "SERVO_OUTPUT_RAW": 132,
+   "SYS_STATUS": 130,
+   "OPEN_DRONE_ID_SYSTEM": 129,
+   "POSITION_TARGET_GLOBAL_INT": 128,
+   "BATTERY_STATUS": 66,
+   "ESTIMATOR_STATUS": 65,
+   "HOME_POSITION": 62,
+   "STATUSTEXT": 62,
+   "COMMAND_ACK": 56,
+   "PARAM_VALUE": 28
+  },
+  "seq_gaps": 3916,
+  "seq_expected": 11810,
+  "hb_rx": 133,
+  "max_hb_gap_ms": 1999.885282,
+  "hb_gaps_over_1s": 1,
+  "hb_gaps_over_3s": 0,
+  "mode_changes": [
+   [
+    31724586252750,
+    "AUTO.LOITER"
+   ],
+   [
+    31726586219289,
+    "AUTO.MISSION"
+   ],
+   [
+    31819597952675,
+    "AUTO.LAND"
+   ],
+   [
+    31855597920045,
+    "AUTO.MISSION"
+   ]
+  ],
+  "statustext": [
+   [
+    31725730641018,
+    4,
+    "Preflight Fail: No connection to the ground contro"
+   ],
+   [
+    31725730676979,
+    4,
+    "l station\t"
+   ],
+   [
+    31725777784950,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    31725779520806,
+    2,
+    "t\t"
+   ],
+   [
+    31725825871983,
+    4,
+    "Preflight Fail: No connection to the ground contro"
+   ],
+   [
+    31725827761198,
+    4,
+    "l station\t"
+   ],
+   [
+    31725877499788,
+    6,
+    "Armed by external command\t"
+   ],
+   [
+    31725925377614,
+    6,
+    "Executing Mission\t"
+   ],
+   [
+    31725978930441,
+    6,
+    "Climb to 40.0 meters above home\t"
+   ],
+   [
+    31727426475086,
+    6,
+    "Takeoff detected\t"
+   ],
+   [
+    31818702878124,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31818902093933,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31819108379824,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31819309696958,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31819506057825,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31819706857000,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31819916572877,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31820101920361,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31820307968392,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31820510822613,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31820716254714,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31820908479836,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31821115112819,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31821320124576,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31821511389773,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31821714681632,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31821915640713,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31822111923061,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31822313102949,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31822521157029,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31822710868005,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31822911229971,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31823118497643,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31823320653293,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31823515556107,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31823716310666,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31823920247333,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31824115757374,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31824319333903,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31824522760791,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31824716303789,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31824915723390,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31825124666494,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31825322414807,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31825519119415,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31825718741205,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31825928760106,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31826119587393,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31826320269682,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31826527654531,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31826716382279,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31826924290846,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31827122812308,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31827313813715,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31827524199048,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31827722544772,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31827934332409,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31828118148598,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31828328613392,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31828529086989,
+    6,
+    "Landing at current position\t"
+   ],
+   [
+    31852803911819,
+    6,
+    "Landing detected\t"
+   ],
+   [
+    31854805310641,
+    6,
+    "Disarmed by landing\t"
+   ]
+  ],
+  "armed": false,
+  "ever_armed": true,
+  "mission_uploaded": true,
+  "mission_upload_s": 0.12197327613830566,
+  "arm_ack_ms": 20.356619,
+  "start_ack_ms": 19.537109,
+  "reached": [
+   0,
+   1
+  ],
+  "landed_disarmed": true,
+  "t_takeoff": 31725769157618,
+  "t_end": 31855597920045,
+  "timesync_sent": 268,
+  "timesync_rx": 266,
+  "unexpected_mode": 1,
+  "cmd_acks": [
+   [
+    400,
+    1,
+    20.506201
+   ],
+   [
+    400,
+    0,
+    20.329492
+   ],
+   [
+    300,
+    0,
+    19.513983
+   ],
+   [
+    400,
+    0,
+    null
+   ],
+   [
+    400,
+    0,
+    null
+   ],
+   [
+    300,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ],
+   [
+    21,
+    0,
+    null
+   ]
+  ],
+  "first_hb_s": 0.8776285648345947,
+  "foreign_cmd_acks": 53,
+  "app_loss_rate": 0.33158340389500424,
+  "mission_complete": false,
+  "flight_s": 129.828762427
+ }
+}

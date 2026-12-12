@@ -1,0 +1,68 @@
+wrote kemauth_static.spthy
+wrote kemauth_static_noth.spthy
+wrote kemauth_eph.spthy
+wrote kemauth_eph_noth.spthy
+wrote resume_psk.spthy
+wrote resume_pskkem.spthy
+== kemauth_static
+  processing time: 21.08s
+  executable (exists-trace): verified (10 steps)
+  secrecy_UAV (all-traces): verified (59 steps)
+  secrecy_GCS (all-traces): verified (77 steps)
+  injective_agreement_GCS_on_UAV (all-traces): verified (109 steps)
+  agreement_UAV_on_GCS_key (all-traces): verified (66 steps)
+  agreement_UAV_on_GCS_key_and_params (all-traces): verified (66 steps)
+  kci_UAV (all-traces): verified (66 steps)
+  kci_GCS (all-traces): verified (113 steps)
+  perfect_forward_secrecy (all-traces): falsified - found trace (17 steps)
+== kemauth_eph
+  processing time: 48.24s
+  executable (exists-trace): verified (12 steps)
+  secrecy_UAV (all-traces): verified (20 steps)
+  secrecy_GCS (all-traces): verified (117 steps)
+  injective_agreement_GCS_on_UAV (all-traces): verified (246 steps)
+  agreement_UAV_on_GCS_key (all-traces): verified (12 steps)
+  agreement_UAV_on_GCS_key_and_params (all-traces): verified (12 steps)
+  kci_UAV (all-traces): verified (12 steps)
+  kci_GCS (all-traces): verified (268 steps)
+  perfect_forward_secrecy (all-traces): verified (21 steps)
+== kemauth_static_noth
+  processing time: 4.16s
+  executable (exists-trace): verified (8 steps)
+  secrecy_UAV (all-traces): verified (13 steps)
+  secrecy_GCS (all-traces): verified (13 steps)
+  injective_agreement_GCS_on_UAV (all-traces): verified (24 steps)
+  agreement_UAV_on_GCS_key (all-traces): verified (16 steps)
+  agreement_UAV_on_GCS_key_and_params (all-traces): falsified - found trace (7 steps)
+  kci_UAV (all-traces): verified (16 steps)
+  kci_GCS (all-traces): verified (16 steps)
+  perfect_forward_secrecy (all-traces): falsified - found trace (13 steps)
+== kemauth_eph_noth
+  processing time: 7.03s
+  executable (exists-trace): verified (10 steps)
+  secrecy_UAV (all-traces): verified (7 steps)
+  secrecy_GCS (all-traces): verified (15 steps)
+  injective_agreement_GCS_on_UAV (all-traces): verified (26 steps)
+  agreement_UAV_on_GCS_key (all-traces): verified (9 steps)
+  agreement_UAV_on_GCS_key_and_params (all-traces): falsified - found trace (8 steps)
+  kci_UAV (all-traces): verified (9 steps)
+  kci_GCS (all-traces): verified (18 steps)
+  perfect_forward_secrecy (all-traces): falsified - found trace (16 steps)
+== resume_psk
+  processing time: 6.70s
+  executable (exists-trace): verified (10 steps)
+  secrecy_UAV (all-traces): verified (16 steps)
+  secrecy_GCS (all-traces): verified (29 steps)
+  injective_agreement_GCS_on_UAV (all-traces): verified (31 steps)
+  ticket_single_use (all-traces): verified (8 steps)
+  agreement_UAV_on_GCS_key_and_params (all-traces): verified (11 steps)
+  forward_secrecy_vs_ticket_store (all-traces): falsified - found trace (13 steps)
+== resume_pskkem
+  processing time: 10.12s
+  executable (exists-trace): verified (12 steps)
+  secrecy_UAV (all-traces): verified (35 steps)
+  secrecy_GCS (all-traces): verified (29 steps)
+  injective_agreement_GCS_on_UAV (all-traces): verified (31 steps)
+  ticket_single_use (all-traces): verified (8 steps)
+  agreement_UAV_on_GCS_key_and_params (all-traces): verified (32 steps)
+  forward_secrecy_vs_ticket_store (all-traces): verified (36 steps)

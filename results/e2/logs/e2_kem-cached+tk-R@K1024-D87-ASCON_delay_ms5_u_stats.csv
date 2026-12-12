@@ -1,0 +1,2 @@
+role,idx,mode,suite,utime_s,stime_s,maxrss_kb,link_tx_bytes,link_rx_bytes,link_tx_pkts,link_rx_pkts,data_tx,data_rx,auth_fail,replay_rejected,drop_nosession,fwd_local,hs_done,hs_ok,hs_discarded
+uav,0,kem-cached+tk,K1024-D87-ASCON,0.002188,0.006564,14904,2839,2332,22,22,0,0,0,0,0,0,11,11,0

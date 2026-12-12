@@ -1,0 +1,9 @@
+[host-portable] P-512
+[host-portable] P-768
+[host-portable] P-1024
+[host-portable] P-512-AES
+[host-portable] D-44
+[host-portable] D-44-AES
+[host-portable] C-X25519
+[host-portable] C-P256
+done

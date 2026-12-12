@@ -1,0 +1,50 @@
+t_ns,uav,event,detail
+29203183249952,0,m2_discarded,signature invalid
+29214100777312,0,hs_fail,deadline
+29229362446736,0,hs_fail,deadline
+29244616275182,0,hs_fail,deadline
+29259883539755,0,hs_fail,deadline
+29275139511958,0,hs_fail,deadline
+29290395268806,0,hs_fail,deadline
+29305659383582,0,hs_fail,deadline
+29320922157674,0,hs_fail,deadline
+29336188503413,0,hs_fail,deadline
+29351454370229,0,hs_fail,deadline
+29362632783701,0,m2_discarded,stale timestamp
+29365238343148,0,m2_discarded,stale timestamp
+29366721602693,0,hs_fail,deadline
+29370448092968,0,m2_discarded,stale timestamp
+29373052687645,0,m2_discarded,stale timestamp
+29375655890526,0,m2_discarded,stale timestamp
+29378260984817,0,m2_discarded,stale timestamp
+29381450011372,0,m2_discarded,stale timestamp
+29381990890647,0,hs_fail,deadline
+29386658430739,0,m2_discarded,stale timestamp
+29389264315046,0,m2_discarded,stale timestamp
+29391869470689,0,m2_discarded,stale timestamp
+29394473584952,0,m2_discarded,stale timestamp
+29397079059255,0,m2_discarded,stale timestamp
+29397242434126,0,hs_fail,deadline
+29399684666412,0,m2_discarded,stale timestamp
+29402287953234,0,m2_discarded,stale timestamp
+29404892995978,0,m2_discarded,stale timestamp
+29407496736693,0,m2_discarded,stale timestamp
+29410102218158,0,m2_discarded,stale timestamp
+29412500567848,0,hs_fail,deadline
+29415310638279,0,m2_discarded,stale timestamp
+29417915429645,0,m2_discarded,stale timestamp
+29420519924589,0,m2_discarded,stale timestamp
+29423124653498,0,m2_discarded,stale timestamp
+29425730175175,0,m2_discarded,stale timestamp
+29427760626555,0,hs_fail,deadline
+29430940171847,0,m2_discarded,stale timestamp
+29433545765499,0,m2_discarded,stale timestamp
+29436149806334,0,m2_discarded,stale timestamp
+29438754975933,0,m2_discarded,stale timestamp
+29441360329154,0,m2_discarded,stale timestamp
+29443024645599,0,hs_fail,deadline
+29458277021509,0,hs_fail,deadline
+29473545107891,0,hs_fail,deadline
+29477795315082,0,m2_discarded,stale timestamp
+29488798277616,0,hs_fail,deadline
+29504065216664,0,hs_fail,deadline

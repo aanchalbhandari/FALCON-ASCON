@@ -1,0 +1,82 @@
+t_ns,uav,event,detail
+29030060459536,0,m2_discarded,signature invalid
+29033650417204,0,established,full
+29037080332482,0,m2_discarded,signature invalid
+29040404273626,0,m2_discarded,stale timestamp
+29043727842814,0,m2_discarded,signature invalid
+29046194106536,0,established,full
+29054627159502,0,established,full
+29061371123689,0,m2_discarded,stale timestamp
+29063034662734,0,m2_discarded,stale timestamp
+29066734805659,0,established,full
+29071824672453,0,m2_discarded,signature invalid
+29073488376299,0,m2_discarded,stale timestamp
+29075395249729,0,m2_discarded,stale timestamp
+29078816754907,0,established,full
+29082244740979,0,m2_discarded,signature invalid
+29083906348725,0,m2_discarded,signature invalid
+29085567369166,0,m2_discarded,stale timestamp
+29087228911639,0,m2_discarded,stale timestamp
+29091478653707,0,hs_fail,timeout_m2
+29095107901464,0,m2_discarded,signature invalid
+29096772021576,0,m2_discarded,signature invalid
+29098436218683,0,m2_discarded,stale timestamp
+29100100556269,0,m2_discarded,stale timestamp
+29103512257198,0,established,full
+29106942818913,0,m2_discarded,signature invalid
+29110266414384,0,m2_discarded,stale timestamp
+29111930075948,0,m2_discarded,stale timestamp
+29115351193335,0,established,full
+29118780941266,0,m2_discarded,signature invalid
+29120444164603,0,m2_discarded,signature invalid
+29123129988631,0,m2_discarded,stale timestamp
+29126552665001,0,established,full
+29129982398719,0,m2_discarded,signature invalid
+29131645511364,0,m2_discarded,signature invalid
+29133308223038,0,m2_discarded,stale timestamp
+29134971185034,0,m2_discarded,stale timestamp
+29138386804757,0,established,full
+29141814964747,0,m2_discarded,signature invalid
+29143478282683,0,m2_discarded,signature invalid
+29146408744054,0,m2_discarded,stale timestamp
+29149831572514,0,established,full
+29153259693895,0,m2_discarded,signature invalid
+29154922349714,0,m2_discarded,signature invalid
+29156584557205,0,m2_discarded,stale timestamp
+29158247311360,0,m2_discarded,stale timestamp
+29161027590153,0,established,full
+29166115364079,0,m2_discarded,signature invalid
+29167777477835,0,m2_discarded,stale timestamp
+29169440210863,0,m2_discarded,stale timestamp
+29173689609784,0,hs_fail,timeout_m2
+29177320589149,0,m2_discarded,signature invalid
+29178984616628,0,m2_discarded,signature invalid
+29180648019665,0,m2_discarded,stale timestamp
+29182311903545,0,m2_discarded,stale timestamp
+29185721897240,0,established,full
+29189150689862,0,m2_discarded,signature invalid
+29191062960699,0,m2_discarded,signature invalid
+29192726691415,0,m2_discarded,stale timestamp
+29197555550736,0,established,full
+29202005240041,0,m2_discarded,signature invalid
+29203919201123,0,m2_discarded,signature invalid
+29205583338842,0,m2_discarded,stale timestamp
+29210216808744,0,hs_fail,timeout_m2
+29213847951501,0,m2_discarded,signature invalid
+29215512511091,0,m2_discarded,signature invalid
+29217176207334,0,m2_discarded,stale timestamp
+29218840620986,0,m2_discarded,stale timestamp
+29223080409341,0,hs_fail,timeout_m2
+29226708401955,0,m2_discarded,signature invalid
+29228371599135,0,m2_discarded,signature invalid
+29231685597957,0,m2_discarded,stale timestamp
+29235107718944,0,established,full
+29238537501200,0,m2_discarded,signature invalid
+29240200901390,0,m2_discarded,signature invalid
+29241863619768,0,m2_discarded,stale timestamp
+29243526575924,0,m2_discarded,stale timestamp
+29246948917067,0,established,full
+29250377064140,0,m2_discarded,signature invalid
+29252289195899,0,m2_discarded,signature invalid
+29253952530590,0,m2_discarded,stale timestamp
+29259610578415,0,hs_fail,timeout_m2

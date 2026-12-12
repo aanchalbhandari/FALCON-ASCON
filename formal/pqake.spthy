@@ -1,0 +1,167 @@
+theory PQAKE_UAV_GCS
+begin
+
+/*
+ * Symbolic (Dolev-Yao) model of the ML-KEM + Falcon + Ascon UAV<->GCS AKE.
+ *   KEM      : ct = aenc(ss, ek)   (IND-CCA KEM abstracted as public-key encryption of a fresh secret)
+ *   Falcon   : sign / verify
+ *   XOF/hash : h
+ *   AEAD     : senc (Ascon-AEAD128)
+ *   Cert_X   : sign(<role, X, ek_X, vk_X>, sk_TA)
+ * Timestamps are abstracted away (freshness is captured by fresh nonces + injective agreement).
+ * Run:  tamarin-prover --prove -D=STATIC pqake.spthy (architecture as drawn, static KEM keys)
+ *       tamarin-prover --prove -D=EPH pqake.spthy     (variant: UAV ships an ephemeral ML-KEM ek in M1)
+ */
+
+builtins: signing, asymmetric-encryption, hashing, symmetric-encryption
+
+restriction Equality: "All x y #i. Eq(x, y) @i ==> x = y"
+restriction OnlyOnce: "All x #i #j. OnlyOnce(x) @i & OnlyOnce(x) @j ==> #i = #j"
+
+/* ---------------------------------------------- 1. Registration by the TA */
+rule TA_Setup:
+    [ Fr(~ska) ] --[ OnlyOnce('TA') ]-> [ !TAKey(~ska), !TAPk(pk(~ska)), Out(pk(~ska)) ]
+
+rule Register_UAV:
+    let cert = <'U', $U, pk(~dk), pk(~sk)> in
+    [ !TAKey(ska), Fr(~dk), Fr(~sk) ]
+  --[ OnlyOnce(<'reg', $U>) ]->
+    [ !Ltk($U, ~dk, ~sk), !Cert($U, cert, sign(cert, ska)), Out(<cert, sign(cert, ska)>) ]
+
+rule Register_GCS:
+    let cert = <'G', $G, pk(~dk), pk(~sk)> in
+    [ !TAKey(ska), Fr(~dk), Fr(~sk) ]
+  --[ OnlyOnce(<'reg', $G>) ]->
+    [ !Ltk($G, ~dk, ~sk), !Cert($G, cert, sign(cert, ska)), Out(<cert, sign(cert, ska)>) ]
+
+/* long-term key compromise (ML-KEM dk and Falcon sk) */
+rule Reveal_Ltk:
+    [ !Ltk($A, dk, sk) ] --[ LtkReveal($A) ]-> [ Out(<dk, sk>) ]
+
+/* ---------------------------------------------- 2. UAV builds M1 */
+#ifdef EPH
+rule UAV_1:
+    let certU = <'U', $U, pk(~dkU), pk(~skU)>
+        certG = <'G', $G, ekG, vkG>
+        ct1   = aenc(~ss1, ekG)
+        body1 = <'M1', $U, ct1, pk(~edk), ~nU, certU, sigU>
+        m1    = <body1, sign(<body1, $G>, ~skU)>
+    in
+    [ !Ltk($U, ~dkU, ~skU), !Cert($U, certU, sigU), !Cert($G, certG, sigG), Fr(~ss1), Fr(~nU), Fr(~edk) ]
+  --[ StartU($U, $G) ]->
+    [ Out(m1), UAV_1($U, $G, ~ss1, ~nU, h(m1), ~edk) ]
+#endif
+#ifdef STATIC
+rule UAV_1:
+    let certU = <'U', $U, pk(~dkU), pk(~skU)>
+        certG = <'G', $G, ekG, vkG>
+        ct1   = aenc(~ss1, ekG)
+        body1 = <'M1', $U, ct1, ~nU, certU, sigU>
+        m1    = <body1, sign(<body1, $G>, ~skU)>
+    in
+    [ !Ltk($U, ~dkU, ~skU), !Cert($U, certU, sigU), !Cert($G, certG, sigG), Fr(~ss1), Fr(~nU) ]
+  --[ StartU($U, $G) ]->
+    [ Out(m1), UAV_1($U, $G, ~ss1, ~nU, h(m1), ~dkU) ]
+#endif
+
+/* ---------------------------------------------- 3. GCS verifies M1, builds M2 */
+#ifdef EPH
+rule GCS_1:
+    let certU = <'U', U, ekU, vkU>
+        body1 = <'M1', U, ct1, epk, nU, certU, sigU>
+        m1    = <body1, sig1>
+        ss1   = adec(ct1, ~dkG)
+        certG = <'G', $G, pk(~dkG), pk(~skG)>
+        ct2   = aenc(~ss2, epk)
+        body2 = <'M2', $G, ct2, ~nG, certG, sigG>
+        h1    = h(m1)
+        m2    = <body2, sign(<body2, U, h1>, ~skG)>
+        th    = h(<h1, m2>)
+        SK    = h(<'SK', ss1, ~ss2, nU, ~nG, U, $G, th>)
+    in
+    [ In(m1), !Ltk($G, ~dkG, ~skG), !Cert($G, certG, sigG), !TAPk(pkTA), Fr(~ss2), Fr(~nG) ]
+  --[ Eq(verify(sigU, <'U', U, ekU, vkU>, pkTA), true), Eq(verify(sig1, <body1, $G>, vkU), true),
+      Running_G($G, U, SK) ]->
+    [ Out(m2), GCS_1($G, U, SK, th) ]
+#endif
+#ifdef STATIC
+rule GCS_1:
+    let certU = <'U', U, ekU, vkU>
+        body1 = <'M1', U, ct1, nU, certU, sigU>
+        m1    = <body1, sig1>
+        ss1   = adec(ct1, ~dkG)
+        certG = <'G', $G, pk(~dkG), pk(~skG)>
+        ct2   = aenc(~ss2, ekU)
+        body2 = <'M2', $G, ct2, ~nG, certG, sigG>
+        h1    = h(m1)
+        m2    = <body2, sign(<body2, U, h1>, ~skG)>
+        th    = h(<h1, m2>)
+        SK    = h(<'SK', ss1, ~ss2, nU, ~nG, U, $G, th>)
+    in
+    [ In(m1), !Ltk($G, ~dkG, ~skG), !Cert($G, certG, sigG), !TAPk(pkTA), Fr(~ss2), Fr(~nG) ]
+  --[ Eq(verify(sigU, <'U', U, ekU, vkU>, pkTA), true), Eq(verify(sig1, <body1, $G>, vkU), true),
+      Running_G($G, U, SK) ]->
+    [ Out(m2), GCS_1($G, U, SK, th) ]
+#endif
+
+/* ---------------------------------------------- 4. UAV verifies M2, derives SK, sends M3 */
+rule UAV_2:
+    let certG = <'G', $G, ekG, vkG>
+        body2 = <'M2', $G, ct2, nG, certG, sigG>
+        m2    = <body2, sig2>
+        ss2   = adec(ct2, ~dk2)
+        th    = h(<h1, m2>)
+        SK    = h(<'SK', ~ss1, ss2, ~nU, nG, $U, $G, th>)
+    in
+    [ In(m2), UAV_1($U, $G, ~ss1, ~nU, h1, ~dk2), !TAPk(pkTA) ]
+  --[ Eq(verify(sigG, certG, pkTA), true), Eq(verify(sig2, <body2, $U, h1>, vkG), true),
+      Running_U($U, $G, SK), Commit_U($U, $G, SK), SecretU($U, $G, SK) ]->
+    [ Out(<'M3', $U, senc(<h(<'M3', th>), 'ts3'>, SK)>) ]
+
+/* ---------------------------------------------- 5. GCS key confirmation */
+rule GCS_2:
+    [ In(<'M3', U, senc(<h(<'M3', th>), ts3>, SK)>), GCS_1($G, U, SK, th) ]
+  --[ Commit_G($G, U, SK), SecretG($G, U, SK) ]->
+    [ ]
+
+/* ---------------------------------------------- properties */
+lemma executable:
+  exists-trace
+  "Ex G U k #i #j. Commit_G(G, U, k) @i & Commit_U(U, G, k) @j & not (Ex A #r. LtkReveal(A) @r)"
+
+lemma secrecy_UAV:
+  "All U G k #i. SecretU(U, G, k) @i ==>
+     not (Ex #j. K(k) @j) | (Ex #r. LtkReveal(U) @r) | (Ex #r. LtkReveal(G) @r)"
+
+lemma secrecy_GCS:
+  "All G U k #i. SecretG(G, U, k) @i ==>
+     not (Ex #j. K(k) @j) | (Ex #r. LtkReveal(U) @r) | (Ex #r. LtkReveal(G) @r)"
+
+/* GCS authenticates the UAV (injective agreement on SK; key confirmation via M3) */
+lemma injective_agreement_GCS_on_UAV:
+  "All G U k #i. Commit_G(G, U, k) @i ==>
+     ((Ex #j. Running_U(U, G, k) @j & #j < #i) &
+      not (Ex G2 U2 #i2. Commit_G(G2, U2, k) @i2 & not (#i2 = #i)))
+     | (Ex #r. LtkReveal(U) @r) | (Ex #r. LtkReveal(G) @r)"
+
+/* UAV authenticates the GCS */
+lemma agreement_UAV_on_GCS:
+  "All U G k #i. Commit_U(U, G, k) @i ==>
+     (Ex #j. Running_G(G, U, k) @j & #j < #i) | (Ex #r. LtkReveal(G) @r) | (Ex #r. LtkReveal(U) @r)"
+
+/* Key-compromise impersonation: the UAV's own key is compromised, the GCS's is not */
+lemma kci_UAV:
+  "All U G k #i. Commit_U(U, G, k) @i ==>
+     (Ex #j. Running_G(G, U, k) @j & #j < #i) | (Ex #r. LtkReveal(G) @r)"
+
+/* KCI: the GCS's own key is compromised, the UAV's is not */
+lemma kci_GCS:
+  "All G U k #i. Commit_G(G, U, k) @i ==>
+     (Ex #j. Running_U(U, G, k) @j & #j < #i) | (Ex #r. LtkReveal(U) @r)"
+
+/* Perfect forward secrecy: long-term keys of BOTH parties revealed after the session */
+lemma perfect_forward_secrecy:
+  "All U G k #i. SecretU(U, G, k) @i ==>
+     not (Ex #j. K(k) @j) | (Ex #r. LtkReveal(U) @r & #r < #i) | (Ex #r. LtkReveal(G) @r & #r < #i)"
+
+end

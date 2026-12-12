@@ -1,0 +1,358 @@
+t_ns,event,detail
+87711248197942,mode,AUTO.LOITER
+87711248264707,vehicle_seen,
+87711360677405,mission_uploaded,"6 items, attempt 0"
+87711381282506,cmd_ack,400:1:20.554956
+87712381480033,statustext,Preflight Fail: No connection to the ground contro
+87712381508673,statustext,l station	
+87712381557096,statustext,Arming denied: Resolve system health failures firs
+87712381571118,statustext,t	
+87712381783561,statustext,Preflight Fail: barometer 0 missing
+87712381891163,statustext,Preflight Fail: Found 0 compass (required: 1)
+87712399790662,cmd_ack,400:1:18.35151
+87713399933514,statustext,Arming denied: Resolve system health failures firs
+87713400012570,statustext,t	
+87713419818145,cmd_ack,400:1:19.854343
+87714420026078,statustext,Arming denied: Resolve system health failures firs
+87714420167578,statustext,t	
+87714442446798,cmd_ack,400:1:22.373989
+87715442658818,statustext,Arming denied: Resolve system health failures firs
+87715442852278,statustext,t	
+87715471097486,cmd_ack,400:1:28.332952
+87716471274970,statustext,Arming denied: Resolve system health failures firs
+87716471404474,statustext,t	
+87716492529134,cmd_ack,400:1:21.204594
+87717492685897,statustext,Arming denied: Resolve system health failures firs
+87717492792074,statustext,t	
+87717512923699,cmd_ack,400:1:20.197499
+87718513105476,statustext,Arming denied: Resolve system health failures firs
+87718513207674,statustext,t	
+87718533019898,cmd_ack,400:1:19.865046
+87719533253046,statustext,Arming denied: Resolve system health failures firs
+87719533418415,statustext,t	
+87719552438429,cmd_ack,400:1:19.139015
+87720552624863,statustext,Arming denied: Resolve system health failures firs
+87720552764798,statustext,t	
+87720574418107,cmd_ack,400:1:21.742543
+87721575131671,statustext,Arming denied: Resolve system health failures firs
+87721575255102,statustext,t	
+87721603805770,cmd_ack,400:1:28.6279
+87722604013998,statustext,Arming denied: Resolve system health failures firs
+87722604143483,statustext,t	
+87722624152250,cmd_ack,400:1:20.088739
+87723624343035,statustext,Arming denied: Resolve system health failures firs
+87723624493983,statustext,t	
+87723644442373,cmd_ack,400:1:20.049563
+87724644641795,statustext,Arming denied: Resolve system health failures firs
+87724644786564,statustext,t	
+87724662664723,cmd_ack,400:1:17.974614
+87725662863128,statustext,Arming denied: Resolve system health failures firs
+87725663008705,statustext,t	
+87725684076332,cmd_ack,400:1:21.164175
+87726684270669,statustext,Arming denied: Resolve system health failures firs
+87726684401367,statustext,t	
+87726702192473,cmd_ack,400:1:17.873817
+87727702374617,statustext,Arming denied: Resolve system health failures firs
+87727702513251,statustext,t	
+87727723218562,cmd_ack,400:1:20.793271
+87728723408678,statustext,Arming denied: Resolve system health failures firs
+87728723541493,statustext,t	
+87728744551560,cmd_ack,400:1:21.095486
+87729744735469,statustext,Arming denied: Resolve system health failures firs
+87729744875255,statustext,t	
+87729761702868,cmd_ack,400:1:16.923621
+87730761874415,statustext,Arming denied: Resolve system health failures firs
+87730761968779,statustext,t	
+87730784372065,cmd_ack,400:1:22.457128
+87731784542834,statustext,Arming denied: Resolve system health failures firs
+87731784670986,statustext,t	
+87731804008527,statustext,Arming denied: Resolve system health failures firs
+87731805909494,statustext,t	
+87732873426695,cmd_ack,400:1:24.332465
+87733873578482,statustext,Arming denied: Resolve system health failures firs
+87733873676988,statustext,t	
+87733892301547,cmd_ack,400:1:18.684933
+87734892455758,statustext,Arming denied: Resolve system health failures firs
+87734892553793,statustext,t	
+87735943637804,cmd_ack,400:1:27.141785
+87736943822621,statustext,Arming denied: Resolve system health failures firs
+87736943948318,statustext,t	
+87736963259313,cmd_ack,400:1:19.387785
+87737963456104,statustext,Arming denied: Resolve system health failures firs
+87737963617767,statustext,t	
+87737984082162,cmd_ack,400:1:20.580039
+87738984264090,statustext,Arming denied: Resolve system health failures firs
+87738984405949,statustext,t	
+87739004496229,cmd_ack,400:1:20.177543
+87740004651920,statustext,Arming denied: Resolve system health failures firs
+87740004756668,statustext,t	
+87740023143647,cmd_ack,400:1:18.451468
+87741023327908,statustext,Arming denied: Resolve system health failures firs
+87741023459588,statustext,t	
+87741045798874,cmd_ack,400:1:22.420858
+87742045970893,statustext,Arming denied: Resolve system health failures firs
+87742046104719,statustext,t	
+87742065619183,cmd_ack,400:1:19.609415
+87743065941472,statustext,Arming denied: Resolve system health failures firs
+87743066081003,statustext,t	
+87743083770144,cmd_ack,400:1:17.783281
+87744084047766,statustext,Arming denied: Resolve system health failures firs
+87744084202317,statustext,t	
+87744105430175,cmd_ack,400:1:21.339183
+87745105596208,statustext,Arming denied: Resolve system health failures firs
+87745105707257,statustext,t	
+87745122362880,cmd_ack,400:1:16.72375
+87746123152513,statustext,Arming denied: Resolve system health failures firs
+87746123294781,statustext,t	
+87746143577010,cmd_ack,400:1:20.370145
+87747143738407,statustext,Arming denied: Resolve system health failures firs
+87747143857281,statustext,t	
+87747162233002,cmd_ack,400:1:18.449026
+87748162427514,statustext,Arming denied: Resolve system health failures firs
+87748162574827,statustext,t	
+87748185355420,cmd_ack,400:1:22.877001
+87749185533002,statustext,Arming denied: Resolve system health failures firs
+87749185655022,statustext,t	
+87749205371309,cmd_ack,400:1:19.796582
+87750205538928,statustext,Arming denied: Resolve system health failures firs
+87750205647841,statustext,t	
+87750224345748,cmd_ack,400:1:18.765377
+87751225937433,statustext,Arming denied: Resolve system health failures firs
+87751226128402,statustext,t	
+87751273377794,cmd_ack,400:1:47.394768
+87752273516964,statustext,Arming denied: Resolve system health failures firs
+87752273621678,statustext,t	
+87752300460178,cmd_ack,400:1:26.903248
+87753300635818,statustext,Arming denied: Resolve system health failures firs
+87753300764497,statustext,t	
+87753318917121,cmd_ack,400:1:18.237377
+87754321560562,statustext,Arming denied: Resolve system health failures firs
+87754321674332,statustext,t	
+87754339677206,cmd_ack,400:1:18.071784
+87755339865555,statustext,Arming denied: Resolve system health failures firs
+87755339991667,statustext,t	
+87755360256281,cmd_ack,400:1:20.343299
+87756360439613,statustext,Arming denied: Resolve system health failures firs
+87756360572126,statustext,t	
+87756380875851,cmd_ack,400:1:20.394358
+87757381060913,statustext,Arming denied: Resolve system health failures firs
+87757381306621,statustext,t	
+87757402048478,cmd_ack,400:1:20.827039
+87758402219153,statustext,Arming denied: Resolve system health failures firs
+87758402346741,statustext,t	
+87758430651901,cmd_ack,400:1:28.384806
+87759430847119,statustext,Arming denied: Resolve system health failures firs
+87759430983271,statustext,t	
+87759458339500,cmd_ack,400:1:27.443425
+87760458558024,statustext,Arming denied: Resolve system health failures firs
+87760458709845,statustext,t	
+87760485173760,cmd_ack,400:1:26.568121
+87761485339269,statustext,Arming denied: Resolve system health failures firs
+87761485460137,statustext,t	
+87761512677008,cmd_ack,400:1:27.292616
+87762512856615,statustext,Arming denied: Resolve system health failures firs
+87762512980141,statustext,t	
+87762531315812,cmd_ack,400:1:18.41693
+87763531471439,statustext,Arming denied: Resolve system health failures firs
+87763531598439,statustext,t	
+87763551204411,cmd_ack,400:1:19.694226
+87764551362010,statustext,Arming denied: Resolve system health failures firs
+87764551463978,statustext,t	
+87764570171013,cmd_ack,400:1:18.768056
+87765571230151,statustext,Arming denied: Resolve system health failures firs
+87765571414783,statustext,t	
+87765591818951,cmd_ack,400:1:20.519942
+87766592018271,statustext,Arming denied: Resolve system health failures firs
+87766592154886,statustext,t	
+87766613291760,cmd_ack,400:1:21.221248
+87767613472163,statustext,Arming denied: Resolve system health failures firs
+87767613601212,statustext,t	
+87767642283862,cmd_ack,400:1:28.763889
+87768642637298,statustext,Arming denied: Resolve system health failures firs
+87768642771625,statustext,t	
+87768662028545,cmd_ack,400:1:19.34879
+87769662225318,statustext,Arming denied: Resolve system health failures firs
+87769662353285,statustext,t	
+87769683835464,cmd_ack,400:1:21.56248
+87770683987854,statustext,Arming denied: Resolve system health failures firs
+87770684133053,statustext,t	
+87770705062617,cmd_ack,400:1:21.024295
+87771705225409,statustext,Arming denied: Resolve system health failures firs
+87771705335065,statustext,t	
+87771724639943,cmd_ack,400:1:19.370667
+87772725056518,statustext,t	
+87772742044597,cmd_ack,400:1:16.951197
+87773742217707,statustext,Arming denied: Resolve system health failures firs
+87773742353398,statustext,t	
+87773763815126,cmd_ack,400:1:21.547735
+87774763984773,statustext,Arming denied: Resolve system health failures firs
+87774764115092,statustext,t	
+87774785029615,cmd_ack,400:1:20.995671
+87775785215084,statustext,Arming denied: Resolve system health failures firs
+87775785355591,statustext,t	
+87775802663452,cmd_ack,400:1:17.397121
+87776802834916,statustext,Arming denied: Resolve system health failures firs
+87776802962291,statustext,t	
+87776824541845,cmd_ack,400:1:21.661223
+87777824944510,statustext,Arming denied: Resolve system health failures firs
+87777825072810,statustext,t	
+87777853929155,cmd_ack,400:1:28.939619
+87778854120217,statustext,Arming denied: Resolve system health failures firs
+87778854248349,statustext,t	
+87778876832239,cmd_ack,400:1:22.665985
+87779877006640,statustext,Arming denied: Resolve system health failures firs
+87779877146440,statustext,t	
+87779906371199,cmd_ack,400:1:29.30869
+87780906780308,statustext,Arming denied: Resolve system health failures firs
+87780906907421,statustext,t	
+87780926924794,cmd_ack,400:1:20.101213
+87781927111621,statustext,Arming denied: Resolve system health failures firs
+87781927219763,statustext,t	
+87781947467180,cmd_ack,400:1:20.313514
+87782947637246,statustext,Arming denied: Resolve system health failures firs
+87782947773419,statustext,t	
+87782965745679,cmd_ack,400:1:18.062187
+87783965914063,statustext,Arming denied: Resolve system health failures firs
+87783966023641,statustext,t	
+87783985737961,cmd_ack,400:1:19.779801
+87784986167956,statustext,Arming denied: Resolve system health failures firs
+87784986287892,statustext,t	
+87785004752516,cmd_ack,400:1:18.538142
+87786004950539,statustext,Arming denied: Resolve system health failures firs
+87786005074333,statustext,t	
+87786025847151,cmd_ack,400:1:20.850406
+87787026029779,statustext,Arming denied: Resolve system health failures firs
+87787026141974,statustext,t	
+87787045570352,cmd_ack,400:1:19.495782
+87788045779763,statustext,Arming denied: Resolve system health failures firs
+87788045934857,statustext,t	
+87788068278753,cmd_ack,400:1:22.449158
+87789068460471,statustext,Arming denied: Resolve system health failures firs
+87789068577722,statustext,t	
+87789101308806,cmd_ack,400:1:32.799657
+87790101496733,statustext,Arming denied: Resolve system health failures firs
+87790101647303,statustext,t	
+87790127653001,cmd_ack,400:1:26.10716
+87791127839142,statustext,Arming denied: Resolve system health failures firs
+87791127965833,statustext,t	
+87791152361835,cmd_ack,400:1:24.471191
+87792152532136,statustext,Arming denied: Resolve system health failures firs
+87792152649526,statustext,t	
+87792166874007,cmd_ack,400:1:14.297503
+87793167050791,statustext,Arming denied: Resolve system health failures firs
+87793167150562,statustext,t	
+87793192654449,cmd_ack,400:1:25.566349
+87794193203009,statustext,Arming denied: Resolve system health failures firs
+87794193360039,statustext,t	
+87794211352310,cmd_ack,400:1:18.082266
+87795211521088,statustext,Arming denied: Resolve system health failures firs
+87795211660128,statustext,t	
+87795232044901,cmd_ack,400:1:20.474126
+87796232659332,statustext,Arming denied: Resolve system health failures firs
+87796232771341,statustext,t	
+87796250997037,cmd_ack,400:1:18.292529
+87797251189299,statustext,Arming denied: Resolve system health failures firs
+87797251296070,statustext,t	
+87797278989754,cmd_ack,400:1:27.755995
+87798279157700,statustext,Arming denied: Resolve system health failures firs
+87798279282717,statustext,t	
+87798298534453,cmd_ack,400:1:19.333642
+87799298770307,statustext,Arming denied: Resolve system health failures firs
+87799298880331,statustext,t	
+87799322864026,cmd_ack,400:1:24.056789
+87800323017077,statustext,Arming denied: Resolve system health failures firs
+87800323118766,statustext,t	
+87800342207826,cmd_ack,400:1:19.152605
+87801342396849,statustext,Arming denied: Resolve system health failures firs
+87801342540322,statustext,t	
+87801360122611,cmd_ack,400:1:17.675439
+87802360491177,statustext,Arming denied: Resolve system health failures firs
+87802360598282,statustext,t	
+87802382729877,cmd_ack,400:1:22.199085
+87803382898229,statustext,Arming denied: Resolve system health failures firs
+87803382996221,statustext,t	
+87803402630056,cmd_ack,400:1:19.686512
+87804402807093,statustext,Arming denied: Resolve system health failures firs
+87804402931682,statustext,t	
+87804421412446,cmd_ack,400:1:18.559801
+87805421593107,statustext,Arming denied: Resolve system health failures firs
+87805421694992,statustext,t	
+87805443664396,cmd_ack,400:1:22.033104
+87806443851228,statustext,Arming denied: Resolve system health failures firs
+87806443969865,statustext,t	
+87806463354189,cmd_ack,400:1:19.460623
+87807463530341,statustext,Arming denied: Resolve system health failures firs
+87807463633201,statustext,t	
+87807482230085,cmd_ack,400:1:18.657536
+87808482399653,statustext,Arming denied: Resolve system health failures firs
+87808482518696,statustext,t	
+87808500130506,cmd_ack,400:1:17.685505
+87809501992075,statustext,Arming denied: Resolve system health failures firs
+87809502133243,statustext,t	
+87809521610817,cmd_ack,400:1:19.566203
+87810521795227,statustext,Arming denied: Resolve system health failures firs
+87810521921386,statustext,t	
+87810541738146,cmd_ack,400:1:19.88388
+87811541900410,statustext,Arming denied: Resolve system health failures firs
+87811542040200,statustext,t	
+87811563222113,cmd_ack,400:1:21.273649
+87812563405040,statustext,Arming denied: Resolve system health failures firs
+87812563515777,statustext,t	
+87812581984954,cmd_ack,400:1:18.53629
+87813582172942,statustext,Arming denied: Resolve system health failures firs
+87813582307662,statustext,t	
+87813602688768,cmd_ack,400:1:20.469093
+87814603374662,statustext,Arming denied: Resolve system health failures firs
+87814603487563,statustext,t	
+87814623794362,cmd_ack,400:1:20.375542
+87815623975806,statustext,Arming denied: Resolve system health failures firs
+87815624115013,statustext,t	
+87815642893157,cmd_ack,400:1:18.864339
+87816643095023,statustext,Arming denied: Resolve system health failures firs
+87816643214135,statustext,t	
+87816662718224,cmd_ack,400:1:19.575788
+87817662899929,statustext,Arming denied: Resolve system health failures firs
+87817663018875,statustext,t	
+87817682556109,cmd_ack,400:1:19.612065
+87818682729849,statustext,Arming denied: Resolve system health failures firs
+87818682863827,statustext,t	
+87818704736487,cmd_ack,400:1:21.959722
+87819704917774,statustext,Arming denied: Resolve system health failures firs
+87819705068857,statustext,t	
+87819734707442,cmd_ack,400:1:29.740978
+87820734900420,statustext,Arming denied: Resolve system health failures firs
+87820735020781,statustext,t	
+87820754165595,cmd_ack,400:1:19.217865
+87821754343488,statustext,Arming denied: Resolve system health failures firs
+87821754469378,statustext,t	
+87821775648493,cmd_ack,400:1:21.26184
+87822775852535,statustext,Arming denied: Resolve system health failures firs
+87822775987513,statustext,t	
+87822791229934,statustext,Arming denied: Resolve system health failures firs
+87822793181184,statustext,t	
+87822794536142,cmd_ack,400:1:18.634708
+87823814724421,cmd_ack,400:1:20.005261
+87824814916764,statustext,Arming denied: Resolve system health failures firs
+87824815053615,statustext,t	
+87824831495967,cmd_ack,400:1:16.533875
+87825831662883,statustext,Arming denied: Resolve system health failures firs
+87825831784849,statustext,t	
+87825852403683,cmd_ack,400:1:20.69066
+87826852579034,statustext,Arming denied: Resolve system health failures firs
+87826852732596,statustext,t	
+87826876709845,cmd_ack,400:1:24.08921
+87827876876417,statustext,Arming denied: Resolve system health failures firs
+87827876993636,statustext,t	
+87827906849655,cmd_ack,400:1:29.928857
+87828907027143,statustext,Arming denied: Resolve system health failures firs
+87828907124060,statustext,t	
+87828928063849,cmd_ack,400:1:20.997937
+87829928792569,statustext,Arming denied: Resolve system health failures firs
+87829928917617,statustext,t	
+87829944109781,cmd_ack,400:1:15.269589
+87830944299445,statustext,Arming denied: Resolve system health failures firs
+87830944427160,statustext,t	
+87830965202524,cmd_ack,400:1:20.856539
+87831965370911,statustext,Arming denied: Resolve system health failures firs
+87831965390388,arm_failed,
+87831965425173,statustext,t	

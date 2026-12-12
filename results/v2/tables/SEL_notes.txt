@@ -1,0 +1,6 @@
+narrowband criterion source: E3-X (link-rate hint, 2 s freshness window)
+R (resumptions per full handshake) = 9
+best[P0] (balanced weights) = kem-cached + PSK resumption
+best[P1] (balanced weights) = kem-eph-cached + PSK+ML-KEM resumption
+best[P2] (balanced weights) = sig-cached
+best[P3] (balanced weights) = sig-eph-cached

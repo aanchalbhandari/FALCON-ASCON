@@ -1,0 +1,9 @@
+[host-avx2] P-512
+[host-avx2] P-768
+[host-avx2] P-1024
+[host-avx2] P-512-AES
+[host-avx2] D-44
+[host-avx2] D-44-AES
+[host-avx2] C-X25519
+[host-avx2] C-P256
+done

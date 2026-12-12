@@ -1,0 +1,128 @@
+t_ns,event,detail
+31976186524215,mode,AUTO.LOITER
+31976186551279,vehicle_seen,
+31976302132723,statustext,Preflight Fail: No connection to the ground contro
+31976303741671,statustext,l station	
+31976304783645,mission_uploaded,"6 items, attempt 0"
+31976330040206,cmd_ack,400:1:25.230199
+31977330428470,statustext,Arming denied: Resolve system health failures firs
+31977330536084,statustext,t	
+31977352318696,cmd_ack,400:0:22.05627
+31977353921078,statustext,Armed by external command	
+31977375501407,cmd_ack,300:0:23.083398
+31977375548327,mission_started,
+31977404463337,statustext,Executing Mission	
+31977454826104,statustext,Climb to 40.0 meters above home	
+31978187528668,armed,
+31978187604656,mode,AUTO.MISSION
+31979089130666,statustext,Takeoff detected	
+32002258038504,reached,0
+32031229541421,reached,1
+32045310092214,cmd_ack,400:0:None
+32045311134327,cmd_ack,400:0:None
+32045312162710,cmd_ack,300:0:None
+32070292436022,cmd_ack,21:0:None
+32070294124580,statustext,Landing at current position	
+32070484337106,cmd_ack,21:0:None
+32070486054747,statustext,Landing at current position	
+32070688603759,cmd_ack,21:0:None
+32070690306338,statustext,Landing at current position	
+32070892451576,cmd_ack,21:0:None
+32070894476379,statustext,Landing at current position	
+32071083357538,cmd_ack,21:0:None
+32071085183410,statustext,Landing at current position	
+32071188694496,mode,AUTO.LAND
+32071188761198,unexpected_mode,AUTO.LAND
+32071287815499,cmd_ack,21:0:None
+32071290064558,statustext,Landing at current position	
+32071491059619,cmd_ack,21:0:None
+32071492754060,statustext,Landing at current position	
+32071683387091,cmd_ack,21:0:None
+32071686392684,statustext,Landing at current position	
+32071888455485,cmd_ack,21:0:None
+32071891070580,statustext,Landing at current position	
+32072092064281,cmd_ack,21:0:None
+32072093799787,statustext,Landing at current position	
+32072284029617,cmd_ack,21:0:None
+32072285718873,statustext,Landing at current position	
+32072487366059,cmd_ack,21:0:None
+32072490414626,statustext,Landing at current position	
+32072692781591,cmd_ack,21:0:None
+32072694462925,statustext,Landing at current position	
+32072898432494,cmd_ack,21:0:None
+32072900239401,statustext,Landing at current position	
+32073088226712,cmd_ack,21:0:None
+32073089873705,statustext,Landing at current position	
+32073291048468,cmd_ack,21:0:None
+32073293410061,statustext,Landing at current position	
+32073497440305,cmd_ack,21:0:None
+32073498450156,statustext,Landing at current position	
+32073687849663,cmd_ack,21:0:None
+32073689655218,statustext,Landing at current position	
+32073893627226,cmd_ack,21:0:None
+32073895278284,statustext,Landing at current position	
+32074096896718,cmd_ack,21:0:None
+32074098555589,statustext,Landing at current position	
+32074289174087,cmd_ack,21:0:None
+32074290921909,statustext,Landing at current position	
+32074492722309,cmd_ack,21:0:None
+32074494484135,statustext,Landing at current position	
+32074695320761,cmd_ack,21:0:None
+32074697040689,statustext,Landing at current position	
+32074900448065,cmd_ack,21:0:None
+32074902172134,statustext,Landing at current position	
+32075092806651,cmd_ack,21:0:None
+32075094561607,statustext,Landing at current position	
+32075295659279,cmd_ack,21:0:None
+32075297316302,statustext,Landing at current position	
+32075501416015,cmd_ack,21:0:None
+32075502357222,statustext,Landing at current position	
+32075692073353,cmd_ack,21:0:None
+32075693706061,statustext,Landing at current position	
+32075896461380,cmd_ack,21:0:None
+32075898161271,statustext,Landing at current position	
+32076099841566,cmd_ack,21:0:None
+32076102402754,statustext,Landing at current position	
+32076291427470,cmd_ack,21:0:None
+32076293089503,statustext,Landing at current position	
+32076494941551,cmd_ack,21:0:None
+32076700291217,cmd_ack,21:0:None
+32076702046929,statustext,Landing at current position	
+32076893137839,cmd_ack,21:0:None
+32076894763129,statustext,Landing at current position	
+32077096821143,cmd_ack,21:0:None
+32077098517483,statustext,Landing at current position	
+32077301603540,cmd_ack,21:0:None
+32077303296508,statustext,Landing at current position	
+32077505071151,cmd_ack,21:0:None
+32077506781409,statustext,Landing at current position	
+32077696499237,cmd_ack,21:0:None
+32077698294968,statustext,Landing at current position	
+32077900643606,cmd_ack,21:0:None
+32077902380463,statustext,Landing at current position	
+32078092736241,cmd_ack,21:0:None
+32078094395898,statustext,Landing at current position	
+32078295401078,cmd_ack,21:0:None
+32078297148050,statustext,Landing at current position	
+32078500272121,cmd_ack,21:0:None
+32078502007743,statustext,Landing at current position	
+32078703607824,cmd_ack,21:0:None
+32078705312752,statustext,Landing at current position	
+32078909378073,cmd_ack,21:0:None
+32078911098484,statustext,Landing at current position	
+32079100257186,cmd_ack,21:0:None
+32079102026865,statustext,Landing at current position	
+32079305579792,cmd_ack,21:0:None
+32079307277755,statustext,Landing at current position	
+32079508682179,cmd_ack,21:0:None
+32079510372154,statustext,Landing at current position	
+32079699137235,cmd_ack,21:0:None
+32079701252188,statustext,Landing at current position	
+32079904501861,cmd_ack,21:0:None
+32079906231351,statustext,Landing at current position	
+32080108332933,cmd_ack,21:0:None
+32080109968191,statustext,Landing at current position	
+32104470244940,statustext,Landing detected	
+32106470082131,statustext,Disarmed by landing	
+32107187676727,disarmed,
+32107187744314,mode,AUTO.MISSION

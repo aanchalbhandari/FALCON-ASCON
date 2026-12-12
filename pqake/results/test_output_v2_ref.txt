@@ -1,0 +1,542 @@
+== Ascon (NIST SP 800-232) known-answer tests ==
+  Ascon-AEAD128 KAT: 1089/1089 vectors match
+  Ascon-XOF128 KAT:  1025/1025 vectors match
+== Protocol tests ==
+[suite P-512     ] KEM=ML-KEM-512 SIG=Falcon-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 3829 |M2|= 3834 |M3|= 50 total= 7713 B
+  cached-cert    |M1|= 1477 |M2|= 1475 |M3|= 50 total= 3002 B
+  ephemeral(FS)  |M1|= 4629 |M2|= 3835 |M3|= 50 total= 8514 B
+  kemauth            |M1|= 2281 |M2|= 2298 |M3|= 50 total= 4629 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 3081 |M2|= 3066 |M3|= 50 total= 6197 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 3018 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 3018 B)
+[suite P-768     ] KEM=ML-KEM-768 SIG=Falcon-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 4536 |M2|= 4540 |M3|= 50 total= 9126 B
+  cached-cert    |M1|= 1798 |M2|= 1795 |M3|= 50 total= 3643 B
+  ephemeral(FS)  |M1|= 5721 |M2|= 4541 |M3|= 50 total=10312 B
+  kemauth            |M1|= 2983 |M2|= 3000 |M3|= 50 total= 6033 B
+  kemauth+cached     |M1|= 1139 |M2|= 1155 |M3|= 50 total= 2344 B
+  kemauth+eph        |M1|= 4167 |M2|= 4088 |M3|= 50 total= 8305 B
+  kemauth+eph+cached |M1|= 2323 |M2|= 2243 |M3|= 50 total= 4616 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 3657 B)
+  resume-psk+kem    |R1|= 1251 |R2|= 1155 |M3|= 50 total= 2456 B (full ticket handshake 3657 B)
+[suite P-1024    ] KEM=ML-KEM-1024 SIG=Falcon-1024 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 7524 |M2|= 7534 |M3|= 50 total=15108 B
+  cached-cert    |M1|= 2902 |M2|= 2893 |M3|= 50 total= 5845 B
+  ephemeral(FS)  |M1|= 9099 |M2|= 7533 |M3|= 50 total=16682 B
+  kemauth            |M1|= 4463 |M2|= 4477 |M3|= 50 total= 8990 B
+  kemauth+cached     |M1|= 1619 |M2|= 1635 |M3|= 50 total= 3304 B
+  kemauth+eph        |M1|= 6031 |M2|= 6045 |M3|= 50 total=12126 B
+  kemauth+eph+cached |M1|= 3187 |M2|= 3203 |M3|= 50 total= 6440 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 5850 B)
+  resume-psk+kem    |R1|= 1635 |R2|= 1635 |M3|= 50 total= 3320 B (full ticket handshake 5850 B)
+[suite P-512-AES ] KEM=ML-KEM-512 SIG=Falcon-512 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 3830 |M2|= 3836 |M3|= 50 total= 7716 B
+  cached-cert    |M1|= 1481 |M2|= 1475 |M3|= 50 total= 3006 B
+  ephemeral(FS)  |M1|= 4631 |M2|= 3837 |M3|= 50 total= 8518 B
+  kemauth            |M1|= 2278 |M2|= 2293 |M3|= 50 total= 4621 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 3078 |M2|= 3061 |M3|= 50 total= 6189 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 3012 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 3012 B)
+[suite D-44      ] KEM=ML-KEM-512 SIG=ML-DSA-44 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 7780 |M2|= 7780 |M3|= 50 total=15610 B
+  cached-cert    |M1|= 3241 |M2|= 3241 |M3|= 50 total= 6532 B
+  ephemeral(FS)  |M1|= 8580 |M2|= 7780 |M3|= 50 total=16410 B
+  kemauth            |M1|= 4046 |M2|= 4062 |M3|= 50 total= 8158 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 4846 |M2|= 4830 |M3|= 50 total= 9726 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 6548 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 6548 B)
+[suite D-44-AES  ] KEM=ML-KEM-512 SIG=ML-DSA-44 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 7780 |M2|= 7780 |M3|= 50 total=15610 B
+  cached-cert    |M1|= 3241 |M2|= 3241 |M3|= 50 total= 6532 B
+  ephemeral(FS)  |M1|= 8580 |M2|= 7780 |M3|= 50 total=16410 B
+  kemauth            |M1|= 4046 |M2|= 4062 |M3|= 50 total= 8158 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 4846 |M2|= 4830 |M3|= 50 total= 9726 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 6548 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 6548 B)
+[suite C-X25519  ] KEM=X25519-DHKEM SIG=Ed25519 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=  284 |M2|=  284 |M3|= 50 total=  618 B
+  cached-cert    |M1|=  149 |M2|=  149 |M3|= 50 total=  348 B
+  ephemeral(FS)  |M1|=  316 |M2|=  284 |M3|= 50 total=  650 B
+[suite C-P256    ] KEM=P256-DHKEM SIG=ECDSA-P256 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=  397 |M2|=  398 |M3|= 50 total=  845 B
+  cached-cert    |M1|=  190 |M2|=  190 |M3|= 50 total=  430 B
+  ephemeral(FS)  |M1|=  462 |M2|=  397 |M3|= 50 total=  909 B
+[suite K512-F512-ASCON] KEM=ML-KEM-512 SIG=Falcon-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 3837 |M2|= 3836 |M3|= 50 total= 7723 B
+  cached-cert    |M1|= 1474 |M2|= 1472 |M3|= 50 total= 2996 B
+  ephemeral(FS)  |M1|= 4639 |M2|= 3832 |M3|= 50 total= 8521 B
+  kemauth            |M1|= 2278 |M2|= 2297 |M3|= 50 total= 4625 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 3078 |M2|= 3065 |M3|= 50 total= 6193 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 3021 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 3021 B)
+[suite K512-F512-AES] KEM=ML-KEM-512 SIG=Falcon-512 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 3835 |M2|= 3834 |M3|= 50 total= 7719 B
+  cached-cert    |M1|= 1474 |M2|= 1477 |M3|= 50 total= 3001 B
+  ephemeral(FS)  |M1|= 4633 |M2|= 3832 |M3|= 50 total= 8515 B
+  kemauth            |M1|= 2278 |M2|= 2296 |M3|= 50 total= 4624 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 3078 |M2|= 3064 |M3|= 50 total= 6192 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 3019 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 3019 B)
+[suite K512-F1024-ASCON] KEM=ML-KEM-512 SIG=Falcon-1024 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 5962 |M2|= 5964 |M3|= 50 total=11976 B
+  cached-cert    |M1|= 2082 |M2|= 2092 |M3|= 50 total= 4224 B
+  ephemeral(FS)  |M1|= 6765 |M2|= 5966 |M3|= 50 total=12781 B
+  kemauth            |M1|= 2898 |M2|= 2914 |M3|= 50 total= 5862 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 3698 |M2|= 3682 |M3|= 50 total= 7430 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 4256 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 4256 B)
+[suite K512-F1024-AES] KEM=ML-KEM-512 SIG=Falcon-1024 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 5960 |M2|= 5959 |M3|= 50 total=11969 B
+  cached-cert    |M1|= 2092 |M2|= 2093 |M3|= 50 total= 4235 B
+  ephemeral(FS)  |M1|= 6752 |M2|= 5962 |M3|= 50 total=12764 B
+  kemauth            |M1|= 2896 |M2|= 2916 |M3|= 50 total= 5862 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 3696 |M2|= 3684 |M3|= 50 total= 7430 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 4248 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 4248 B)
+[suite K512-F512P-ASCON] KEM=ML-KEM-512 SIG=Falcon-padded-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 3857 |M2|= 3857 |M3|= 50 total= 7764 B
+  cached-cert    |M1|= 1487 |M2|= 1487 |M3|= 50 total= 3024 B
+  ephemeral(FS)  |M1|= 4657 |M2|= 3857 |M3|= 50 total= 8564 B
+  kemauth            |M1|= 2292 |M2|= 2308 |M3|= 50 total= 4650 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 3092 |M2|= 3076 |M3|= 50 total= 6218 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 3040 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 3040 B)
+[suite K512-F512P-AES] KEM=ML-KEM-512 SIG=Falcon-padded-512 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 3857 |M2|= 3857 |M3|= 50 total= 7764 B
+  cached-cert    |M1|= 1487 |M2|= 1487 |M3|= 50 total= 3024 B
+  ephemeral(FS)  |M1|= 4657 |M2|= 3857 |M3|= 50 total= 8564 B
+  kemauth            |M1|= 2292 |M2|= 2308 |M3|= 50 total= 4650 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 3092 |M2|= 3076 |M3|= 50 total= 6218 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 3040 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 3040 B)
+[suite K512-F1024P-ASCON] KEM=ML-KEM-512 SIG=Falcon-padded-1024 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 5981 |M2|= 5981 |M3|= 50 total=12012 B
+  cached-cert    |M1|= 2101 |M2|= 2101 |M3|= 50 total= 4252 B
+  ephemeral(FS)  |M1|= 6781 |M2|= 5981 |M3|= 50 total=12812 B
+  kemauth            |M1|= 2906 |M2|= 2922 |M3|= 50 total= 5878 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 3706 |M2|= 3690 |M3|= 50 total= 7446 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 4268 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 4268 B)
+[suite K512-F1024P-AES] KEM=ML-KEM-512 SIG=Falcon-padded-1024 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 5981 |M2|= 5981 |M3|= 50 total=12012 B
+  cached-cert    |M1|= 2101 |M2|= 2101 |M3|= 50 total= 4252 B
+  ephemeral(FS)  |M1|= 6781 |M2|= 5981 |M3|= 50 total=12812 B
+  kemauth            |M1|= 2906 |M2|= 2922 |M3|= 50 total= 5878 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 3706 |M2|= 3690 |M3|= 50 total= 7446 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 4268 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 4268 B)
+[suite K512-D44-ASCON] KEM=ML-KEM-512 SIG=ML-DSA-44 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 7780 |M2|= 7780 |M3|= 50 total=15610 B
+  cached-cert    |M1|= 3241 |M2|= 3241 |M3|= 50 total= 6532 B
+  ephemeral(FS)  |M1|= 8580 |M2|= 7780 |M3|= 50 total=16410 B
+  kemauth            |M1|= 4046 |M2|= 4062 |M3|= 50 total= 8158 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 4846 |M2|= 4830 |M3|= 50 total= 9726 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 6548 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 6548 B)
+[suite K512-D44-AES] KEM=ML-KEM-512 SIG=ML-DSA-44 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 7780 |M2|= 7780 |M3|= 50 total=15610 B
+  cached-cert    |M1|= 3241 |M2|= 3241 |M3|= 50 total= 6532 B
+  ephemeral(FS)  |M1|= 8580 |M2|= 7780 |M3|= 50 total=16410 B
+  kemauth            |M1|= 4046 |M2|= 4062 |M3|= 50 total= 8158 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 4846 |M2|= 4830 |M3|= 50 total= 9726 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 6548 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 6548 B)
+[suite K512-D65-ASCON] KEM=ML-KEM-512 SIG=ML-DSA-65 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|=10198 |M2|=10198 |M3|= 50 total=20446 B
+  cached-cert    |M1|= 4130 |M2|= 4130 |M3|= 50 total= 8310 B
+  ephemeral(FS)  |M1|=10998 |M2|=10198 |M3|= 50 total=21246 B
+  kemauth            |M1|= 4935 |M2|= 4951 |M3|= 50 total= 9936 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 5735 |M2|= 5719 |M3|= 50 total=11504 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 8326 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 8326 B)
+[suite K512-D65-AES] KEM=ML-KEM-512 SIG=ML-DSA-65 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=10198 |M2|=10198 |M3|= 50 total=20446 B
+  cached-cert    |M1|= 4130 |M2|= 4130 |M3|= 50 total= 8310 B
+  ephemeral(FS)  |M1|=10998 |M2|=10198 |M3|= 50 total=21246 B
+  kemauth            |M1|= 4935 |M2|= 4951 |M3|= 50 total= 9936 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 5735 |M2|= 5719 |M3|= 50 total=11504 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 8326 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 8326 B)
+[suite K512-D87-ASCON] KEM=ML-KEM-512 SIG=ML-DSA-87 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|=13474 |M2|=13474 |M3|= 50 total=26998 B
+  cached-cert    |M1|= 5448 |M2|= 5448 |M3|= 50 total=10946 B
+  ephemeral(FS)  |M1|=14274 |M2|=13474 |M3|= 50 total=27798 B
+  kemauth            |M1|= 6253 |M2|= 6269 |M3|= 50 total=12572 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 7053 |M2|= 7037 |M3|= 50 total=14140 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 10962 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 10962 B)
+[suite K512-D87-AES] KEM=ML-KEM-512 SIG=ML-DSA-87 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=13474 |M2|=13474 |M3|= 50 total=26998 B
+  cached-cert    |M1|= 5448 |M2|= 5448 |M3|= 50 total=10946 B
+  ephemeral(FS)  |M1|=14274 |M2|=13474 |M3|= 50 total=27798 B
+  kemauth            |M1|= 6253 |M2|= 6269 |M3|= 50 total=12572 B
+  kemauth+cached     |M1|=  819 |M2|=  835 |M3|= 50 total= 1704 B
+  kemauth+eph        |M1|= 7053 |M2|= 7037 |M3|= 50 total=14140 B
+  kemauth+eph+cached |M1|= 1619 |M2|= 1603 |M3|= 50 total= 3272 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 10962 B)
+  resume-psk+kem    |R1|=  867 |R2|=  835 |M3|= 50 total= 1752 B (full ticket handshake 10962 B)
+[suite K768-F512-ASCON] KEM=ML-KEM-768 SIG=Falcon-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 4536 |M2|= 4541 |M3|= 50 total= 9127 B
+  cached-cert    |M1|= 1796 |M2|= 1795 |M3|= 50 total= 3641 B
+  ephemeral(FS)  |M1|= 5726 |M2|= 4539 |M3|= 50 total=10315 B
+  kemauth            |M1|= 2986 |M2|= 3003 |M3|= 50 total= 6039 B
+  kemauth+cached     |M1|= 1139 |M2|= 1155 |M3|= 50 total= 2344 B
+  kemauth+eph        |M1|= 4170 |M2|= 4091 |M3|= 50 total= 8311 B
+  kemauth+eph+cached |M1|= 2323 |M2|= 2243 |M3|= 50 total= 4616 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 3652 B)
+  resume-psk+kem    |R1|= 1251 |R2|= 1155 |M3|= 50 total= 2456 B (full ticket handshake 3652 B)
+[suite K768-F512-AES] KEM=ML-KEM-768 SIG=Falcon-512 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 4543 |M2|= 4539 |M3|= 50 total= 9132 B
+  cached-cert    |M1|= 1800 |M2|= 1794 |M3|= 50 total= 3644 B
+  ephemeral(FS)  |M1|= 5728 |M2|= 4541 |M3|= 50 total=10319 B
+  kemauth            |M1|= 2988 |M2|= 3003 |M3|= 50 total= 6041 B
+  kemauth+cached     |M1|= 1139 |M2|= 1155 |M3|= 50 total= 2344 B
+  kemauth+eph        |M1|= 4172 |M2|= 4091 |M3|= 50 total= 8313 B
+  kemauth+eph+cached |M1|= 2323 |M2|= 2243 |M3|= 50 total= 4616 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 3662 B)
+  resume-psk+kem    |R1|= 1251 |R2|= 1155 |M3|= 50 total= 2456 B (full ticket handshake 3662 B)
+[suite K768-F1024-ASCON] KEM=ML-KEM-768 SIG=Falcon-1024 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 6665 |M2|= 6664 |M3|= 50 total=13379 B
+  cached-cert    |M1|= 2411 |M2|= 2413 |M3|= 50 total= 4874 B
+  ephemeral(FS)  |M1|= 7851 |M2|= 6668 |M3|= 50 total=14569 B
+  kemauth            |M1|= 3600 |M2|= 3613 |M3|= 50 total= 7263 B
+  kemauth+cached     |M1|= 1139 |M2|= 1155 |M3|= 50 total= 2344 B
+  kemauth+eph        |M1|= 4784 |M2|= 4701 |M3|= 50 total= 9535 B
+  kemauth+eph+cached |M1|= 2323 |M2|= 2243 |M3|= 50 total= 4616 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 4881 B)
+  resume-psk+kem    |R1|= 1251 |R2|= 1155 |M3|= 50 total= 2456 B (full ticket handshake 4881 B)
+[suite K768-F1024-AES] KEM=ML-KEM-768 SIG=Falcon-1024 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 6671 |M2|= 6664 |M3|= 50 total=13385 B
+  cached-cert    |M1|= 2412 |M2|= 2413 |M3|= 50 total= 4875 B
+  ephemeral(FS)  |M1|= 7853 |M2|= 6669 |M3|= 50 total=14572 B
+  kemauth            |M1|= 3601 |M2|= 3614 |M3|= 50 total= 7265 B
+  kemauth+cached     |M1|= 1139 |M2|= 1155 |M3|= 50 total= 2344 B
+  kemauth+eph        |M1|= 4785 |M2|= 4702 |M3|= 50 total= 9537 B
+  kemauth+eph+cached |M1|= 2323 |M2|= 2243 |M3|= 50 total= 4616 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 4889 B)
+  resume-psk+kem    |R1|= 1251 |R2|= 1155 |M3|= 50 total= 2456 B (full ticket handshake 4889 B)
+[suite K768-F512P-ASCON] KEM=ML-KEM-768 SIG=Falcon-padded-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 4561 |M2|= 4561 |M3|= 50 total= 9172 B
+  cached-cert    |M1|= 1807 |M2|= 1807 |M3|= 50 total= 3664 B
+  ephemeral(FS)  |M1|= 5745 |M2|= 4561 |M3|= 50 total=10356 B
+  kemauth            |M1|= 2996 |M2|= 3012 |M3|= 50 total= 6058 B
+  kemauth+cached     |M1|= 1139 |M2|= 1155 |M3|= 50 total= 2344 B
+  kemauth+eph        |M1|= 4180 |M2|= 4100 |M3|= 50 total= 8330 B
+  kemauth+eph+cached |M1|= 2323 |M2|= 2243 |M3|= 50 total= 4616 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 3680 B)
+  resume-psk+kem    |R1|= 1251 |R2|= 1155 |M3|= 50 total= 2456 B (full ticket handshake 3680 B)
+[suite K768-F512P-AES] KEM=ML-KEM-768 SIG=Falcon-padded-512 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 4561 |M2|= 4561 |M3|= 50 total= 9172 B
+  cached-cert    |M1|= 1807 |M2|= 1807 |M3|= 50 total= 3664 B
+  ephemeral(FS)  |M1|= 5745 |M2|= 4561 |M3|= 50 total=10356 B
+  kemauth            |M1|= 2996 |M2|= 3012 |M3|= 50 total= 6058 B
+  kemauth+cached     |M1|= 1139 |M2|= 1155 |M3|= 50 total= 2344 B
+  kemauth+eph        |M1|= 4180 |M2|= 4100 |M3|= 50 total= 8330 B
+  kemauth+eph+cached |M1|= 2323 |M2|= 2243 |M3|= 50 total= 4616 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 3680 B)
+  resume-psk+kem    |R1|= 1251 |R2|= 1155 |M3|= 50 total= 2456 B (full ticket handshake 3680 B)
+[suite K768-F1024P-ASCON] KEM=ML-KEM-768 SIG=Falcon-padded-1024 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 6685 |M2|= 6685 |M3|= 50 total=13420 B
+  cached-cert    |M1|= 2421 |M2|= 2421 |M3|= 50 total= 4892 B
+  ephemeral(FS)  |M1|= 7869 |M2|= 6685 |M3|= 50 total=14604 B
+  kemauth            |M1|= 3610 |M2|= 3626 |M3|= 50 total= 7286 B
+  kemauth+cached     |M1|= 1139 |M2|= 1155 |M3|= 50 total= 2344 B
+  kemauth+eph        |M1|= 4794 |M2|= 4714 |M3|= 50 total= 9558 B
+  kemauth+eph+cached |M1|= 2323 |M2|= 2243 |M3|= 50 total= 4616 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 4908 B)
+  resume-psk+kem    |R1|= 1251 |R2|= 1155 |M3|= 50 total= 2456 B (full ticket handshake 4908 B)
+[suite K768-F1024P-AES] KEM=ML-KEM-768 SIG=Falcon-padded-1024 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 6685 |M2|= 6685 |M3|= 50 total=13420 B
+  cached-cert    |M1|= 2421 |M2|= 2421 |M3|= 50 total= 4892 B
+  ephemeral(FS)  |M1|= 7869 |M2|= 6685 |M3|= 50 total=14604 B
+  kemauth            |M1|= 3610 |M2|= 3626 |M3|= 50 total= 7286 B
+  kemauth+cached     |M1|= 1139 |M2|= 1155 |M3|= 50 total= 2344 B
+  kemauth+eph        |M1|= 4794 |M2|= 4714 |M3|= 50 total= 9558 B
+  kemauth+eph+cached |M1|= 2323 |M2|= 2243 |M3|= 50 total= 4616 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 4908 B)
+  resume-psk+kem    |R1|= 1251 |R2|= 1155 |M3|= 50 total= 2456 B (full ticket handshake 4908 B)
+[suite K768-D44-ASCON] KEM=ML-KEM-768 SIG=ML-DSA-44 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 8484 |M2|= 8484 |M3|= 50 total=17018 B
+  cached-cert    |M1|= 3561 |M2|= 3561 |M3|= 50 total= 7172 B
+  ephemeral(FS)  |M1|= 9668 |M2|= 8484 |M3|= 50 total=18202 B
+  kemauth            |M1|= 4750 |M2|= 4766 |M3|= 50 total= 9566 B
+  kemauth+cached     |M1|= 1139 |M2|= 1155 |M3|= 50 total= 2344 B
+  kemauth+eph        |M1|= 5934 |M2|= 5854 |M3|= 50 total=11838 B
+  kemauth+eph+cached |M1|= 2323 |M2|= 2243 |M3|= 50 total= 4616 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 7188 B)
+  resume-psk+kem    |R1|= 1251 |R2|= 1155 |M3|= 50 total= 2456 B (full ticket handshake 7188 B)
+[suite K768-D44-AES] KEM=ML-KEM-768 SIG=ML-DSA-44 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 8484 |M2|= 8484 |M3|= 50 total=17018 B
+  cached-cert    |M1|= 3561 |M2|= 3561 |M3|= 50 total= 7172 B
+  ephemeral(FS)  |M1|= 9668 |M2|= 8484 |M3|= 50 total=18202 B
+  kemauth            |M1|= 4750 |M2|= 4766 |M3|= 50 total= 9566 B
+  kemauth+cached     |M1|= 1139 |M2|= 1155 |M3|= 50 total= 2344 B
+  kemauth+eph        |M1|= 5934 |M2|= 5854 |M3|= 50 total=11838 B
+  kemauth+eph+cached |M1|= 2323 |M2|= 2243 |M3|= 50 total= 4616 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 7188 B)
+  resume-psk+kem    |R1|= 1251 |R2|= 1155 |M3|= 50 total= 2456 B (full ticket handshake 7188 B)
+[suite K768-D65-ASCON] KEM=ML-KEM-768 SIG=ML-DSA-65 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|=10902 |M2|=10902 |M3|= 50 total=21854 B
+  cached-cert    |M1|= 4450 |M2|= 4450 |M3|= 50 total= 8950 B
+  ephemeral(FS)  |M1|=12086 |M2|=10902 |M3|= 50 total=23038 B
+  kemauth            |M1|= 5639 |M2|= 5655 |M3|= 50 total=11344 B
+  kemauth+cached     |M1|= 1139 |M2|= 1155 |M3|= 50 total= 2344 B
+  kemauth+eph        |M1|= 6823 |M2|= 6743 |M3|= 50 total=13616 B
+  kemauth+eph+cached |M1|= 2323 |M2|= 2243 |M3|= 50 total= 4616 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 8966 B)
+  resume-psk+kem    |R1|= 1251 |R2|= 1155 |M3|= 50 total= 2456 B (full ticket handshake 8966 B)
+[suite K768-D65-AES] KEM=ML-KEM-768 SIG=ML-DSA-65 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=10902 |M2|=10902 |M3|= 50 total=21854 B
+  cached-cert    |M1|= 4450 |M2|= 4450 |M3|= 50 total= 8950 B
+  ephemeral(FS)  |M1|=12086 |M2|=10902 |M3|= 50 total=23038 B
+  kemauth            |M1|= 5639 |M2|= 5655 |M3|= 50 total=11344 B
+  kemauth+cached     |M1|= 1139 |M2|= 1155 |M3|= 50 total= 2344 B
+  kemauth+eph        |M1|= 6823 |M2|= 6743 |M3|= 50 total=13616 B
+  kemauth+eph+cached |M1|= 2323 |M2|= 2243 |M3|= 50 total= 4616 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 8966 B)
+  resume-psk+kem    |R1|= 1251 |R2|= 1155 |M3|= 50 total= 2456 B (full ticket handshake 8966 B)
+[suite K768-D87-ASCON] KEM=ML-KEM-768 SIG=ML-DSA-87 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|=14178 |M2|=14178 |M3|= 50 total=28406 B
+  cached-cert    |M1|= 5768 |M2|= 5768 |M3|= 50 total=11586 B
+  ephemeral(FS)  |M1|=15362 |M2|=14178 |M3|= 50 total=29590 B
+  kemauth            |M1|= 6957 |M2|= 6973 |M3|= 50 total=13980 B
+  kemauth+cached     |M1|= 1139 |M2|= 1155 |M3|= 50 total= 2344 B
+  kemauth+eph        |M1|= 8141 |M2|= 8061 |M3|= 50 total=16252 B
+  kemauth+eph+cached |M1|= 2323 |M2|= 2243 |M3|= 50 total= 4616 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 11602 B)
+  resume-psk+kem    |R1|= 1251 |R2|= 1155 |M3|= 50 total= 2456 B (full ticket handshake 11602 B)
+[suite K768-D87-AES] KEM=ML-KEM-768 SIG=ML-DSA-87 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=14178 |M2|=14178 |M3|= 50 total=28406 B
+  cached-cert    |M1|= 5768 |M2|= 5768 |M3|= 50 total=11586 B
+  ephemeral(FS)  |M1|=15362 |M2|=14178 |M3|= 50 total=29590 B
+  kemauth            |M1|= 6957 |M2|= 6973 |M3|= 50 total=13980 B
+  kemauth+cached     |M1|= 1139 |M2|= 1155 |M3|= 50 total= 2344 B
+  kemauth+eph        |M1|= 8141 |M2|= 8061 |M3|= 50 total=16252 B
+  kemauth+eph+cached |M1|= 2323 |M2|= 2243 |M3|= 50 total= 4616 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 11602 B)
+  resume-psk+kem    |R1|= 1251 |R2|= 1155 |M3|= 50 total= 2456 B (full ticket handshake 11602 B)
+[suite K1024-F512-ASCON] KEM=ML-KEM-1024 SIG=Falcon-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 5404 |M2|= 5402 |M3|= 50 total=10856 B
+  cached-cert    |M1|= 2276 |M2|= 2274 |M3|= 50 total= 4600 B
+  ephemeral(FS)  |M1|= 6973 |M2|= 5403 |M3|= 50 total=12426 B
+  kemauth            |M1|= 3851 |M2|= 3863 |M3|= 50 total= 7764 B
+  kemauth+cached     |M1|= 1619 |M2|= 1635 |M3|= 50 total= 3304 B
+  kemauth+eph        |M1|= 5419 |M2|= 5431 |M3|= 50 total=10900 B
+  kemauth+eph+cached |M1|= 3187 |M2|= 3203 |M3|= 50 total= 6440 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 4619 B)
+  resume-psk+kem    |R1|= 1635 |R2|= 1635 |M3|= 50 total= 3320 B (full ticket handshake 4619 B)
+[suite K1024-F512-AES] KEM=ML-KEM-1024 SIG=Falcon-512 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 5403 |M2|= 5399 |M3|= 50 total=10852 B
+  cached-cert    |M1|= 2272 |M2|= 2274 |M3|= 50 total= 4596 B
+  ephemeral(FS)  |M1|= 6971 |M2|= 5396 |M3|= 50 total=12417 B
+  kemauth            |M1|= 3844 |M2|= 3864 |M3|= 50 total= 7758 B
+  kemauth+cached     |M1|= 1619 |M2|= 1635 |M3|= 50 total= 3304 B
+  kemauth+eph        |M1|= 5412 |M2|= 5432 |M3|= 50 total=10894 B
+  kemauth+eph+cached |M1|= 3187 |M2|= 3203 |M3|= 50 total= 6440 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 4618 B)
+  resume-psk+kem    |R1|= 1635 |R2|= 1635 |M3|= 50 total= 3320 B (full ticket handshake 4618 B)
+[suite K1024-F1024-ASCON] KEM=ML-KEM-1024 SIG=Falcon-1024 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 7529 |M2|= 7524 |M3|= 50 total=15103 B
+  cached-cert    |M1|= 2894 |M2|= 2890 |M3|= 50 total= 5834 B
+  ephemeral(FS)  |M1|= 9095 |M2|= 7529 |M3|= 50 total=16674 B
+  kemauth            |M1|= 4468 |M2|= 4478 |M3|= 50 total= 8996 B
+  kemauth+cached     |M1|= 1619 |M2|= 1635 |M3|= 50 total= 3304 B
+  kemauth+eph        |M1|= 6036 |M2|= 6046 |M3|= 50 total=12132 B
+  kemauth+eph+cached |M1|= 3187 |M2|= 3203 |M3|= 50 total= 6440 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 5848 B)
+  resume-psk+kem    |R1|= 1635 |R2|= 1635 |M3|= 50 total= 3320 B (full ticket handshake 5848 B)
+[suite K1024-F1024-AES] KEM=ML-KEM-1024 SIG=Falcon-1024 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 7525 |M2|= 7529 |M3|= 50 total=15104 B
+  cached-cert    |M1|= 2895 |M2|= 2897 |M3|= 50 total= 5842 B
+  ephemeral(FS)  |M1|= 9092 |M2|= 7528 |M3|= 50 total=16670 B
+  kemauth            |M1|= 4463 |M2|= 4476 |M3|= 50 total= 8989 B
+  kemauth+cached     |M1|= 1619 |M2|= 1635 |M3|= 50 total= 3304 B
+  kemauth+eph        |M1|= 6031 |M2|= 6044 |M3|= 50 total=12125 B
+  kemauth+eph+cached |M1|= 3187 |M2|= 3203 |M3|= 50 total= 6440 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 5851 B)
+  resume-psk+kem    |R1|= 1635 |R2|= 1635 |M3|= 50 total= 3320 B (full ticket handshake 5851 B)
+[suite K1024-F512P-ASCON] KEM=ML-KEM-1024 SIG=Falcon-padded-512 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 5425 |M2|= 5425 |M3|= 50 total=10900 B
+  cached-cert    |M1|= 2287 |M2|= 2287 |M3|= 50 total= 4624 B
+  ephemeral(FS)  |M1|= 6993 |M2|= 5425 |M3|= 50 total=12468 B
+  kemauth            |M1|= 3860 |M2|= 3876 |M3|= 50 total= 7786 B
+  kemauth+cached     |M1|= 1619 |M2|= 1635 |M3|= 50 total= 3304 B
+  kemauth+eph        |M1|= 5428 |M2|= 5444 |M3|= 50 total=10922 B
+  kemauth+eph+cached |M1|= 3187 |M2|= 3203 |M3|= 50 total= 6440 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 4640 B)
+  resume-psk+kem    |R1|= 1635 |R2|= 1635 |M3|= 50 total= 3320 B (full ticket handshake 4640 B)
+[suite K1024-F512P-AES] KEM=ML-KEM-1024 SIG=Falcon-padded-512 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 5425 |M2|= 5425 |M3|= 50 total=10900 B
+  cached-cert    |M1|= 2287 |M2|= 2287 |M3|= 50 total= 4624 B
+  ephemeral(FS)  |M1|= 6993 |M2|= 5425 |M3|= 50 total=12468 B
+  kemauth            |M1|= 3860 |M2|= 3876 |M3|= 50 total= 7786 B
+  kemauth+cached     |M1|= 1619 |M2|= 1635 |M3|= 50 total= 3304 B
+  kemauth+eph        |M1|= 5428 |M2|= 5444 |M3|= 50 total=10922 B
+  kemauth+eph+cached |M1|= 3187 |M2|= 3203 |M3|= 50 total= 6440 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 4640 B)
+  resume-psk+kem    |R1|= 1635 |R2|= 1635 |M3|= 50 total= 3320 B (full ticket handshake 4640 B)
+[suite K1024-F1024P-ASCON] KEM=ML-KEM-1024 SIG=Falcon-padded-1024 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 7549 |M2|= 7549 |M3|= 50 total=15148 B
+  cached-cert    |M1|= 2901 |M2|= 2901 |M3|= 50 total= 5852 B
+  ephemeral(FS)  |M1|= 9117 |M2|= 7549 |M3|= 50 total=16716 B
+  kemauth            |M1|= 4474 |M2|= 4490 |M3|= 50 total= 9014 B
+  kemauth+cached     |M1|= 1619 |M2|= 1635 |M3|= 50 total= 3304 B
+  kemauth+eph        |M1|= 6042 |M2|= 6058 |M3|= 50 total=12150 B
+  kemauth+eph+cached |M1|= 3187 |M2|= 3203 |M3|= 50 total= 6440 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 5868 B)
+  resume-psk+kem    |R1|= 1635 |R2|= 1635 |M3|= 50 total= 3320 B (full ticket handshake 5868 B)
+[suite K1024-F1024P-AES] KEM=ML-KEM-1024 SIG=Falcon-padded-1024 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 7549 |M2|= 7549 |M3|= 50 total=15148 B
+  cached-cert    |M1|= 2901 |M2|= 2901 |M3|= 50 total= 5852 B
+  ephemeral(FS)  |M1|= 9117 |M2|= 7549 |M3|= 50 total=16716 B
+  kemauth            |M1|= 4474 |M2|= 4490 |M3|= 50 total= 9014 B
+  kemauth+cached     |M1|= 1619 |M2|= 1635 |M3|= 50 total= 3304 B
+  kemauth+eph        |M1|= 6042 |M2|= 6058 |M3|= 50 total=12150 B
+  kemauth+eph+cached |M1|= 3187 |M2|= 3203 |M3|= 50 total= 6440 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 5868 B)
+  resume-psk+kem    |R1|= 1635 |R2|= 1635 |M3|= 50 total= 3320 B (full ticket handshake 5868 B)
+[suite K1024-D44-ASCON] KEM=ML-KEM-1024 SIG=ML-DSA-44 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|= 9348 |M2|= 9348 |M3|= 50 total=18746 B
+  cached-cert    |M1|= 4041 |M2|= 4041 |M3|= 50 total= 8132 B
+  ephemeral(FS)  |M1|=10916 |M2|= 9348 |M3|= 50 total=20314 B
+  kemauth            |M1|= 5614 |M2|= 5630 |M3|= 50 total=11294 B
+  kemauth+cached     |M1|= 1619 |M2|= 1635 |M3|= 50 total= 3304 B
+  kemauth+eph        |M1|= 7182 |M2|= 7198 |M3|= 50 total=14430 B
+  kemauth+eph+cached |M1|= 3187 |M2|= 3203 |M3|= 50 total= 6440 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 8148 B)
+  resume-psk+kem    |R1|= 1635 |R2|= 1635 |M3|= 50 total= 3320 B (full ticket handshake 8148 B)
+[suite K1024-D44-AES] KEM=ML-KEM-1024 SIG=ML-DSA-44 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|= 9348 |M2|= 9348 |M3|= 50 total=18746 B
+  cached-cert    |M1|= 4041 |M2|= 4041 |M3|= 50 total= 8132 B
+  ephemeral(FS)  |M1|=10916 |M2|= 9348 |M3|= 50 total=20314 B
+  kemauth            |M1|= 5614 |M2|= 5630 |M3|= 50 total=11294 B
+  kemauth+cached     |M1|= 1619 |M2|= 1635 |M3|= 50 total= 3304 B
+  kemauth+eph        |M1|= 7182 |M2|= 7198 |M3|= 50 total=14430 B
+  kemauth+eph+cached |M1|= 3187 |M2|= 3203 |M3|= 50 total= 6440 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 8148 B)
+  resume-psk+kem    |R1|= 1635 |R2|= 1635 |M3|= 50 total= 3320 B (full ticket handshake 8148 B)
+[suite K1024-D65-ASCON] KEM=ML-KEM-1024 SIG=ML-DSA-65 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|=11766 |M2|=11766 |M3|= 50 total=23582 B
+  cached-cert    |M1|= 4930 |M2|= 4930 |M3|= 50 total= 9910 B
+  ephemeral(FS)  |M1|=13334 |M2|=11766 |M3|= 50 total=25150 B
+  kemauth            |M1|= 6503 |M2|= 6519 |M3|= 50 total=13072 B
+  kemauth+cached     |M1|= 1619 |M2|= 1635 |M3|= 50 total= 3304 B
+  kemauth+eph        |M1|= 8071 |M2|= 8087 |M3|= 50 total=16208 B
+  kemauth+eph+cached |M1|= 3187 |M2|= 3203 |M3|= 50 total= 6440 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 9926 B)
+  resume-psk+kem    |R1|= 1635 |R2|= 1635 |M3|= 50 total= 3320 B (full ticket handshake 9926 B)
+[suite K1024-D65-AES] KEM=ML-KEM-1024 SIG=ML-DSA-65 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=11766 |M2|=11766 |M3|= 50 total=23582 B
+  cached-cert    |M1|= 4930 |M2|= 4930 |M3|= 50 total= 9910 B
+  ephemeral(FS)  |M1|=13334 |M2|=11766 |M3|= 50 total=25150 B
+  kemauth            |M1|= 6503 |M2|= 6519 |M3|= 50 total=13072 B
+  kemauth+cached     |M1|= 1619 |M2|= 1635 |M3|= 50 total= 3304 B
+  kemauth+eph        |M1|= 8071 |M2|= 8087 |M3|= 50 total=16208 B
+  kemauth+eph+cached |M1|= 3187 |M2|= 3203 |M3|= 50 total= 6440 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 9926 B)
+  resume-psk+kem    |R1|= 1635 |R2|= 1635 |M3|= 50 total= 3320 B (full ticket handshake 9926 B)
+[suite K1024-D87-ASCON] KEM=ML-KEM-1024 SIG=ML-DSA-87 SYM=Ascon-XOF128/Ascon-AEAD128
+  full-cert      |M1|=15042 |M2|=15042 |M3|= 50 total=30134 B
+  cached-cert    |M1|= 6248 |M2|= 6248 |M3|= 50 total=12546 B
+  ephemeral(FS)  |M1|=16610 |M2|=15042 |M3|= 50 total=31702 B
+  kemauth            |M1|= 7821 |M2|= 7837 |M3|= 50 total=15708 B
+  kemauth+cached     |M1|= 1619 |M2|= 1635 |M3|= 50 total= 3304 B
+  kemauth+eph        |M1|= 9389 |M2|= 9405 |M3|= 50 total=18844 B
+  kemauth+eph+cached |M1|= 3187 |M2|= 3203 |M3|= 50 total= 6440 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 12562 B)
+  resume-psk+kem    |R1|= 1635 |R2|= 1635 |M3|= 50 total= 3320 B (full ticket handshake 12562 B)
+[suite K1024-D87-AES] KEM=ML-KEM-1024 SIG=ML-DSA-87 SYM=HKDF-SHA256/AES-128-GCM
+  full-cert      |M1|=15042 |M2|=15042 |M3|= 50 total=30134 B
+  cached-cert    |M1|= 6248 |M2|= 6248 |M3|= 50 total=12546 B
+  ephemeral(FS)  |M1|=16610 |M2|=15042 |M3|= 50 total=31702 B
+  kemauth            |M1|= 7821 |M2|= 7837 |M3|= 50 total=15708 B
+  kemauth+cached     |M1|= 1619 |M2|= 1635 |M3|= 50 total= 3304 B
+  kemauth+eph        |M1|= 9389 |M2|= 9405 |M3|= 50 total=18844 B
+  kemauth+eph+cached |M1|= 3187 |M2|= 3203 |M3|= 50 total= 6440 B
+  [ablation] KEMAUTH without transcript hash, tampered ts2 -> ok (expected: accepted = binding lost)
+  resume-psk        |R1|=   67 |R2|=   67 |M3|= 50 total=  184 B (full ticket handshake 12562 B)
+  resume-psk+kem    |R1|= 1635 |R2|= 1635 |M3|= 50 total= 3320 B (full ticket handshake 12562 B)
+
+3994 checks passed, 0 failed

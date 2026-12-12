@@ -1,0 +1,14 @@
+{
+ "cfg": "mavsign",
+ "n": 1,
+ "rep": 1,
+ "attack": 1,
+ "rekey_s": 0,
+ "suite": null,
+ "slot": 0,
+ "keymismatch_s": 0,
+ "t_start": 1796827909.8439856,
+ "t_fleet_ready": 1796827917.5015767,
+ "app_rc": 0,
+ "t_end": 1796828162.7787924
+}

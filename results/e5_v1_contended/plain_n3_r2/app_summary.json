@@ -1,0 +1,2175 @@
+{
+ "0": {
+  "rx_msgs": 31825,
+  "rx_by_type": {
+   "ATTITUDE": 10793,
+   "ATTITUDE_QUATERNION": 7208,
+   "VFR_HUD": 2886,
+   "ATTITUDE_TARGET": 1443,
+   "TIMESYNC": 1436,
+   "POSITION_TARGET_LOCAL_NED": 1079,
+   "HEARTBEAT": 723,
+   "EXTENDED_SYS_STATE": 722,
+   "OPEN_DRONE_ID_LOCATION": 722,
+   "SYS_STATUS": 722,
+   "SERVO_OUTPUT_RAW": 719,
+   "ALTITUDE": 718,
+   "LOCAL_POSITION_NED": 717,
+   "MISSION_CURRENT": 715,
+   "BATTERY_STATUS": 358,
+   "ESTIMATOR_STATUS": 358,
+   "STATUSTEXT": 238,
+   "COMMAND_ACK": 117,
+   "PING": 72,
+   "VIBRATION": 72,
+   "MISSION_REQUEST_INT": 5,
+   "MISSION_REQUEST": 1,
+   "MISSION_ACK": 1
+  },
+  "seq_gaps": 3382,
+  "seq_expected": 35207,
+  "hb_rx": 723,
+  "max_hb_gap_ms": 1827.056592,
+  "hb_gaps_over_1s": 1,
+  "hb_gaps_over_3s": 0,
+  "mode_changes": [
+   [
+    30011612400479,
+    "AUTO.LOITER"
+   ]
+  ],
+  "statustext": [
+   [
+    30012749633401,
+    4,
+    "Preflight Fail: No connection to the ground contro"
+   ],
+   [
+    30012749696985,
+    4,
+    "l station\t"
+   ],
+   [
+    30012749734657,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30012749769473,
+    2,
+    "t\t"
+   ],
+   [
+    30012750048604,
+    2,
+    "Preflight Fail: barometer 0 missing"
+   ],
+   [
+    30012750329453,
+    2,
+    "Preflight Fail: Found 0 compass (required: 1)"
+   ],
+   [
+    30013768338355,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30013768415915,
+    2,
+    "t\t"
+   ],
+   [
+    30013786335698,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30013788064532,
+    2,
+    "t\t"
+   ],
+   [
+    30015808656256,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30015808775491,
+    2,
+    "t\t"
+   ],
+   [
+    30016830298191,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30016830434853,
+    2,
+    "t\t"
+   ],
+   [
+    30017850144229,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30017850238280,
+    2,
+    "t\t"
+   ],
+   [
+    30018867955751,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30018868100213,
+    2,
+    "t\t"
+   ],
+   [
+    30019889084611,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30019889215058,
+    2,
+    "t\t"
+   ],
+   [
+    30020910311912,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30020910474093,
+    2,
+    "t\t"
+   ],
+   [
+    30021931314058,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30021931450269,
+    2,
+    "t\t"
+   ],
+   [
+    30022960700203,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30022960867179,
+    2,
+    "t\t"
+   ],
+   [
+    30023981048377,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30023981210863,
+    2,
+    "t\t"
+   ],
+   [
+    30025002321211,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30025002431784,
+    2,
+    "t\t"
+   ],
+   [
+    30026022020530,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30026022169514,
+    2,
+    "t\t"
+   ],
+   [
+    30027041125458,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30027041304578,
+    2,
+    "t\t"
+   ],
+   [
+    30028064242395,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30028064400150,
+    2,
+    "t\t"
+   ],
+   [
+    30029094376119,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30029094501667,
+    2,
+    "t\t"
+   ],
+   [
+    30030108922262,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30030109069994,
+    2,
+    "t\t"
+   ],
+   [
+    30031132268362,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30031132397892,
+    2,
+    "t\t"
+   ],
+   [
+    30032152534731,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30032152672345,
+    2,
+    "t\t"
+   ],
+   [
+    30033176232950,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30033176358511,
+    2,
+    "t\t"
+   ],
+   [
+    30034188559681,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30034188774951,
+    2,
+    "t\t"
+   ],
+   [
+    30035214647461,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30035214731727,
+    2,
+    "t\t"
+   ],
+   [
+    30036232839595,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30036232941352,
+    2,
+    "t\t"
+   ],
+   [
+    30037254324736,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30037254480934,
+    2,
+    "t\t"
+   ],
+   [
+    30038273892277,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30038274034637,
+    2,
+    "t\t"
+   ],
+   [
+    30039293812804,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30039293960709,
+    2,
+    "t\t"
+   ],
+   [
+    30040314850543,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30040314946928,
+    2,
+    "t\t"
+   ],
+   [
+    30041333474031,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30041333551237,
+    2,
+    "t\t"
+   ],
+   [
+    30042355301874,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30042355456174,
+    2,
+    "t\t"
+   ],
+   [
+    30043374955942,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30043375112045,
+    2,
+    "t\t"
+   ],
+   [
+    30044435552221,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30044437301504,
+    2,
+    "t\t"
+   ],
+   [
+    30046459377804,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30046459532872,
+    2,
+    "t\t"
+   ],
+   [
+    30047477968236,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30047478119708,
+    2,
+    "t\t"
+   ],
+   [
+    30048498204892,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30048498363229,
+    2,
+    "t\t"
+   ],
+   [
+    30049519160307,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30049519281917,
+    2,
+    "t\t"
+   ],
+   [
+    30050536840049,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30050536981734,
+    2,
+    "t\t"
+   ],
+   [
+    30051557060696,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30051557195346,
+    2,
+    "t\t"
+   ],
+   [
+    30052577690074,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30052577769997,
+    2,
+    "t\t"
+   ],
+   [
+    30053598768641,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30053598869625,
+    2,
+    "t\t"
+   ],
+   [
+    30054631801639,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30054631874272,
+    2,
+    "t\t"
+   ],
+   [
+    30055649573594,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30055649690459,
+    2,
+    "t\t"
+   ],
+   [
+    30056669047100,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30056669188205,
+    2,
+    "t\t"
+   ],
+   [
+    30057689021332,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30057689177181,
+    2,
+    "t\t"
+   ],
+   [
+    30058710428860,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30058710586369,
+    2,
+    "t\t"
+   ],
+   [
+    30059740683632,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30059740819182,
+    2,
+    "t\t"
+   ],
+   [
+    30060762379913,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30060762540631,
+    2,
+    "t\t"
+   ],
+   [
+    30061778372391,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30061778513992,
+    2,
+    "t\t"
+   ],
+   [
+    30062801193163,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30062801293458,
+    2,
+    "t\t"
+   ],
+   [
+    30063820760647,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30063820854381,
+    2,
+    "t\t"
+   ],
+   [
+    30064843898820,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30064843969422,
+    2,
+    "t\t"
+   ],
+   [
+    30065860920080,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30065861076707,
+    2,
+    "t\t"
+   ],
+   [
+    30066893897276,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30066894073184,
+    2,
+    "t\t"
+   ],
+   [
+    30067914162469,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30067914265461,
+    2,
+    "t\t"
+   ],
+   [
+    30068934108410,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30068934265916,
+    2,
+    "t\t"
+   ],
+   [
+    30069952597831,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30069952744562,
+    2,
+    "t\t"
+   ],
+   [
+    30070975454603,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30070975593689,
+    2,
+    "t\t"
+   ],
+   [
+    30071992548815,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30071992679672,
+    2,
+    "t\t"
+   ],
+   [
+    30073014705054,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30073014852676,
+    2,
+    "t\t"
+   ],
+   [
+    30074032895418,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30074033046675,
+    2,
+    "t\t"
+   ],
+   [
+    30075051391802,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30075051526654,
+    2,
+    "t\t"
+   ],
+   [
+    30076074172911,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30076074335186,
+    2,
+    "t\t"
+   ],
+   [
+    30077093378680,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30077093520752,
+    2,
+    "t\t"
+   ],
+   [
+    30078113998418,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30078114174774,
+    2,
+    "t\t"
+   ],
+   [
+    30079132227663,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30079132354798,
+    2,
+    "t\t"
+   ],
+   [
+    30080152602036,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30080152751551,
+    2,
+    "t\t"
+   ],
+   [
+    30081172544683,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30081172679651,
+    2,
+    "t\t"
+   ],
+   [
+    30082193069432,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30082193214138,
+    2,
+    "t\t"
+   ],
+   [
+    30083212377590,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30083212492790,
+    2,
+    "t\t"
+   ],
+   [
+    30084229488893,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30084229666268,
+    2,
+    "t\t"
+   ],
+   [
+    30085252512268,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30085252648909,
+    2,
+    "t\t"
+   ],
+   [
+    30086275242322,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30086275387361,
+    2,
+    "t\t"
+   ],
+   [
+    30087302171871,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30087302375978,
+    2,
+    "t\t"
+   ],
+   [
+    30088326316642,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30088326450954,
+    2,
+    "t\t"
+   ],
+   [
+    30089341115025,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30089341208633,
+    2,
+    "t\t"
+   ],
+   [
+    30090367466721,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30090367576064,
+    2,
+    "t\t"
+   ],
+   [
+    30091399187012,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30091399300273,
+    2,
+    "t\t"
+   ],
+   [
+    30092419018604,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30092419149239,
+    2,
+    "t\t"
+   ],
+   [
+    30093437680369,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30093437837135,
+    2,
+    "t\t"
+   ],
+   [
+    30093452900003,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30093454624788,
+    2,
+    "t\t"
+   ],
+   [
+    30095476558278,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30095476733932,
+    2,
+    "t\t"
+   ],
+   [
+    30096497757806,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30096497868879,
+    2,
+    "t\t"
+   ],
+   [
+    30097518902841,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30097519062582,
+    2,
+    "t\t"
+   ],
+   [
+    30098536302302,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30098536453644,
+    2,
+    "t\t"
+   ],
+   [
+    30099556547159,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30099556685622,
+    2,
+    "t\t"
+   ],
+   [
+    30100572332097,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30100572457090,
+    2,
+    "t\t"
+   ],
+   [
+    30101598018336,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30101598171111,
+    2,
+    "t\t"
+   ],
+   [
+    30102629984463,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30102630135480,
+    2,
+    "t\t"
+   ],
+   [
+    30103650923755,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30103651094327,
+    2,
+    "t\t"
+   ],
+   [
+    30104669319715,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30104669487749,
+    2,
+    "t\t"
+   ],
+   [
+    30105687493491,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30105687640369,
+    2,
+    "t\t"
+   ],
+   [
+    30106708042280,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30106708199266,
+    2,
+    "t\t"
+   ],
+   [
+    30107730116937,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30107730277713,
+    2,
+    "t\t"
+   ],
+   [
+    30108746380205,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30108746519339,
+    2,
+    "t\t"
+   ],
+   [
+    30109767385888,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30109767506496,
+    2,
+    "t\t"
+   ],
+   [
+    30110788738180,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30110788887183,
+    2,
+    "t\t"
+   ],
+   [
+    30111809310678,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30111809446652,
+    2,
+    "t\t"
+   ],
+   [
+    30112829387426,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30112829539788,
+    2,
+    "t\t"
+   ],
+   [
+    30113849311416,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30113849464979,
+    2,
+    "t\t"
+   ],
+   [
+    30114869077646,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30114871159623,
+    2,
+    "t\t"
+   ],
+   [
+    30115891027576,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30115891176680,
+    2,
+    "t\t"
+   ],
+   [
+    30116908323552,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30116908441440,
+    2,
+    "t\t"
+   ],
+   [
+    30117931224579,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30117931343910,
+    2,
+    "t\t"
+   ],
+   [
+    30118948634862,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30118948725566,
+    2,
+    "t\t"
+   ],
+   [
+    30119971189613,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30119971279756,
+    2,
+    "t\t"
+   ],
+   [
+    30120988250632,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30120988405114,
+    2,
+    "t\t"
+   ],
+   [
+    30122008331303,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30122008421949,
+    2,
+    "t\t"
+   ],
+   [
+    30123028567900,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30123028709838,
+    2,
+    "t\t"
+   ],
+   [
+    30124047799642,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30124047901288,
+    2,
+    "t\t"
+   ],
+   [
+    30125070683650,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30125070800465,
+    2,
+    "t\t"
+   ],
+   [
+    30126090090174,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30126090192504,
+    2,
+    "t\t"
+   ],
+   [
+    30127108626448,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30127108841251,
+    2,
+    "t\t"
+   ],
+   [
+    30128130427233,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30128130525177,
+    2,
+    "t\t"
+   ],
+   [
+    30129150058268,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30129150144891,
+    2,
+    "t\t"
+   ],
+   [
+    30129164428584,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30129166157725,
+    2,
+    "t\t"
+   ],
+   [
+    30131189710106,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30131190222326,
+    2,
+    "t\t"
+   ],
+   [
+    30132208824953,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30132208881605,
+    2,
+    "t\t"
+   ]
+  ],
+  "armed": false,
+  "ever_armed": false,
+  "mission_uploaded": true,
+  "mission_upload_s": 0.1109929084777832,
+  "arm_ack_ms": null,
+  "start_ack_ms": null,
+  "reached": [],
+  "landed_disarmed": false,
+  "t_takeoff": null,
+  "t_end": null,
+  "timesync_sent": 1448,
+  "timesync_rx": 1436,
+  "unexpected_mode": 0,
+  "cmd_acks": [
+   [
+    400,
+    1,
+    25.330837
+   ],
+   [
+    400,
+    1,
+    18.812159
+   ],
+   [
+    400,
+    1,
+    21.284849
+   ],
+   [
+    400,
+    1,
+    18.654973
+   ],
+   [
+    400,
+    1,
+    21.300537
+   ],
+   [
+    400,
+    1,
+    19.631563
+   ],
+   [
+    400,
+    1,
+    17.571556
+   ],
+   [
+    400,
+    1,
+    20.903203
+   ],
+   [
+    400,
+    1,
+    20.978053
+   ],
+   [
+    400,
+    1,
+    20.776746
+   ],
+   [
+    400,
+    1,
+    29.135097
+   ],
+   [
+    400,
+    1,
+    20.112083
+   ],
+   [
+    400,
+    1,
+    21.039849
+   ],
+   [
+    400,
+    1,
+    19.448806
+   ],
+   [
+    400,
+    1,
+    18.871778
+   ],
+   [
+    400,
+    1,
+    22.849381
+   ],
+   [
+    400,
+    1,
+    29.89578
+   ],
+   [
+    400,
+    1,
+    14.323509
+   ],
+   [
+    400,
+    1,
+    23.119758
+   ],
+   [
+    400,
+    1,
+    20.037499
+   ],
+   [
+    400,
+    1,
+    22.982185
+   ],
+   [
+    400,
+    1,
+    12.111576
+   ],
+   [
+    400,
+    1,
+    25.854827
+   ],
+   [
+    400,
+    1,
+    18.018933
+   ],
+   [
+    400,
+    1,
+    20.985133
+   ],
+   [
+    400,
+    1,
+    19.303676
+   ],
+   [
+    400,
+    1,
+    19.674285
+   ],
+   [
+    400,
+    1,
+    20.819143
+   ],
+   [
+    400,
+    1,
+    18.430378
+   ],
+   [
+    400,
+    1,
+    21.610261
+   ],
+   [
+    400,
+    1,
+    18.874025
+   ],
+   [
+    400,
+    1,
+    25.116519
+   ],
+   [
+    400,
+    1,
+    19.53447
+   ],
+   [
+    400,
+    1,
+    18.332715
+   ],
+   [
+    400,
+    1,
+    19.966925
+   ],
+   [
+    400,
+    1,
+    19.12285
+   ],
+   [
+    400,
+    1,
+    17.462346
+   ],
+   [
+    400,
+    1,
+    19.96662
+   ],
+   [
+    400,
+    1,
+    20.402937
+   ],
+   [
+    400,
+    1,
+    20.88712
+   ],
+   [
+    400,
+    1,
+    32.439837
+   ],
+   [
+    400,
+    1,
+    17.588901
+   ],
+   [
+    400,
+    1,
+    19.243454
+   ],
+   [
+    400,
+    1,
+    19.73339
+   ],
+   [
+    400,
+    1,
+    21.167631
+   ],
+   [
+    400,
+    1,
+    30.01965
+   ],
+   [
+    400,
+    1,
+    21.383121
+   ],
+   [
+    400,
+    1,
+    15.749783
+   ],
+   [
+    400,
+    1,
+    22.576123
+   ],
+   [
+    400,
+    1,
+    19.407444
+   ],
+   [
+    400,
+    1,
+    22.978237
+   ],
+   [
+    400,
+    1,
+    16.816747
+   ],
+   [
+    400,
+    1,
+    32.751323
+   ],
+   [
+    400,
+    1,
+    20.027639
+   ],
+   [
+    400,
+    1,
+    19.769924
+   ],
+   [
+    400,
+    1,
+    18.229525
+   ],
+   [
+    400,
+    1,
+    22.584195
+   ],
+   [
+    400,
+    1,
+    16.872164
+   ],
+   [
+    400,
+    1,
+    21.886028
+   ],
+   [
+    400,
+    1,
+    17.970441
+   ],
+   [
+    400,
+    1,
+    18.272584
+   ],
+   [
+    400,
+    1,
+    22.512755
+   ],
+   [
+    400,
+    1,
+    18.944935
+   ],
+   [
+    400,
+    1,
+    20.342186
+   ],
+   [
+    400,
+    1,
+    17.968735
+   ],
+   [
+    400,
+    1,
+    20.133835
+   ],
+   [
+    400,
+    1,
+    19.702137
+   ],
+   [
+    400,
+    1,
+    20.284743
+   ],
+   [
+    400,
+    1,
+    19.074869
+   ],
+   [
+    400,
+    1,
+    16.907663
+   ],
+   [
+    400,
+    1,
+    22.731565
+   ],
+   [
+    400,
+    1,
+    22.461079
+   ],
+   [
+    400,
+    1,
+    26.686445
+   ],
+   [
+    400,
+    1,
+    23.823301
+   ],
+   [
+    400,
+    1,
+    14.533777
+   ],
+   [
+    400,
+    1,
+    26.1141
+   ],
+   [
+    400,
+    1,
+    29.842441
+   ],
+   [
+    400,
+    1,
+    19.586343
+   ],
+   [
+    400,
+    1,
+    18.423083
+   ],
+   [
+    400,
+    1,
+    18.148431
+   ],
+   [
+    400,
+    1,
+    20.266658
+   ],
+   [
+    400,
+    1,
+    20.963548
+   ],
+   [
+    400,
+    1,
+    20.927634
+   ],
+   [
+    400,
+    1,
+    17.158548
+   ],
+   [
+    400,
+    1,
+    20.021324
+   ],
+   [
+    400,
+    1,
+    15.578427
+   ],
+   [
+    400,
+    1,
+    24.664575
+   ],
+   [
+    400,
+    1,
+    31.734378
+   ],
+   [
+    400,
+    1,
+    20.687616
+   ],
+   [
+    400,
+    1,
+    18.150403
+   ],
+   [
+    400,
+    1,
+    17.933179
+   ],
+   [
+    400,
+    1,
+    20.29259
+   ],
+   [
+    400,
+    1,
+    21.813653
+   ],
+   [
+    400,
+    1,
+    16.004035
+   ],
+   [
+    400,
+    1,
+    20.792026
+   ],
+   [
+    400,
+    1,
+    21.118945
+   ],
+   [
+    400,
+    1,
+    20.324956
+   ],
+   [
+    400,
+    1,
+    19.830502
+   ],
+   [
+    400,
+    1,
+    19.672259
+   ],
+   [
+    400,
+    1,
+    19.411848
+   ],
+   [
+    400,
+    1,
+    19.802149
+   ],
+   [
+    400,
+    1,
+    17.054269
+   ],
+   [
+    400,
+    1,
+    22.681227
+   ],
+   [
+    400,
+    1,
+    17.174306
+   ],
+   [
+    400,
+    1,
+    22.388261
+   ],
+   [
+    400,
+    1,
+    16.83448
+   ],
+   [
+    400,
+    1,
+    19.86001
+   ],
+   [
+    400,
+    1,
+    20.033271
+   ],
+   [
+    400,
+    1,
+    18.981707
+   ],
+   [
+    400,
+    1,
+    22.631832
+   ],
+   [
+    400,
+    1,
+    19.187735
+   ],
+   [
+    400,
+    1,
+    18.211106
+   ],
+   [
+    400,
+    1,
+    21.558317
+   ],
+   [
+    400,
+    1,
+    19.433475
+   ],
+   [
+    400,
+    1,
+    18.07572
+   ],
+   [
+    400,
+    1,
+    21.234402
+   ],
+   [
+    400,
+    1,
+    18.53037
+   ]
+  ],
+  "first_hb_s": 0.8836333751678467,
+  "app_loss_rate": 0.0960604425256341,
+  "mission_complete": false,
+  "flight_s": null
+ },
+ "1": {
+  "rx_msgs": 13785,
+  "rx_by_type": {
+   "ATTITUDE": 3586,
+   "ATTITUDE_QUATERNION": 2392,
+   "GLOBAL_POSITION_INT": 1194,
+   "GPS_RAW_INT": 1192,
+   "VFR_HUD": 954,
+   "ATTITUDE_TARGET": 477,
+   "TIMESYNC": 470,
+   "POSITION_TARGET_LOCAL_NED": 360,
+   "OPEN_DRONE_ID_SYSTEM": 240,
+   "SCALED_PRESSURE": 240,
+   "SERVO_OUTPUT_RAW": 239,
+   "SYS_STATUS": 239,
+   "MISSION_CURRENT": 238,
+   "EXTENDED_SYS_STATE": 237,
+   "LOCAL_POSITION_NED": 237,
+   "OPEN_DRONE_ID_LOCATION": 237,
+   "HEARTBEAT": 236,
+   "ALTITUDE": 235,
+   "POSITION_TARGET_GLOBAL_INT": 233,
+   "HOME_POSITION": 120,
+   "BATTERY_STATUS": 119,
+   "ESTIMATOR_STATUS": 116,
+   "MISSION_ITEM_REACHED": 55,
+   "PARAM_VALUE": 41,
+   "COMMAND_LONG": 26
+  },
+  "seq_gaps": 1238,
+  "seq_expected": 15022,
+  "hb_rx": 236,
+  "max_hb_gap_ms": 2998.869827,
+  "hb_gaps_over_1s": 5,
+  "hb_gaps_over_3s": 0,
+  "mode_changes": [
+   [
+    30011626593222,
+    "AUTO.LOITER"
+   ],
+   [
+    30012625686366,
+    "AUTO.MISSION"
+   ],
+   [
+    30184626760496,
+    "AUTO.RTL"
+   ],
+   [
+    30250624474577,
+    "AUTO.MISSION"
+   ]
+  ],
+  "statustext": [
+   [
+    30011753556199,
+    4,
+    "Preflight Fail: No connection to the ground contro"
+   ],
+   [
+    30011755300660,
+    4,
+    "l station\t"
+   ],
+   [
+    30011806801742,
+    4,
+    "Preflight Fail: No connection to the ground contro"
+   ],
+   [
+    30011808549369,
+    4,
+    "l station\t"
+   ],
+   [
+    30011853790937,
+    6,
+    "Armed by external command\t"
+   ],
+   [
+    30011904319873,
+    2,
+    "Failsafe activated\t"
+   ],
+   [
+    30011952643681,
+    6,
+    "RTL: start return at 1 m (0 m above destination)\t"
+   ],
+   [
+    30012006763260,
+    6,
+    "Executing Mission\t"
+   ],
+   [
+    30012053592615,
+    6,
+    "Climb to 40.0 meters above home\t"
+   ],
+   [
+    30013168599834,
+    6,
+    "Takeoff detected\t"
+   ],
+   [
+    30184279627628,
+    6,
+    "Returning to launch\t"
+   ],
+   [
+    30184330965397,
+    6,
+    "RTL: start return at 41 m (41 m above destination)"
+   ],
+   [
+    30184332685138,
+    6,
+    "\t"
+   ],
+   [
+    30214484573320,
+    6,
+    "RTL: land at destination\t"
+   ],
+   [
+    30248093545168,
+    6,
+    "Landing detected\t"
+   ],
+   [
+    30250099325430,
+    6,
+    "Disarmed by landing\t"
+   ]
+  ],
+  "armed": false,
+  "ever_armed": true,
+  "mission_uploaded": true,
+  "mission_upload_s": 0.11424493789672852,
+  "arm_ack_ms": 22.92189,
+  "start_ack_ms": 24.61164,
+  "reached": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "landed_disarmed": true,
+  "t_takeoff": 30011788469944,
+  "t_end": 30250624474577,
+  "timesync_sent": 484,
+  "timesync_rx": 470,
+  "unexpected_mode": 0,
+  "cmd_acks": [
+   [
+    400,
+    0,
+    22.903597
+   ],
+   [
+    300,
+    0,
+    24.581156
+   ]
+  ],
+  "first_hb_s": 0.8976681232452393,
+  "app_loss_rate": 0.08241246172280656,
+  "mission_complete": true,
+  "flight_s": 238.836004633
+ },
+ "2": {
+  "rx_msgs": 13827,
+  "rx_by_type": {
+   "ATTITUDE": 3610,
+   "ATTITUDE_QUATERNION": 2397,
+   "GPS_RAW_INT": 1202,
+   "GLOBAL_POSITION_INT": 1196,
+   "VFR_HUD": 960,
+   "ATTITUDE_TARGET": 480,
+   "TIMESYNC": 477,
+   "POSITION_TARGET_LOCAL_NED": 360,
+   "ALTITUDE": 242,
+   "EXTENDED_SYS_STATE": 241,
+   "LOCAL_POSITION_NED": 240,
+   "OPEN_DRONE_ID_LOCATION": 240,
+   "SERVO_OUTPUT_RAW": 240,
+   "HEARTBEAT": 239,
+   "MISSION_CURRENT": 237,
+   "OPEN_DRONE_ID_SYSTEM": 236,
+   "SCALED_PRESSURE": 236,
+   "POSITION_TARGET_GLOBAL_INT": 236,
+   "SYS_STATUS": 235,
+   "BATTERY_STATUS": 121,
+   "ESTIMATOR_STATUS": 120,
+   "HOME_POSITION": 119,
+   "MISSION_ITEM_REACHED": 53,
+   "PING": 24,
+   "VIBRATION": 23
+  },
+  "seq_gaps": 1293,
+  "seq_expected": 15120,
+  "hb_rx": 239,
+  "max_hb_gap_ms": 2001.521779,
+  "hb_gaps_over_1s": 5,
+  "hb_gaps_over_3s": 0,
+  "mode_changes": [
+   [
+    30011631749512,
+    "AUTO.LOITER"
+   ],
+   [
+    30013632346439,
+    "AUTO.MISSION"
+   ],
+   [
+    30186632944658,
+    "AUTO.RTL"
+   ],
+   [
+    30252633874580,
+    "AUTO.MISSION"
+   ]
+  ],
+  "statustext": [
+   [
+    30011745506051,
+    4,
+    "Preflight Fail: No connection to the ground contro"
+   ],
+   [
+    30011747254224,
+    4,
+    "l station\t"
+   ],
+   [
+    30012763508058,
+    2,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    30012763560552,
+    2,
+    "t\t"
+   ],
+   [
+    30012787551465,
+    6,
+    "Armed by external command\t"
+   ],
+   [
+    30012838087309,
+    6,
+    "Executing Mission\t"
+   ],
+   [
+    30012885087669,
+    6,
+    "Climb to 40.0 meters above home\t"
+   ],
+   [
+    30014126025135,
+    6,
+    "Takeoff detected\t"
+   ],
+   [
+    30185897315356,
+    6,
+    "Returning to launch\t"
+   ],
+   [
+    30185951092558,
+    6,
+    "RTL: start return at 41 m (40 m above destination)"
+   ],
+   [
+    30185951203868,
+    6,
+    "\t"
+   ],
+   [
+    30216008980748,
+    6,
+    "RTL: land at destination\t"
+   ],
+   [
+    30249656402591,
+    6,
+    "Landing detected\t"
+   ],
+   [
+    30251656376082,
+    6,
+    "Disarmed by landing\t"
+   ]
+  ],
+  "armed": false,
+  "ever_armed": true,
+  "mission_uploaded": true,
+  "mission_upload_s": 0.10603594779968262,
+  "arm_ack_ms": 21.958084,
+  "start_ack_ms": 23.144596,
+  "reached": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "landed_disarmed": true,
+  "t_takeoff": 30012808500081,
+  "t_end": 30252633874580,
+  "timesync_sent": 488,
+  "timesync_rx": 477,
+  "unexpected_mode": 0,
+  "cmd_acks": [
+   [
+    400,
+    1,
+    25.355949
+   ],
+   [
+    400,
+    0,
+    21.920388
+   ],
+   [
+    300,
+    0,
+    23.104664
+   ]
+  ],
+  "first_hb_s": 0.9026510715484619,
+  "app_loss_rate": 0.08551587301587302,
+  "mission_complete": true,
+  "flight_s": 239.825374499
+ }
+}

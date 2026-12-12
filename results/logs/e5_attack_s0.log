@@ -1,0 +1,4 @@
+done plain_n1_r0_atk 141s
+done kem-cached+tk_n1_r0_atk_rk60 253s
+done mavsign_n1_r1_atk 253s
+done kem-eph-cached+tkeph_n1_r1_atk_rk60 252s

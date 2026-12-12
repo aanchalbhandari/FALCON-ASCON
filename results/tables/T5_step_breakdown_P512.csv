@@ -1,0 +1,13 @@
+mode,metric,mean_us,ci95_us,median_us,p95_us,median_cycles
+full,uav_build_m1,140.591,0.085,140.376,143.054,447347
+full,gcs_process_m1_build_m2,216.722,0.126,216.35,219.783,689473
+full,uav_process_m2_build_m3,76.76,0.059,76.473,78.118,243678
+full,gcs_process_m3,0.653,0.003,0.646,0.662,2014
+cached,uav_build_m1,127.788,0.081,127.599,130.237,406627
+cached,gcs_process_m1_build_m2,166.464,0.094,166.239,168.844,529779
+cached,uav_process_m2_build_m3,39.283,0.025,39.174,40.42,124806
+cached,gcs_process_m3,0.647,0.002,0.644,0.658,2008
+ephemeral,uav_build_m1,149.804,0.229,149.023,153.769,474908
+ephemeral,gcs_process_m1_build_m2,222.089,0.335,220.877,228.648,703915
+ephemeral,uav_process_m2_build_m3,77.287,0.149,76.646,78.981,244238
+ephemeral,gcs_process_m3,0.659,0.005,0.642,0.713,2000

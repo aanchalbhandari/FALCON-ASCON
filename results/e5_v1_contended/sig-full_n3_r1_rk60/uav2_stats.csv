@@ -1,0 +1,2 @@
+role,idx,mode,suite,utime_s,stime_s,maxrss_kb,link_tx_bytes,link_rx_bytes,link_tx_pkts,link_rx_pkts,data_tx,data_rx,auth_fail,replay_rejected,drop_nosession,fwd_local,hs_done,hs_ok,hs_discarded
+uav,2,sig-full,K512-F512-ASCON,0.102673,0.153603,29808,1023250,54964,15114,731,15104,721,0,0,4,721,5,5,0

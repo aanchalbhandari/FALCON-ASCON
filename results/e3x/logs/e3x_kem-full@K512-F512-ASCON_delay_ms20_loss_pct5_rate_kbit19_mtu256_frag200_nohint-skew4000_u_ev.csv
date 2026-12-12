@@ -1,0 +1,53 @@
+t_ns,uav,event,detail
+29537187680893,0,m2_discarded,stale timestamp
+29543790039460,0,hs_fail,deadline
+29556359875854,0,m2_discarded,stale timestamp
+29559049589852,0,hs_fail,deadline
+29566682556700,0,m2_discarded,stale timestamp
+29574318500492,0,hs_fail,deadline
+29576559198161,0,m2_discarded,stale timestamp
+29578028132174,0,m2_discarded,stale timestamp
+29579756967290,0,m2_discarded,key confirmation mismatch
+29589597363400,0,hs_fail,deadline
+29593043975469,0,m2_discarded,stale timestamp
+29600803103859,0,m2_discarded,stale timestamp
+29604866960674,0,hs_fail,deadline
+29609521111722,0,m2_discarded,stale timestamp
+29620128723664,0,hs_fail,deadline
+29633008703998,0,m2_discarded,stale timestamp
+29634542579468,0,m2_discarded,stale timestamp
+29635384392688,0,hs_fail,deadline
+29643882779312,0,m2_discarded,stale timestamp
+29650645560151,0,hs_fail,deadline
+29652153046589,0,m2_discarded,stale timestamp
+29658588567441,0,m2_discarded,key confirmation mismatch
+29665898757339,0,hs_fail,deadline
+29670336399451,0,m2_discarded,stale timestamp
+29680605454375,0,m2_discarded,stale timestamp
+29681156734915,0,hs_fail,deadline
+29689113396786,0,m2_discarded,stale timestamp
+29696425895754,0,hs_fail,deadline
+29711687667257,0,hs_fail,deadline
+29717006505034,0,m2_discarded,stale timestamp
+29721069128392,0,m2_discarded,stale timestamp
+29722603013203,0,m2_discarded,stale timestamp
+29726951632890,0,hs_fail,deadline
+29740476065834,0,m2_discarded,stale timestamp
+29742216307603,0,hs_fail,deadline
+29748004473966,0,m2_discarded,stale timestamp
+29757478154097,0,hs_fail,deadline
+29772738792042,0,hs_fail,deadline
+29776604622523,0,m2_discarded,stale timestamp
+29778138457030,0,m2_discarded,stale timestamp
+29779737249262,0,m2_discarded,stale timestamp
+29787138859954,0,m2_discarded,stale timestamp
+29787994223299,0,hs_fail,deadline
+29793739265797,0,m2_discarded,stale timestamp
+29803262333588,0,hs_fail,deadline
+29809316033000,0,m2_discarded,stale timestamp
+29811012054682,0,m2_discarded,stale timestamp
+29818094212498,0,m2_discarded,stale timestamp
+29818529328753,0,hs_fail,deadline
+29827112604563,0,m2_discarded,stale timestamp
+29829647275065,0,m2_discarded,stale timestamp
+29833791166955,0,hs_fail,deadline

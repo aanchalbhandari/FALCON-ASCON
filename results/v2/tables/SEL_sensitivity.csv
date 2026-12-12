@@ -1,0 +1,81 @@
+policy,weights,R,best
+P0,balanced,9,kem-cached + PSK resumption
+P0,real-time C2,9,kem-cached + PSK resumption
+P0,narrowband radio,9,kem-cached + PSK resumption
+P0,embedded UAV CPU,9,kem-cached + PSK resumption
+P0,large swarm GCS,9,kem-cached + PSK resumption
+P0,balanced,0,kem-cached
+P0,real-time C2,0,kem-cached
+P0,narrowband radio,0,kem-cached
+P0,embedded UAV CPU,0,kem-cached
+P0,large swarm GCS,0,kem-cached
+P0,balanced,1,kem-cached + PSK resumption
+P0,real-time C2,1,kem-cached
+P0,narrowband radio,1,kem-cached + PSK resumption
+P0,embedded UAV CPU,1,kem-cached + PSK resumption
+P0,large swarm GCS,1,kem-cached + PSK resumption
+P0,balanced,59,kem-cached + PSK resumption
+P0,real-time C2,59,kem-cached + PSK resumption
+P0,narrowband radio,59,kem-cached + PSK resumption
+P0,embedded UAV CPU,59,kem-cached + PSK resumption
+P0,large swarm GCS,59,kem-cached + PSK resumption
+P1,balanced,9,kem-eph-cached + PSK+ML-KEM resumption
+P1,real-time C2,9,sig-eph-cached + PSK+ML-KEM resumption
+P1,narrowband radio,9,sig-eph-cached + PSK+ML-KEM resumption
+P1,embedded UAV CPU,9,kem-eph-cached + PSK+ML-KEM resumption
+P1,large swarm GCS,9,kem-eph-cached + PSK+ML-KEM resumption
+P1,balanced,0,kem-eph-cached
+P1,real-time C2,0,sig-eph-cached
+P1,narrowband radio,0,kem-eph-cached
+P1,embedded UAV CPU,0,kem-eph-cached
+P1,large swarm GCS,0,kem-eph-cached
+P1,balanced,1,kem-eph-cached + PSK+ML-KEM resumption
+P1,real-time C2,1,kem-eph-cached + PSK+ML-KEM resumption
+P1,narrowband radio,1,kem-eph-cached + PSK+ML-KEM resumption
+P1,embedded UAV CPU,1,kem-eph-cached + PSK+ML-KEM resumption
+P1,large swarm GCS,1,kem-eph-cached + PSK+ML-KEM resumption
+P1,balanced,59,kem-eph-cached + PSK+ML-KEM resumption
+P1,real-time C2,59,kem-eph-cached + PSK+ML-KEM resumption
+P1,narrowband radio,59,sig-eph-cached + PSK+ML-KEM resumption
+P1,embedded UAV CPU,59,kem-eph-cached + PSK+ML-KEM resumption
+P1,large swarm GCS,59,kem-eph-cached + PSK+ML-KEM resumption
+P2,balanced,9,sig-cached
+P2,real-time C2,9,sig-cached
+P2,narrowband radio,9,sig-cached
+P2,embedded UAV CPU,9,sig-cached
+P2,large swarm GCS,9,sig-cached
+P2,balanced,0,sig-cached
+P2,real-time C2,0,sig-cached
+P2,narrowband radio,0,sig-cached
+P2,embedded UAV CPU,0,sig-cached
+P2,large swarm GCS,0,sig-cached
+P2,balanced,1,sig-cached
+P2,real-time C2,1,sig-cached
+P2,narrowband radio,1,sig-cached
+P2,embedded UAV CPU,1,sig-cached
+P2,large swarm GCS,1,sig-cached
+P2,balanced,59,sig-cached
+P2,real-time C2,59,sig-cached
+P2,narrowband radio,59,sig-cached
+P2,embedded UAV CPU,59,sig-cached
+P2,large swarm GCS,59,sig-cached
+P3,balanced,9,sig-eph-cached
+P3,real-time C2,9,sig-eph-cached
+P3,narrowband radio,9,sig-eph-cached
+P3,embedded UAV CPU,9,sig-eph-cached
+P3,large swarm GCS,9,sig-eph-cached
+P3,balanced,0,sig-eph-cached
+P3,real-time C2,0,sig-eph-cached
+P3,narrowband radio,0,sig-eph-cached
+P3,embedded UAV CPU,0,sig-eph-cached
+P3,large swarm GCS,0,sig-eph-cached
+P3,balanced,1,sig-eph-cached
+P3,real-time C2,1,sig-eph-cached
+P3,narrowband radio,1,sig-eph-cached
+P3,embedded UAV CPU,1,sig-eph-cached
+P3,large swarm GCS,1,sig-eph-cached
+P3,balanced,59,sig-eph-cached
+P3,real-time C2,59,sig-eph-cached
+P3,narrowband radio,59,sig-eph-cached
+P3,embedded UAV CPU,59,sig-eph-cached
+P3,large swarm GCS,59,sig-eph-cached

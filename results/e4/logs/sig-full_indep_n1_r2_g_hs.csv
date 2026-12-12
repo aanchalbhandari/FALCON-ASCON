@@ -1,0 +1,3 @@
+uav,kind,mode,suite,t_ns,stage,proc_ns,result,err
+0,full,sig-full,K512-F512-ASCON,28116749494810,req,1580917,ok,0
+0,full,sig-full,K512-F512-ASCON,28116823405597,m3,60889,ok,0

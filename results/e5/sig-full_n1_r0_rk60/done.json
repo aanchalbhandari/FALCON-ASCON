@@ -1,0 +1,14 @@
+{
+ "cfg": "sig-full",
+ "n": 1,
+ "rep": 0,
+ "attack": 0,
+ "rekey_s": 60.0,
+ "suite": "K512-F512-ASCON",
+ "slot": 2,
+ "keymismatch_s": 0,
+ "t_start": 1796881475.8093095,
+ "t_fleet_ready": 1796881483.4417043,
+ "app_rc": 0,
+ "t_end": 1796881727.5013826
+}

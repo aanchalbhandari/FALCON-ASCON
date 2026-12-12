@@ -1,0 +1,5 @@
+uav,kind,mode,suite,t_ns,stage,proc_ns,result,err
+5,full,kem-eph-cached+tkeph,K512-F512-ASCON,29587480066799,req,256342,ok,0
+5,full,kem-eph-cached+tkeph,K512-F512-ASCON,29587534825013,m3,32992,ok,0
+5,resume,kem-eph-cached+tkeph,K512-F512-ASCON,29588086256825,req,93271,ok,0
+5,resume,kem-eph-cached+tkeph,K512-F512-ASCON,29588134292346,m3,15807,ok,0

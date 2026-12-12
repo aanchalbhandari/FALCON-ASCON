@@ -1,0 +1,19 @@
+t_ns,event,detail
+29758413206473,mode,AUTO.LOITER
+29758413278606,vehicle_seen,
+29758546992575,mission_uploaded,"6 items, attempt 0"
+29758552841355,statustext,Accel #0 fail:  TIMEOUT!	
+29758575878597,cmd_ack,400:1:28.795855
+29759576147493,statustext,Preflight Fail: No connection to the ground contro
+29759576183095,statustext,l station	
+29759576255230,statustext,Arming denied: Resolve system health failures firs
+29759576270010,statustext,t	
+29759592178584,cmd_ack,400:0:16.086398
+29759596591759,statustext,Armed by external command	
+29759619058749,cmd_ack,300:0:26.847973
+29759619077993,mission_started,
+29759647616370,statustext,Executing Mission	
+29759695129514,statustext,Climb to 40.0 meters above home	
+29760411084318,armed,
+29760411111274,mode,AUTO.MISSION
+29760965161783,statustext,Takeoff detected	

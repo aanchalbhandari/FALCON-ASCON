@@ -1,0 +1,11 @@
+prefix=/home/yatin/Desktop/CODE2NN/third_party/install_ref
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: liboqs
+Description: Library for quantum-safe cryptographic algorithms
+Version: 0.18.0-dev
+Requires.private: openssl >= 3.0
+Cflags: -I${includedir}
+Libs: -L${libdir} -loqs
+Libs.private: -lm
